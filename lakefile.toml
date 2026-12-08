@@ -1,0 +1,5 @@
+name = "korea-constitution-lean"
+defaultTargets = ["KoreaConstitution"]
+
+[[lean_lib]]
+name = "KoreaConstitution"
