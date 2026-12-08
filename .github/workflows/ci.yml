@@ -9,7 +9,8 @@ on:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A main deploy must finish. Other refs can be superseded.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
@@ -48,3 +49,65 @@ jobs:
 
       - name: scripts/check.sh
         run: bash scripts/check.sh
+
+      - name: Upload the build log
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-log
+          path: .lake/check.log
+          retention-days: 5
+
+  site:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download the build log
+        uses: actions/download-artifact@v4
+        with:
+          name: check-log
+          path: .lake
+
+      - name: Compute stats.json
+        run: python3 scripts/stats.py --log .lake/check.log --out site/stats.json
+
+      - name: Build the summary site
+        run: python3 scripts/build_site.py --stats site/stats.json --out site
+
+      - name: Upload the site as a check artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site
+          include-hidden-files: true
+          retention-days: 5
+
+      - name: Upload the Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+          include-hidden-files: true
+
+  deploy:
+    needs: site
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

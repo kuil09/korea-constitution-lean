@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>대한민국헌법 Lean 형식화</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">본문으로</a>
+  <header class="hero">
+    <p class="eyebrow">문언 모델 · 기계 검증</p>
+    <h1>대한민국헌법을 Lean으로 옮긴 기록</h1>
+    <p class="lead">전문과 본문과 부칙을 하나의 Lean 개발로 옮겼다. 아래 수치는 이 커밋의 빌드가 저장소와 빌드 로그를 직접 세어 만든 것이고, 법적 해석이 아니다.</p>
+  </header>
+
+  <section class="status" aria-label="빌드 상태">
+    <div>
+      <span class="label">빌드</span>
+      <a id="build-link" class="value" href="#"><span id="build-state" data-fill="ci">…</span></a>
+    </div>
+    <div>
+      <span class="label">공리 감사</span>
+      <span id="audit-state" class="value" data-fill="audit">…</span>
+    </div>
+    <div>
+      <span class="label">커밋</span>
+      <a id="commit-link" class="value mono" href="#">…</a>
+    </div>
+    <div>
+      <span class="label">빌드 시각</span>
+      <span id="built-at" class="value">…</span>
+    </div>
+    <div>
+      <span class="label">Lean</span>
+      <span id="lean-version" class="value mono">…</span>
+    </div>
+  </section>
+
+  <main id="content">
+    <section>
+      <h2>조문 분류</h2>
+      <p class="note">본문 조를 <code>source/classification.csv</code>에서 세었다. 채택된 재분류는 그 표에 이미 반영되어 있다. 비율은 본문 조 수에 대한 것이다.</p>
+      <div class="figures" id="class-figures"></div>
+      <div class="bar" id="class-bar" role="img" aria-label="분류 비율"></div>
+      <p class="note" id="class-caption"></p>
+    </section>
+
+    <section>
+      <h2>재분류 전후</h2>
+      <p class="note">이전 값은 채택된 제안의 ‘이전’ 분류를 되돌린 것이다. 기각된 제안은 현재 분류를 바꾸지 않는다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>분류</th><th>이전</th><th>현재</th></tr>
+          </thead>
+          <tbody id="reclass-body"></tbody>
+        </table>
+      </div>
+      <p class="note" id="reclass-note"></p>
+    </section>
+
+    <section>
+      <h2>선언</h2>
+      <div class="figures" id="decl-figures"></div>
+      <p class="note" id="decl-note"></p>
+    </section>
+
+    <section>
+      <h2>생성된 텍스트 계층</h2>
+      <div class="figures" id="gen-figures"></div>
+    </section>
+
+    <section>
+      <h2>공리 감사</h2>
+      <p class="audit-line" id="audit-line"></p>
+      <p class="note">허용된 공리는 <code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>뿐이다. 상수 수는 빌드 로그의 <code>axiom audit ok</code> 줄에서 읽는다.</p>
+    </section>
+
+    <section>
+      <h2>장별 분류</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>장</th>
+              <th>조</th>
+              <th>A</th>
+              <th>B</th>
+              <th>C</th>
+              <th>합계</th>
+              <th>정리</th>
+            </tr>
+          </thead>
+          <tbody id="chapter-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>연구 문서</h2>
+      <ul class="docs">
+        <li><a href="docs/background-us-federal-law.html">미국 연방법 Lean 형식화</a></li>
+        <li><a href="docs/feasibility-review.html">대한민국헌법 적용 검토</a></li>
+        <li><a href="docs/formalization-results.html">전체 형식화 결과</a></li>
+        <li><a href="docs/index.html">문서 목차와 출처</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <a id="repo-link" href="#">저장소</a>
+    <p id="error" class="error" hidden>수치 파일을 읽지 못했다.</p>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

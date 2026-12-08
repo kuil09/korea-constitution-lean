@@ -1,0 +1,213 @@
+:root {
+  --paper: #f3efe4;
+  --card: #fffdf8;
+  --ink: #1c1914;
+  --muted: #5e584e;
+  --line: #e3d9c6;
+  --green: #1c5c40;
+  --a: #1c5c40;
+  --b: #9a5b24;
+  --c: #5d4b78;
+  --bad: #8d2b2b;
+  --shadow: 0 1px 0 rgba(28, 25, 20, 0.04);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(28, 92, 64, 0.14), rgba(28, 92, 64, 0.14)) 0 0 / 0.45rem 100% no-repeat,
+    var(--paper);
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  line-height: 1.65;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--ink);
+  color: white;
+  padding: 0.4rem 0.7rem;
+}
+
+.skip:focus { top: 0.5rem; }
+
+.hero, main, .status, footer, .doc {
+  width: min(58rem, calc(100% - 2rem));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero { padding: 2.5rem 0 0.5rem; }
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--green);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+
+h1, h2, h3 { line-height: 1.3; font-weight: 650; }
+
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+
+h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.lead, .note { color: var(--muted); }
+
+.lead { max-width: 42rem; font-size: 1.05rem; }
+
+.status {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem auto;
+}
+
+.status div, .figure, section, .doc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  box-shadow: var(--shadow);
+}
+
+.status div { padding: 0.8rem 0.9rem; }
+
+.label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.value, .figure strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.value { font-size: 1.02rem; }
+
+a { color: var(--green); }
+
+.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+
+.ok { color: var(--green); font-weight: 650; }
+
+.bad { color: var(--bad); font-weight: 650; }
+
+main section, .doc {
+  margin: 0 auto 1rem;
+  padding: 1.1rem 1.15rem 1.2rem;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.7rem;
+}
+
+.figure {
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.7rem;
+}
+
+.figure strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.figure small { color: var(--muted); }
+
+.bar {
+  display: flex;
+  height: 0.85rem;
+  margin-top: 0.9rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.seg-A { background: var(--a); }
+.seg-B { background: var(--b); }
+.seg-C { background: var(--c); }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.45rem 0.55rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+
+.audit-line {
+  margin: 0.2rem 0 0.6rem;
+  padding: 0.8rem 0.9rem;
+  background: #f7f3ea;
+  border-radius: 0.6rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  overflow-x: auto;
+}
+
+.docs { padding-left: 1.1rem; }
+
+.docs a { font-size: 1.05rem; }
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0 2.5rem;
+}
+
+.error { color: var(--bad); }
+
+.top { width: min(58rem, calc(100% - 2rem)); margin: 0 auto; padding-top: 1rem; }
+
+.mark { margin: 0; }
+
+.mark a { color: var(--ink); font-weight: 650; text-decoration: none; }
+
+.doc h1 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+
+.doc pre {
+  overflow-x: auto;
+  padding: 0.9rem 1rem;
+  background: #221e18;
+  color: #f6f1e6;
+  border-radius: 0.7rem;
+  line-height: 1.45;
+}
+
+.doc code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.92em; }
+
+.doc blockquote {
+  margin: 0.8rem 0;
+  padding: 0.2rem 0 0.2rem 0.9rem;
+  border-left: 3px solid var(--green);
+  color: var(--muted);
+}
+
+@media (max-width: 800px) {
+  .status { grid-template-columns: 1fr 1fr; }
+  .hero { padding-top: 1.6rem; }
+  footer { flex-direction: column; }
+}
