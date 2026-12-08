@@ -7,7 +7,7 @@ import KoreaConstitution.Chapters.Ch04Executive.Administration
 /-!
 # 제4장 정부
 
-작업 단위: 35개조 (증명 8, 구조 25, 술어 2).
+작업 단위: 35개조 (증명 9, 구조 24, 술어 2). 재분류 근거는 source/reclassification.csv.
 규칙은 CONTRIBUTING.md. 조문 원문은 `KoreaConstitution.Text`에 있고 아래 주석은 읽기 편하게 옮긴 사본이다.
 -/
 namespace KoreaConstitution.Ch04Executive
@@ -21,12 +21,12 @@ def workList : List (Nat × Text.ArticleClass) := [
   (68, .provable),
   (69, .structureOnly),
   (70, .provable),
-  (71, .structureOnly),
+  (71, .provable),
   (72, .structureOnly),
   (73, .structureOnly),
   (74, .structureOnly),
   (75, .predicateOnly),
-  (76, .structureOnly),
+  (76, .provable),
   (77, .provable),
   (78, .structureOnly),
   (79, .structureOnly),
@@ -39,7 +39,7 @@ def workList : List (Nat × Text.ArticleClass) := [
   (86, .structureOnly),
   (87, .structureOnly),
   (88, .provable),
-  (89, .provable),
+  (89, .structureOnly),
   (90, .structureOnly),
   (91, .structureOnly),
   (92, .structureOnly),
@@ -100,7 +100,7 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제71조 [구조]
+## 제71조 [증명]
 
 대통령이 궐위되거나 사고로 인하여 직무를 수행할 수 없을 때에는 국무총리, 법률이 정한 국무위원의 순서로 그 권한을 대행한다.
 -/
@@ -131,7 +131,7 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제76조 [구조]
+## 제76조 [증명]
 
 ①대통령은 내우ㆍ외환ㆍ천재ㆍ지변 또는 중대한 재정ㆍ경제상의 위기에 있어서 국가의 안전보장 또는 공공의 안녕질서를 유지하기 위하여 긴급한 조치가 필요하고 국회의 집회를 기다릴 여유가 없을 때에 한하여 최소한으로 필요한 재정ㆍ경제상의 처분을 하거나 이에 관하여 법률의 효력을 가지는 명령을 발할 수 있다.
 ②대통령은 국가의 안위에 관계되는 중대한 교전상태에 있어서 국가를 보위하기 위하여 긴급한 조치가 필요하고 국회의 집회가 불가능한 때에 한하여 법률의 효력을 가지는 명령을 발할 수 있다.
@@ -226,7 +226,7 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제89조 [증명]
+## 제89조 [구조]
 
 다음 사항은 국무회의의 심의를 거쳐야 한다.
   1. 국정의 기본계획과 정부의 일반정책

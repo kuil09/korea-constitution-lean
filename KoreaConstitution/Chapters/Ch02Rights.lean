@@ -3,7 +3,7 @@ import KoreaConstitution.Text.Checks
 /-!
 # 제2장 국민의 권리와 의무
 
-작업 단위: 30개조 (증명 0, 구조 12, 술어 18).
+작업 단위: 30개조 (증명 4, 구조 10, 술어 16). 재분류 근거는 source/reclassification.csv.
 규칙은 CONTRIBUTING.md. 조문 원문은 `KoreaConstitution.Text`에 있고 아래 주석은 읽기 편하게 옮긴 사본이다.
 
 설계 메모
@@ -21,11 +21,11 @@ open KoreaConstitution
 def workList : List (Nat × Text.ArticleClass) := [
   (10, .predicateOnly),
   (11, .predicateOnly),
-  (12, .structureOnly),
-  (13, .structureOnly),
+  (12, .provable),
+  (13, .provable),
   (14, .predicateOnly),
   (15, .predicateOnly),
-  (16, .predicateOnly),
+  (16, .structureOnly),
   (17, .predicateOnly),
   (18, .predicateOnly),
   (19, .predicateOnly),
@@ -36,11 +36,11 @@ def workList : List (Nat × Text.ArticleClass) := [
   (24, .structureOnly),
   (25, .structureOnly),
   (26, .structureOnly),
-  (27, .structureOnly),
-  (28, .structureOnly),
+  (27, .provable),
+  (28, .provable),
   (29, .structureOnly),
   (30, .structureOnly),
-  (31, .predicateOnly),
+  (31, .structureOnly),
   (32, .predicateOnly),
   (33, .structureOnly),
   (34, .predicateOnly),
@@ -167,7 +167,7 @@ example : (Honor.mk 1 []).Conforms := by decide
 example : ¬ (Honor.mk 1 ["연금"]).Conforms := by decide
 
 /-!
-## 제12조 [구조]
+## 제12조 [증명]
 
 ①모든 국민은 신체의 자유를 가진다. 누구든지 법률에 의하지 아니하고는 체포ㆍ구속ㆍ압수ㆍ수색 또는 심문을 받지 아니하며, 법률과 적법한 절차에 의하지 아니하고는 처벌ㆍ보안처분 또는 강제노역을 받지 아니한다.
 ②모든 국민은 고문을 받지 아니하며, 형사상 자기에게 불리한 진술을 강요당하지 아니한다.
@@ -372,7 +372,7 @@ theorem art12_7_corroborated_iff (c : Confession) (h : c.soleEvidence = false) :
   · exact Or.inl
 
 /-!
-## 제13조 [구조]
+## 제13조 [증명]
 
 ①모든 국민은 행위시의 법률에 의하여 범죄를 구성하지 아니하는 행위로 소추되지 아니하며, 동일한 범죄에 대하여 거듭 처벌받지 아니한다.
 ②모든 국민은 소급입법에 의하여 참정권의 제한을 받거나 재산권을 박탈당하지 아니한다.
@@ -543,7 +543,7 @@ theorem art15_restriction_needs_purpose (s : Situation) :
   Restriction.not_permitted_without_purpose _ rfl
 
 /-!
-## 제16조 [술어]
+## 제16조 [구조]
 
 모든 국민은 주거의 자유를 침해받지 아니한다. 주거에 대한 압수나 수색을 할 때에는 검사의 신청에 의하여 법관이 발부한 영장을 제시하여야 한다.
 -/
@@ -822,7 +822,7 @@ theorem art26_oral_not_covered : ¬ Art26Covered .oral := by decide
 theorem art26_petition_meets_duty : art26_1_allocation.toward = some art26_2_allocation.holder := rfl
 
 /-!
-## 제27조 [구조]
+## 제27조 [증명]
 
 ①모든 국민은 헌법과 법률이 정한 법관에 의하여 법률에 의한 재판을 받을 권리를 가진다.
 ②군인 또는 군무원이 아닌 국민은 대한민국의 영역 안에서는 중대한 군사상 기밀ㆍ초병ㆍ초소ㆍ유독음식물공급ㆍ포로ㆍ군용물에 관한 죄중 법률이 정한 경우와 비상계엄이 선포된 경우를 제외하고는 군사법원의 재판을 받지 아니한다.
@@ -939,7 +939,7 @@ def victimStatementRight : Right :=
     text := "형사피해자는 법률이 정하는 바에 의하여 당해 사건의 재판절차에서 진술할 수 있다" }
 
 /-!
-## 제28조 [구조]
+## 제28조 [증명]
 
 형사피의자 또는 형사피고인으로서 구금되었던 자가 법률이 정하는 불기소처분을 받거나 무죄판결을 받은 때에는 법률이 정하는 바에 의하여 국가에 정당한 보상을 청구할 수 있다.
 -/
@@ -1095,7 +1095,7 @@ theorem art30_needs_crime (k : HarmKind) : ¬ Art30Covered k .accident := by
 example : Art30Covered .lifeOrBody .othersCrime := by decide
 
 /-!
-## 제31조 [술어]
+## 제31조 [구조]
 
 ①모든 국민은 능력에 따라 균등하게 교육을 받을 권리를 가진다.
 ②모든 국민은 그 보호하는 자녀에게 적어도 초등교육과 법률이 정하는 교육을 받게 할 의무를 진다.

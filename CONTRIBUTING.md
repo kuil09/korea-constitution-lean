@@ -40,9 +40,9 @@ must import them, so `Audit.lean` still sees them.
 | Unit file | Scope | Articles | provable / structureOnly / predicateOnly |
 |---|---|---:|---|
 | `Ch01General` | 제1장 총강, 제1~9조 | 9 | 0 / 3 / 6 |
-| `Ch02Rights` | 제2장 국민의 권리와 의무, 제10~39조 | 30 | 0 / 12 / 18 |
+| `Ch02Rights` | 제2장 국민의 권리와 의무, 제10~39조 | 30 | 4 / 10 / 16 |
 | `Ch03Assembly` | 제3장 국회, 제40~65조 | 26 | 13 / 12 / 1 |
-| `Ch04Executive` | 제4장 정부, 제66~100조 (제1절 대통령, 제2절 행정부) | 35 | 8 / 25 / 2 |
+| `Ch04Executive` | 제4장 정부, 제66~100조 (제1절 대통령, 제2절 행정부) | 35 | 9 / 24 / 2 |
 | `Ch05Courts` | 제5장 법원, 제101~110조 | 10 | 1 / 8 / 1 |
 | `Ch06ConstitutionalCourt` | 제6장 헌법재판소, 제111~113조 | 3 | 3 / 0 / 0 |
 | `Ch07Elections` | 제7장 선거관리, 제114~116조 | 3 | 1 / 2 / 0 |
@@ -63,10 +63,29 @@ Ch04 is the largest and can be split by 절 (제66~85조 / 제86~100조) into `C
 Units import `KoreaConstitution.Core` and `KoreaConstitution.Text.Checks`. Imports between units are allowed only
 along this list, which must stay acyclic. Ask the core owner to add an edge.
 
-- `Ch10Amendment` → `Ch03Assembly` (uses `overrideQuorum`, `overrideQuorum_passes`)
+- `Ch10Amendment` → `Ch03Assembly` (uses `overrideQuorum`, `expulsionQuorum`, `impeachRule`, `seatCount` and their lemmas)
+- `Ch06ConstitutionalCourt` → `Ch03Assembly` (uses `impeachRule`, `impeachPresidentRule`, `impeachOtherRule` for 제65조 ② 소추)
 
-Names another unit imports are frozen: `Ch03Assembly.generalQuorum`, `generalQuorum_passes`,
-`overrideQuorum`, `overrideQuorum_passes`. Do not rename or change their meaning.
+Names another unit imports are frozen. Do not rename or change their meaning:
+`Ch03Assembly.generalQuorum`, `generalQuorum_passes`, `overrideQuorum`, `overrideQuorum_passes`,
+`expulsionQuorum`, `expulsionQuorum_passes`, `ImpeachTarget`, `impeachRule`, `impeachPresidentRule`,
+`impeachOtherRule`, `seatCount`, `seatCount_respects_iff`.
+
+## Shared vocabulary (added after the parallel phase)
+
+- Powers and duties: `Actor` (= `Bearer`; `organ`, `office`, `holder`), `Modality`
+  (power, vests, duty, effortDuty, prohibition, immunity, entitlement, guarantee) and `Competence`
+  (= `Allocation`) in `Core/Allocation.lean`. Unit aliases such as `Power`, `Provision`, `Duty` are
+  abbreviations of `Competence`.
+- Delegation-site checks: `Text.SiteKey`, `Text.siteKey`, `Text.sitesOf`, `Text.sitesIn`, `Text.siteCount`
+  in `Text/Checks.lean`. Prove `delegationKeys = Text.sitesIn lo hi` with `decide +kernel`.
+- Statute mentions that are not delegations are in `Text.statuteMentions` (kinds: legality, bindingLaw,
+  exceptionClause, subordination, delegationSource, reference). Do not make a `Delegated` value for them.
+- Time: `Within`, `AtLeastAfter`, `NoLaterThanBefore` are decidable in core; `Date.le_iff`, `Date.lt_iff`,
+  `CivilDate.toDate`, `BeforeSwitch`/`FromSwitch`/`Handover`, `Renewal.MayServeAgain`, `Term.MayServeAgain`.
+- `OpenNorm.promptly r` for "지체없이"; `Restriction.PermittedWith` for article-specific bans on top of 제37조 ②;
+  `MilitaryStatus` in `Core/Organs.lean`.
+- Reclassification decisions are in `source/reclassification.csv`; `scripts/apply_reclass.py` applies accepted ones.
 
 ## Core design choices every unit must follow
 
