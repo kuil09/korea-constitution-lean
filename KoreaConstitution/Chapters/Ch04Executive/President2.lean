@@ -22,7 +22,7 @@ def nationalSecurityPolicy : OpenNorm :=
 #guard [referendumNecessity, nationalSecurityPolicy].all (fun n => Text.quotes n.ref n.text)
 
 def art72Powers : List Power := [
-  { ref := art 72, holder := .office .president, act := "중요정책을 국민투표에 붙임" }]
+  { ref := art 72, holder := .office .president, what := "중요정책을 국민투표에 붙임" }]
 
 /-- 제72조: 부의는 재량이다 -/
 theorem art72_discretionary : art72Powers.all (!·.mandatory) = true := by decide
@@ -30,9 +30,9 @@ theorem art72_discretionary : art72Powers.all (!·.mandatory) = true := by decid
 /-! ## 제73조 [구조] 외교 권한 -/
 
 def art73Powers : List Power := [
-  { ref := art 73, holder := .office .president, act := "조약을 체결ㆍ비준" },
-  { ref := art 73, holder := .office .president, act := "외교사절을 신임ㆍ접수 또는 파견" },
-  { ref := art 73, holder := .office .president, act := "선전포고와 강화" }]
+  { ref := art 73, holder := .office .president, what := "조약을 체결ㆍ비준" },
+  { ref := art 73, holder := .office .president, what := "외교사절을 신임ㆍ접수 또는 파견" },
+  { ref := art 73, holder := .office .president, what := "선전포고와 강화" }]
 
 /-- 제73조와 관련된 다른 조문: 국회 동의(제60조 ①②), 국무회의 심의(제89조 2호, 3호) -/
 def art73CrossRefs : List Ref := [art 60 1, art 60 2, art 89 0 2, art 89 0 3]
@@ -47,7 +47,7 @@ def armedForcesOrganizationLaw : Delegated Unit :=
   { ref := art 74 2, phrase := .byStatute, matter := "국군의 조직과 편성" }
 
 def art74Powers : List Power := [
-  { ref := art 74 1, holder := .office .president, act := "헌법과 법률이 정하는 바에 의하여 국군을 통수", mandatory := true }]
+  { ref := art 74 1, holder := .office .president, what := "헌법과 법률이 정하는 바에 의하여 국군을 통수", modality := .duty }]
 
 /-! ## 제75조 [술어] 대통령령 -/
 
@@ -213,11 +213,11 @@ theorem art76_law_revives (m : EmergencyMeasure) (r t : Date) (h : m.approval = 
     (ht : r ≤ t) : SupersededLawInForce m t := art76_rejected_loses_effect m r t h ht
 
 def art76Powers : List Power := [
-  { ref := art 76 1, holder := .office .president, act := "긴급재정경제처분 또는 법률의 효력을 가지는 명령" },
-  { ref := art 76 2, holder := .office .president, act := "법률의 효력을 가지는 긴급명령" },
-  { ref := art 76 3, holder := .office .president, act := "지체없이 국회에 보고하여 승인을 얻음",
-    consentOf := some (.organ .nationalAssembly), mandatory := true },
-  { ref := art 76 5, holder := .office .president, act := "제3항과 제4항의 사유를 지체없이 공포", mandatory := true }]
+  { ref := art 76 1, holder := .office .president, what := "긴급재정경제처분 또는 법률의 효력을 가지는 명령" },
+  { ref := art 76 2, holder := .office .president, what := "법률의 효력을 가지는 긴급명령" },
+  { ref := art 76 3, holder := .office .president, what := "지체없이 국회에 보고하여 승인을 얻음",
+    consentOf := some (.organ .nationalAssembly), modality := .duty },
+  { ref := art 76 5, holder := .office .president, what := "제3항과 제4항의 사유를 지체없이 공포", modality := .duty }]
 
 /-- 제76조 관련 조문: 국무회의 심의(제89조 5호) -/
 def art76CrossRefs : List Ref := [art 89 0 5]
@@ -341,10 +341,10 @@ theorem art77_lift_weaker_than_two_thirds (v : Vote) (hs : 0 < v.seated) (h : Tw
   (martialLawLiftQuorum_passes v).2 (twoThirds_majority hs h)
 
 def art77Powers : List Power := [
-  { ref := art 77 1, holder := .office .president, act := "법률이 정하는 바에 의하여 계엄 선포" },
-  { ref := art 77 4, holder := .office .president, act := "지체없이 국회에 통고", mandatory := true },
-  { ref := art 77 5, holder := .organ .nationalAssembly, act := "재적의원 과반수의 찬성으로 계엄 해제 요구" },
-  { ref := art 77 5, holder := .office .president, act := "해제 요구가 있으면 해제", mandatory := true }]
+  { ref := art 77 1, holder := .office .president, what := "법률이 정하는 바에 의하여 계엄 선포" },
+  { ref := art 77 4, holder := .office .president, what := "지체없이 국회에 통고", modality := .duty },
+  { ref := art 77 5, holder := .organ .nationalAssembly, what := "재적의원 과반수의 찬성으로 계엄 해제 요구" },
+  { ref := art 77 5, holder := .office .president, what := "해제 요구가 있으면 해제", modality := .duty }]
 
 def art77CrossRefs : List Ref := [art 89 0 5, art 65 2]
 theorem art77_cross_refs_exist : art77CrossRefs.all Text.refExists = true := by decide +kernel
@@ -355,7 +355,7 @@ def appointmentLaw : Delegated Unit :=
   { ref := art 78, phrase := .asStatuteProvides, matter := "공무원 임면" }
 
 def art78Powers : List Power := [
-  { ref := art 78, holder := .office .president, act := "헌법과 법률이 정하는 바에 의하여 공무원을 임면" }]
+  { ref := art 78, holder := .office .president, what := "헌법과 법률이 정하는 바에 의하여 공무원을 임면" }]
 
 /-! ## 제79조 [구조] 사면 -/
 
@@ -387,8 +387,8 @@ theorem art79_others_no_consent (k : ClemencyKind) (h : k ≠ .generalAmnesty) :
   cases k <;> simp_all [ClemencyOk, ClemencyKind.needsAssemblyConsent]
 
 def art79Powers : List Power := [
-  { ref := art 79 1, holder := .office .president, act := "법률이 정하는 바에 의하여 사면ㆍ감형 또는 복권" },
-  { ref := art 79 2, holder := .office .president, act := "일반사면", consentOf := some (.organ .nationalAssembly) }]
+  { ref := art 79 1, holder := .office .president, what := "법률이 정하는 바에 의하여 사면ㆍ감형 또는 복권" },
+  { ref := art 79 2, holder := .office .president, what := "일반사면", consentOf := some (.organ .nationalAssembly) }]
 
 def art79CrossRefs : List Ref := [art 89 0 9]
 theorem art79_cross_refs_exist : art79CrossRefs.all Text.refExists = true := by decide +kernel
@@ -399,7 +399,7 @@ def honorsLaw : Delegated Unit :=
   { ref := art 80, phrase := .asStatuteProvides, matter := "훈장 기타의 영전 수여" }
 
 def art80Powers : List Power := [
-  { ref := art 80, holder := .office .president, act := "법률이 정하는 바에 의하여 훈장 기타의 영전을 수여" }]
+  { ref := art 80, holder := .office .president, what := "법률이 정하는 바에 의하여 훈장 기타의 영전을 수여" }]
 
 /-- 관련 조문: 영전에 특권 없음(제11조 ③), 국무회의 심의(제89조 8호) -/
 def art80CrossRefs : List Ref := [art 11 3, art 89 0 8]
@@ -412,8 +412,8 @@ inductive AddressMode | attendAndSpeak | letter
   deriving DecidableEq, Repr
 
 def art81Powers : List Power := [
-  { ref := art 81, holder := .office .president, act := "국회에 출석하여 발언" },
-  { ref := art 81, holder := .office .president, act := "서한으로 의견을 표시" }]
+  { ref := art 81, holder := .office .president, what := "국회에 출석하여 발언" },
+  { ref := art 81, holder := .office .president, what := "서한으로 의견을 표시" }]
 
 theorem art81_discretionary : art81Powers.all (!·.mandatory) = true := by decide
 
@@ -445,9 +445,9 @@ theorem art82_needs_writing (a : StateAct) (h : a.inWriting = false) : ¬ a.Form
   intro hf; rw [hf.1] at h; exact Bool.noConfusion h
 
 def art82Powers : List Power := [
-  { ref := art 82, holder := .office .president, act := "국법상 행위를 문서로써 함", mandatory := true },
-  { ref := art 82, holder := .office .primeMinister, act := "부서", mandatory := true },
-  { ref := art 82, holder := .office .stateCouncilMember, act := "관계 국무위원으로서 부서", mandatory := true }]
+  { ref := art 82, holder := .office .president, what := "국법상 행위를 문서로써 함", modality := .duty },
+  { ref := art 82, holder := .office .primeMinister, what := "부서", modality := .duty },
+  { ref := art 82, holder := .office .stateCouncilMember, what := "관계 국무위원으로서 부서", modality := .duty }]
 
 /-! ## 제83조 [구조] 겸직 금지 -/
 
@@ -515,6 +515,6 @@ def formerPresidentLaw : Delegated Unit :=
   { ref := art 85, phrase := .byStatute, matter := "전직대통령의 신분과 예우" }
 
 /-- 제85조의 대상 -/
-def art85Subject : Actor := .formerPresident
+def art85Subject : Actor := .office .formerPresident
 
 end KoreaConstitution.Ch04Executive

@@ -194,7 +194,7 @@ theorem art129_days_model (cal : Calendar) (start : Date) (a : Amendment) :
 
 theorem art129_confirmed_notice (a : Amendment) (h : a.Confirmed) : 20 ≤ a.noticeDays := h.2.1
 
-def art129Duty : Ch03Assembly.Competence :=
+def art129Duty : Competence :=
   { holder := .organ .president, modality := .duty, what := "제안된 헌법개정안을 20일 이상의 기간 공고", ref := art 129 }
 
 /-! ## 보강: 제130조 -/
@@ -270,10 +270,10 @@ def promptPromulgation : OpenNorm :=
   { ref := art 130 3, name := "즉시 공포", text := "대통령은 즉시 이를 공포하여야 한다" }
 
 /-- 제130조 ③: 확정과 공포 의무는 확정 조건(`Amendment.Confirmed`)에만 달려 있다 -/
-def art130Duty : Ch03Assembly.Competence :=
+def art130Duty : Competence :=
   { holder := .organ .president, modality := .duty, what := "확정된 헌법개정을 즉시 공포", ref := art 130 3 }
 
-def art128Proposal : List Ch03Assembly.Competence :=
+def art128Proposal : List Competence :=
   [{ holder := .organ .nationalAssembly, modality := .power, what := "헌법개정 발의 (재적의원 과반수)", ref := art 128 1 },
    { holder := .organ .president, modality := .power, what := "헌법개정 발의", ref := art 128 1 }]
 

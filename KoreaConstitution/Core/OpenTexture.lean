@@ -51,6 +51,8 @@ def necessity : OpenNorm :=
 /-- 제37조 ② 본질적 내용 침해 금지 -/
 def essenceIntact : OpenNorm :=
   { ref := art 37 2, name := "본질적인 내용을 침해하지 아니함", text := "제한하는 경우에도 자유와 권리의 본질적인 내용을 침해할 수 없다" }
+/-- 조문 r 의 "지체없이" (제53조 ⑥, 제76조 ③⑤, 제77조 ④ 등). 기간이 숫자로 정해지지 않은 개방적 시간 문구다. -/
+def promptly (r : Ref) : OpenNorm := { ref := r, name := "지체없이", text := "지체없이" }
 end OpenNorm
 
 end KoreaConstitution

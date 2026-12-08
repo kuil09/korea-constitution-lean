@@ -9,9 +9,9 @@ open KoreaConstitution
 /-! ## 제86조 [구조] 국무총리 -/
 
 def art86Powers : List Power := [
-  { ref := art 86 1, holder := .office .president, act := "국무총리 임명", consentOf := some (.organ .nationalAssembly) },
-  { ref := art 86 2, holder := .office .primeMinister, act := "대통령을 보좌", mandatory := true },
-  { ref := art 86 2, holder := .office .primeMinister, act := "대통령의 명을 받아 행정각부를 통할", mandatory := true }]
+  { ref := art 86 1, holder := .office .president, what := "국무총리 임명", consentOf := some (.organ .nationalAssembly) },
+  { ref := art 86 2, holder := .office .primeMinister, what := "대통령을 보좌", modality := .duty },
+  { ref := art 86 2, holder := .office .primeMinister, what := "대통령의 명을 받아 행정각부를 통할", modality := .duty }]
 
 /-- 국무총리 임명 한 건 -/
 structure PMAppointment where
@@ -37,10 +37,10 @@ example : (PMAppointment.mk true .discharged).Valid := by decide
 /-! ## 제87조 [구조] 국무위원 -/
 
 def art87Powers : List Power := [
-  { ref := art 87 1, holder := .office .president, act := "국무위원 임명", onProposalOf := some (.office .primeMinister) },
-  { ref := art 87 2, holder := .office .stateCouncilMember, act := "국정에 관하여 대통령을 보좌", mandatory := true },
-  { ref := art 87 2, holder := .office .stateCouncilMember, act := "국무회의의 구성원으로서 국정을 심의", mandatory := true },
-  { ref := art 87 3, holder := .office .primeMinister, act := "국무위원의 해임을 대통령에게 건의" }]
+  { ref := art 87 1, holder := .office .president, what := "국무위원 임명", onProposalOf := some (.office .primeMinister) },
+  { ref := art 87 2, holder := .office .stateCouncilMember, what := "국정에 관하여 대통령을 보좌", modality := .duty },
+  { ref := art 87 2, holder := .office .stateCouncilMember, what := "국무회의의 구성원으로서 국정을 심의", modality := .duty },
+  { ref := art 87 3, holder := .office .primeMinister, what := "국무위원의 해임을 대통령에게 건의" }]
 
 /-- 국무위원 임명 한 건 -/
 structure MinisterAppointment where
@@ -101,9 +101,9 @@ theorem art88_chair_ne_vice : councilChair ≠ councilViceChair := by decide
 
 /-- 제88조 ① 국무회의의 기능 -/
 def art88Powers : List Power := [
-  { ref := art 88 1, holder := .organ .stateCouncil, act := "정부의 권한에 속하는 중요한 정책을 심의", mandatory := true },
-  { ref := art 88 3, holder := .office .president, act := "국무회의 의장", mandatory := true },
-  { ref := art 88 3, holder := .office .primeMinister, act := "국무회의 부의장", mandatory := true }]
+  { ref := art 88 1, holder := .organ .stateCouncil, what := "정부의 권한에 속하는 중요한 정책을 심의", modality := .duty },
+  { ref := art 88 3, holder := .office .president, what := "국무회의 의장", modality := .duty },
+  { ref := art 88 3, holder := .office .primeMinister, what := "국무회의 부의장", modality := .duty }]
 
 /-- 제88조 ①: 국무회의는 심의 기관이다. 의결 기관이라는 문언은 없다. -/
 theorem art88_deliberative : (art88Powers.head?.map (·.act)) = some "정부의 권한에 속하는 중요한 정책을 심의" := rfl
@@ -156,9 +156,13 @@ theorem art89_item_count_matches :
     ((Text.article? 89).map (fun a => (a.paragraphs.map (·.items.length)).sum)) = some allMatters.length := by
   decide +kernel
 
-/-- 제89조 3호 "대통령령안" -/
-def decreeDraftSite : Delegated Unit :=
-  { ref := art 89 0 3, phrase := .presidentialDecree, matter := "국무회의 심의를 거칠 대통령령안" }
+/-- 제89조 3호 "대통령령안": 국무회의 심의의 대상일 뿐 무엇을 대통령령에 맡기는 자리가 아니다.
+    텍스트 계층은 이 자리를 위임이 아닌 언급(reference)으로 분류한다. -/
+def decreeDraftRef : Ref := art 89 0 3
+
+theorem art89_3_decree_draft_not_delegation :
+    Text.statuteMentions.any (fun m => m.article == 89 && m.item == 3 && m.phrase == "대통령령안") = true ∧
+    (Text.sitesOf .main 89).all (·.item != 3) = true := by decide +kernel
 /-- 제89조 16호: 법률이 정한 공무원과 국영기업체관리자 -/
 def keyAppointmentsLaw : Delegated (List String) :=
   { ref := art 89 0 16, phrase := .statuteDefined, matter := "국무회의 심의를 거쳐 임명할 공무원" }
@@ -247,7 +251,7 @@ structure AdvisoryCouncil where
 
 def elderCouncil : AdvisoryCouncil :=
   { organ := .nationalElderAdvisory, ref := art 90 1, mandatory := false,
-    topic := "국정의 중요한 사항", chair := some .immediatePastPresident }
+    topic := "국정의 중요한 사항", chair := some (.office .immediatePastPresident) }
 def securityCouncil : AdvisoryCouncil :=
   { organ := .nationalSecurityCouncil, ref := art 91 1, mandatory := true,
     topic := "국가안전보장에 관련되는 대외정책ㆍ군사정책과 국내정책의 수립", chair := some (.office .president) }
@@ -293,13 +297,13 @@ def economicCouncilLaw : Delegated Unit :=
   { ref := art 93 2, phrase := .byStatute, matter := "국민경제자문회의의 조직ㆍ직무범위 기타 필요한 사항" }
 
 def art90to93Powers : List Power := [
-  { ref := art 90 1, holder := .office .president, act := "국가원로자문회의를 둠" },
-  { ref := art 90 2, holder := .immediatePastPresident, act := "국가원로자문회의 의장", mandatory := true },
-  { ref := art 90 2, holder := .office .president, act := "직전대통령이 없을 때 의장 지명", mandatory := true },
-  { ref := art 91 1, holder := .office .president, act := "국가안전보장회의를 둠", mandatory := true },
-  { ref := art 91 2, holder := .office .president, act := "국가안전보장회의 주재", mandatory := true },
-  { ref := art 92 1, holder := .office .president, act := "민주평화통일자문회의를 둠" },
-  { ref := art 93 1, holder := .office .president, act := "국민경제자문회의를 둠" }]
+  { ref := art 90 1, holder := .office .president, what := "국가원로자문회의를 둠" },
+  { ref := art 90 2, holder := .office .immediatePastPresident, what := "국가원로자문회의 의장", modality := .duty },
+  { ref := art 90 2, holder := .office .president, what := "직전대통령이 없을 때 의장 지명", modality := .duty },
+  { ref := art 91 1, holder := .office .president, what := "국가안전보장회의를 둠", modality := .duty },
+  { ref := art 91 2, holder := .office .president, what := "국가안전보장회의 주재", modality := .duty },
+  { ref := art 92 1, holder := .office .president, what := "민주평화통일자문회의를 둠" },
+  { ref := art 93 1, holder := .office .president, what := "국민경제자문회의를 둠" }]
 
 /-! ## 제94조 [구조] 행정각부의 장 -/
 
@@ -324,7 +328,7 @@ theorem art94_head_not_active_duty (m : MinisterAppointment) (hm : m.Valid) : m.
   intro h; have := hm.2; rw [h] at this; exact Bool.noConfusion this
 
 def art94Powers : List Power := [
-  { ref := art 94, holder := .office .president, act := "행정각부의 장 임명", onProposalOf := some (.office .primeMinister) }]
+  { ref := art 94, holder := .office .president, what := "행정각부의 장 임명", onProposalOf := some (.office .primeMinister) }]
 
 /-! ## 제95조 [구조] 총리령·부령 -/
 
@@ -342,16 +346,19 @@ def ordinanceOf : Office → Option String
 theorem art95_issuers (o : Office) (h : (ordinanceOf o).isSome = true) : o = .primeMinister ∨ o = .ministryHead := by
   cases o <;> simp_all [ordinanceOf]
 
-def ordinanceDecreeSite : Delegated OrdinanceBasis :=
-  { ref := art 95, phrase := .presidentialDecree, matter := "대통령령의 위임에 의한 총리령ㆍ부령" }
+/-- 제95조 "법률이나 대통령령의 위임": 총리령·부령의 근거를 말하는 것이지 대통령령에 새로 맡기는 위임이 아니다.
+    텍스트 계층은 이 자리를 delegationSource 로 분류하고, 위임 자리는 총리령·부령 두 곳만 남긴다. -/
+theorem art95_decree_is_source :
+    Text.statuteMentions.any (fun m => m.article == 95 && m.kind == .delegationSource) = true ∧
+    (Text.sitesOf .main 95).map (·.kind) = [.ministerialOrdinance, .ministerialOrdinance] := by decide +kernel
 def pmOrdinanceSite : Delegated OrdinanceBasis :=
   { ref := art 95, phrase := .ministerialOrdinance, matter := "총리령" }
 def ministryOrdinanceSite : Delegated OrdinanceBasis :=
   { ref := art 95, phrase := .ministerialOrdinance, matter := "부령" }
 
 def art95Powers : List Power := [
-  { ref := art 95, holder := .office .primeMinister, act := "소관사무에 관하여 위임 또는 직권으로 총리령" },
-  { ref := art 95, holder := .office .ministryHead, act := "소관사무에 관하여 위임 또는 직권으로 부령" }]
+  { ref := art 95, holder := .office .primeMinister, what := "소관사무에 관하여 위임 또는 직권으로 총리령" },
+  { ref := art 95, holder := .office .ministryHead, what := "소관사무에 관하여 위임 또는 직권으로 부령" }]
 
 /-! ## 제96조 [구조] 행정각부 법정주의 -/
 
@@ -411,22 +418,13 @@ def auditChairTerm : Term := { length := .years 4, renewal := .once, ref := art 
 def auditCommissionerTerm : Term := { length := .years 4, renewal := .once, ref := art 98 3 }
 
 /-- 임기 규칙에 따라 이미 n 번 맡은 사람이 다시 맡을 수 있는가 -/
-def MayServeAgainUnder (t : Term) (n : Nat) : Prop :=
-  match t.renewal.maxTerms with
-  | some m => n + 1 ≤ m
-  | none => True
-
-instance (t : Term) (n : Nat) : Decidable (MayServeAgainUnder t n) := by
-  unfold MayServeAgainUnder
-  exact match t.renewal.maxTerms with
-    | some m => inferInstanceAs (Decidable (n + 1 ≤ m))
-    | none => instDecidableTrue
+abbrev MayServeAgainUnder (t : Term) (n : Nat) : Prop := t.MayServeAgain n
 
 theorem auditChair_mayServeAgain_iff (n : Nat) : MayServeAgainUnder auditChairTerm n ↔ n ≤ 1 := by
-  simp [MayServeAgainUnder, auditChairTerm, Renewal.maxTerms]
+  simp [MayServeAgainUnder, auditChairTerm]
 
 theorem auditCommissioner_mayServeAgain_iff (n : Nat) : MayServeAgainUnder auditCommissionerTerm n ↔ n ≤ 1 := by
-  simp [MayServeAgainUnder, auditCommissionerTerm, Renewal.maxTerms]
+  simp [MayServeAgainUnder, auditCommissionerTerm]
 
 /-- 제98조 ②: 원장은 1차 중임까지, 즉 세 번째 임기는 없다. -/
 theorem art98_chair_no_third_term : ¬ MayServeAgainUnder auditChairTerm 2 := by
@@ -450,8 +448,8 @@ theorem art98_max_years : (match auditChairTerm.length, auditChairTerm.renewal.m
 
 /-- 제98조 ②③ 임명 절차 -/
 def art98Powers : List Power := [
-  { ref := art 98 2, holder := .office .president, act := "감사원장 임명", consentOf := some (.organ .nationalAssembly) },
-  { ref := art 98 3, holder := .office .president, act := "감사위원 임명", onProposalOf := some (.office .auditChair) }]
+  { ref := art 98 2, holder := .office .president, what := "감사원장 임명", consentOf := some (.organ .nationalAssembly) },
+  { ref := art 98 3, holder := .office .president, what := "감사위원 임명", onProposalOf := some (.office .auditChair) }]
 
 /-- 감사원 인사 한 건 -/
 structure AuditAppointment where
@@ -462,20 +460,16 @@ structure AuditAppointment where
 
 /-- 제98조 ②③: 원장은 국회 동의, 감사위원은 원장 제청 -/
 def AuditAppointment.Valid (a : AuditAppointment) : Prop :=
-  match a.office with
-  | .auditChair => a.assemblyConsent = true
-  | .auditCommissioner => a.proposedByChair = true
-  | _ => False
+  (a.office = .auditChair ∧ a.assemblyConsent = true) ∨
+  (a.office = .auditCommissioner ∧ a.proposedByChair = true)
 
-instance (a : AuditAppointment) : Decidable a.Valid := by
-  unfold AuditAppointment.Valid
-  exact match a.office with
-    | .auditChair => inferInstanceAs (Decidable (a.assemblyConsent = true))
-    | .auditCommissioner => inferInstanceAs (Decidable (a.proposedByChair = true))
-    | .assemblyMember | .speaker | .deputySpeaker | .president | .primeMinister | .stateCouncilMember
-    | .ministryHead | .chiefJustice | .supremeJustice | .judge | .ccPresident | .ccJustice | .necChair
-    | .necMember | .prosecutorGeneral | .jointChiefsChair | .serviceChief | .nationalUniversityPresident
-    | .ambassador | .prosecutor | .publicOfficial => instDecidableFalse
+instance (a : AuditAppointment) : Decidable a.Valid :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+/-- 감사원장·감사위원이 아닌 직위의 임명은 이 규칙으로 유효해지지 않는다 -/
+theorem AuditAppointment.not_valid_other (a : AuditAppointment) (h1 : a.office ≠ .auditChair)
+    (h2 : a.office ≠ .auditCommissioner) : ¬ a.Valid := by
+  intro h; rcases h with ⟨h, _⟩ | ⟨h, _⟩ <;> contradiction
 
 /-- 제98조 ②: 국회 동의 없는 원장 임명은 무효 -/
 theorem art98_chair_needs_consent : ¬ (AuditAppointment.mk .auditChair false true).Valid := by
@@ -492,8 +486,8 @@ theorem art98_commissioner_needs_proposal :
 def settlementReportRecipients : List Actor := [.office .president, .organ .nationalAssembly]
 
 def art99Powers : List Power := [
-  { ref := art 99, holder := .organ .boardOfAudit, act := "세입ㆍ세출의 결산을 매년 검사", mandatory := true },
-  { ref := art 99, holder := .organ .boardOfAudit, act := "대통령과 차년도국회에 결과 보고", mandatory := true }]
+  { ref := art 99, holder := .organ .boardOfAudit, what := "세입ㆍ세출의 결산을 매년 검사", modality := .duty },
+  { ref := art 99, holder := .organ .boardOfAudit, what := "대통령과 차년도국회에 결과 보고", modality := .duty }]
 
 /-- 제99조: 검사 연도 y 의 결과는 y + 1 년도 국회에 보고된다 ("차년도국회") -/
 def reportAssemblyYear (y : Nat) : Nat := y + 1

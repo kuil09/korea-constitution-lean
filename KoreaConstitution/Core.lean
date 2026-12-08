@@ -6,3 +6,4 @@ import KoreaConstitution.Core.Organs
 import KoreaConstitution.Core.Delegation
 import KoreaConstitution.Core.OpenTexture
 import KoreaConstitution.Core.Rights
+import KoreaConstitution.Core.Allocation

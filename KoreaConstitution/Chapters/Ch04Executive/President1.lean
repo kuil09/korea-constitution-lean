@@ -45,8 +45,8 @@ theorem art66_executive_power_in_government :
 
 /-- 제66조의 책무(②③)는 대통령에게 지워진 의무다 (데이터). -/
 def art66Duties : List Power := [
-  { ref := art 66 2, holder := .office .president, act := "국가의 독립ㆍ영토의 보전ㆍ국가의 계속성과 헌법을 수호", mandatory := true },
-  { ref := art 66 3, holder := .office .president, act := "조국의 평화적 통일을 위한 성실한 의무", mandatory := true }]
+  { ref := art 66 2, holder := .office .president, what := "국가의 독립ㆍ영토의 보전ㆍ국가의 계속성과 헌법을 수호", modality := .duty },
+  { ref := art 66 3, holder := .office .president, what := "조국의 평화적 통일을 위한 성실한 의무", modality := .duty }]
 
 theorem art66_duties_are_mandatory : art66Duties.all (·.mandatory) = true := by decide
 
@@ -349,15 +349,10 @@ example : VacancyElectionOk .naive ⟨100⟩ ⟨160⟩ ∧ ¬ VacancyElectionOk 
 def presidentTerm : Term := { length := .years 5, renewal := .none, ref := art 70 }
 
 /-- 이미 n 번 대통령 임기를 마친 사람이 다시 대통령이 될 수 있는가 (제70조) -/
-def MayServeAgain (n : Nat) : Prop :=
-  match presidentTerm.renewal.maxTerms with
-  | some m => n + 1 ≤ m
-  | none => True
-
-instance (n : Nat) : Decidable (MayServeAgain n) := inferInstanceAs (Decidable (n + 1 ≤ 1))
+abbrev MayServeAgain (n : Nat) : Prop := presidentTerm.MayServeAgain n
 
 theorem mayServeAgain_iff (n : Nat) : MayServeAgain n ↔ n = 0 := by
-  simp [MayServeAgain, presidentTerm, Renewal.maxTerms]
+  simp [MayServeAgain, presidentTerm]
 
 /-- 제70조 "중임할 수 없다": 한 번 대통령을 지낸 사람은 다시 대통령이 될 수 없다. -/
 theorem art70_no_second_term (n : Nat) (h : 1 ≤ n) : ¬ MayServeAgain n := by
@@ -385,7 +380,7 @@ def oathText : String :=
 
 /-- 제69조: 대통령은 취임에 즈음하여 선서한다 (의무) -/
 def art69Powers : List Power := [
-  { ref := art 69, holder := .office .president, act := "취임에 즈음하여 선서", mandatory := true }]
+  { ref := art 69, holder := .office .president, what := "취임에 즈음하여 선서", modality := .duty }]
 
 /-! ## 제71조 [구조] 권한대행 -/
 
@@ -432,7 +427,7 @@ theorem art71_order_length (s : Statute actingOrderLaw) : (actingOrder s).length
   simp [actingOrder]
 
 def art71Powers : List Power := [
-  { ref := art 71, holder := .office .primeMinister, act := "대통령 권한대행 (1순위)", mandatory := true },
-  { ref := art 71, holder := .office .stateCouncilMember, act := "대통령 권한대행 (법률이 정한 순서)", mandatory := true }]
+  { ref := art 71, holder := .office .primeMinister, what := "대통령 권한대행 (1순위)", modality := .duty },
+  { ref := art 71, holder := .office .stateCouncilMember, what := "대통령 권한대행 (법률이 정한 순서)", modality := .duty }]
 
 end KoreaConstitution.Ch04Executive

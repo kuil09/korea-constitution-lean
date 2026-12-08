@@ -1,5 +1,3 @@
--- CORE-REQUEST: Core 권한 데이터 타입(Actor/Modality/Competence; Ch03Assembly 의 요청과 같음). 지금은 이 파일의 지역 사본.
--- CORE-REQUEST: Organ 에 관계 행정기관(제115조), 정당(제114조 ①·제116조 ②), 후보자(제116조 ②)를 둘 자리. 지금은 PendingActor.
 import KoreaConstitution.Core
 import KoreaConstitution.Text.Checks
 /-!
@@ -49,39 +47,10 @@ def done : List Nat := [114, 115, 116]
 ②선거에 관한 경비는 법률이 정하는 경우를 제외하고는 정당 또는 후보자에게 부담시킬 수 없다.
 -/
 
-/-! ## 지역 대체 (CORE-REQUEST 참조) -/
+/-! ## 공통 타입 -/
 
-/-- CORE-REQUEST 지역 대체: core 의 Organ·Office 에 없는 주체 -/
-inductive PendingActor
-  /-- 관계 행정기관 (제115조) -/
-  | relevantAgency
-  /-- 정당 (제114조 ①, 제116조 ②) -/
-  | politicalParty
-  /-- 후보자 (제116조 ②) -/
-  | candidate
-  deriving DecidableEq, Repr
+-- 권한·의무 데이터는 core 의 공통 타입 Actor, Modality, Competence (Core/Allocation.lean)를 쓴다.
 
-/-- CORE-REQUEST 지역 대체: 권한·의무의 주체 (Ch03Assembly.Actor 와 같은 모양) -/
-inductive Actor
-  | organ (o : Organ)
-  | office (o : Office)
-  | pending (p : PendingActor)
-  deriving DecidableEq, Repr
-
-/-- CORE-REQUEST 지역 대체: 조문 문구의 양태 -/
-inductive Modality | power | duty | prohibition | immunity
-  deriving DecidableEq, Repr
-
-/-- CORE-REQUEST 지역 대체: Ch03Assembly.Competence 와 같은 모양 -/
-structure Competence where
-  holder : Actor
-  modality : Modality
-  what : String
-  toward : Option Actor := none
-  onProposalOf : Option Actor := none
-  consentOf : Option Actor := none
-  ref : Ref
-  deriving DecidableEq, Repr
 
 /-! ## 제114조 [증명] -/
 
@@ -236,8 +205,8 @@ theorem art115_binding (s : InstructionScope) (h : s ≠ .other) : mustComply s 
 
 def art115 : List Competence :=
   [{ holder := .organ .necLower, modality := .power, what := "선거사무와 국민투표사무에 관한 필요한 지시",
-     toward := some (.pending .relevantAgency), ref := art 115 1 },
-   { holder := .pending .relevantAgency, modality := .duty, what := "지시에 응함",
+     toward := some (.organ .relevantAgency), ref := art 115 1 },
+   { holder := .organ .relevantAgency, modality := .duty, what := "지시에 응함",
      onProposalOf := some (.organ .necLower), ref := art 115 2 }]
 
 /-! ## 제116조 [구조] -/
@@ -266,7 +235,7 @@ def art116 : List Competence :=
   [{ holder := .organ .necLower, modality := .power, what := "선거운동의 관리", ref := art 116 1 },
    { holder := .organ .government, modality := .prohibition,
      what := "법률이 정하는 경우 외에 선거 경비를 정당 또는 후보자에게 부담시킴",
-     toward := some (.pending .candidate), ref := art 116 2 }]
+     toward := some (.office .candidate), ref := art 116 2 }]
 
 /-! # 단위 점검 -/
 

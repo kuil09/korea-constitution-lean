@@ -29,6 +29,13 @@ inductive Organ
   | localGovernment        -- 지방자치단체
   | localCouncil           -- 지방의회 (제118조)
   | armedForces            -- 국군
+  | state                  -- 국가 (제2조 ②, 제10조 등 "국가는 …")
+  | politicalParty         -- 정당 (제8조, 제111조 ① 3호, 제114조 ①)
+  | publicEntity           -- 공공단체 (제29조 ①)
+  | lowerCourts            -- 각급법원 (제101조 ②, 제102조 ③)
+  | justicesConference     -- 대법관회의 (제104조 ③)
+  | assemblyCommittee      -- 국회의 위원회 (제62조)
+  | relevantAgency         -- 관계 행정기관 (제115조)
   deriving DecidableEq, Repr, Inhabited
 
 def Organ.koName : Organ → String
@@ -40,6 +47,8 @@ def Organ.koName : Organ → String
   | .militaryCourts => "군사법원" | .constitutionalCourt => "헌법재판소"
   | .necCentral => "중앙선거관리위원회" | .necLower => "각급 선거관리위원회"
   | .localGovernment => "지방자치단체" | .localCouncil => "지방의회" | .armedForces => "국군"
+  | .state => "국가" | .politicalParty => "정당" | .publicEntity => "공공단체" | .lowerCourts => "각급법원"
+  | .justicesConference => "대법관회의" | .assemblyCommittee => "국회의 위원회" | .relevantAgency => "관계 행정기관"
 
 inductive Office
   | assemblyMember         -- 국회의원
@@ -65,6 +74,16 @@ inductive Office
   | ambassador             -- 대사 (제89조 16호)
   | prosecutor             -- 검사 (제12조 ③, 제16조)
   | publicOfficial         -- 공무원 일반 (제7조)
+  | governmentDelegate     -- 정부위원 (제62조)
+  | candidate              -- 후보자 (제116조 ②)
+  | localHead              -- 지방자치단체의 장 (제118조 ②)
+  | formerPresident        -- 전직대통령 (제85조)
+  | immediatePastPresident -- 직전대통령 (제90조 ②)
+  | presidentElect         -- 대통령 당선자 (제68조 ②)
+  | soldier                -- 군인 (제27조 ②, 제29조 ②, 제39조)
+  | militaryCivilian       -- 군무원 (제27조 ②, 제29조 ②)
+  | policeOfficer          -- 경찰공무원 (제29조 ②)
+  | lowerJudge             -- 대법원장과 대법관이 아닌 법관 (제104조 ③, 제105조 ③)
   deriving DecidableEq, Repr, Inhabited
 
 def Office.koName : Office → String
@@ -77,6 +96,10 @@ def Office.koName : Office → String
   | .prosecutorGeneral => "검찰총장" | .jointChiefsChair => "합동참모의장"
   | .serviceChief => "각군참모총장" | .nationalUniversityPresident => "국립대학교총장"
   | .ambassador => "대사" | .prosecutor => "검사" | .publicOfficial => "공무원"
+  | .governmentDelegate => "정부위원" | .candidate => "후보자" | .localHead => "지방자치단체의 장"
+  | .formerPresident => "전직대통령" | .immediatePastPresident => "직전대통령"
+  | .presidentElect => "대통령 당선자" | .soldier => "군인" | .militaryCivilian => "군무원"
+  | .policeOfficer => "경찰공무원" | .lowerJudge => "대법원장과 대법관이 아닌 법관"
 
 /-- 직위가 속한 기관 (속한 기관이 하나로 정해지지 않으면 none) -/
 def Office.organ : Office → Option Organ
@@ -85,9 +108,22 @@ def Office.organ : Office → Option Organ
   | .primeMinister | .stateCouncilMember | .ministryHead => some .government
   | .auditChair | .auditCommissioner => some .boardOfAudit
   | .chiefJustice | .supremeJustice => some .supremeCourt
-  | .judge => some .courts
+  | .judge | .lowerJudge => some .courts
+  | .localHead => some .localGovernment
   | .ccPresident | .ccJustice => some .constitutionalCourt
   | .necChair | .necMember => some .necCentral
   | _ => none
+
+/-- 군인 신분 (제86조 ③, 제87조 ④ "군인은 현역을 면한 후가 아니면 … 임명될 수 없다") -/
+inductive MilitaryStatus
+  | civilian
+  | activeDuty
+  | discharged
+  deriving DecidableEq, Repr, Inhabited
+
+/-- 제86조 ③, 제87조 ④: 현역이면 국무총리·국무위원으로 임명될 수 없다 -/
+def MilitaryStatus.Appointable : MilitaryStatus → Bool
+  | .activeDuty => false
+  | _ => true
 
 end KoreaConstitution

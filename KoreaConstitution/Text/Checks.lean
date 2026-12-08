@@ -3,6 +3,7 @@ import KoreaConstitution.Text.Classification
 import KoreaConstitution.Text.Delegations
 import KoreaConstitution.Core.Refs
 import KoreaConstitution.Core.OpenTexture
+import KoreaConstitution.Core.Delegation
 /-!
 # 텍스트 계층 점검
 
@@ -64,6 +65,80 @@ def refExists (r : KoreaConstitution.Ref) : Bool :=
 /-- 생성된 위임 자리 100곳이 모두 실제 조·항·호를 가리킨다 -/
 theorem delegation_sites_exist :
     delegationSites.all (fun d => refExists { part := d.part, art := d.article, para := d.paragraph, item := d.item }) = true := by
+  decide +kernel
+
+theorem statute_mentions_exist :
+    statuteMentions.all (fun d => refExists { part := d.part, art := d.article, para := d.paragraph, item := d.item }) = true := by
+  decide +kernel
+
+/-! ## 위임 자리 대조 도구 (각 단위가 공유)
+
+단위는 자기가 만든 `Delegated` 값들의 `siteKey` 목록이 `sitesOf`/`sitesIn` 과 같음을 `decide +kernel` 로 보인다. -/
+
+/-- core 위임 문구 → 텍스트 분류 -/
+def phraseKind : KoreaConstitution.DelegationPhrase → DelegationKind
+  | .byStatute => .byStatute
+  | .asStatuteProvides => .asStatuteProvides
+  | .statuteDefined => .statuteDefined
+  | .byStatuteMeans => .byStatuteMeans
+  | .presidentialDecree => .presidentialDecree
+  | .ministerialOrdinance => .ministerialOrdinance
+  | .internalRules => .internalRules
+  | .internationalLaw => .internationalLaw
+
+/-- 텍스트 분류 → core 위임 문구 -/
+def phraseOfKind : DelegationKind → KoreaConstitution.DelegationPhrase
+  | .byStatute => .byStatute
+  | .asStatuteProvides => .asStatuteProvides
+  | .statuteDefined => .statuteDefined
+  | .byStatuteMeans => .byStatuteMeans
+  | .presidentialDecree => .presidentialDecree
+  | .ministerialOrdinance => .ministerialOrdinance
+  | .internalRules => .internalRules
+  | .internationalLaw => .internationalLaw
+
+theorem phraseKind_phraseOfKind (k : DelegationKind) : phraseKind (phraseOfKind k) = k := by cases k <;> rfl
+
+/-- 위임 자리 대조용 요약: (부, 조, 항, 호, 종류) -/
+structure SiteKey where
+  part : KoreaConstitution.Part := .main
+  art : Nat
+  para : Nat
+  item : Nat
+  kind : DelegationKind
+  deriving DecidableEq, Repr
+
+def siteKey {α : Type} (d : KoreaConstitution.Delegated α) : SiteKey :=
+  { part := d.ref.part, art := d.ref.art, para := d.ref.para, item := d.ref.item, kind := phraseKind d.phrase }
+
+def textSiteKey (s : DelegationSite) : SiteKey :=
+  { part := s.part, art := s.article, para := s.paragraph, item := s.item, kind := s.kind }
+
+/-- 한 조의 위임 자리 (텍스트 순서) -/
+def sitesOf (p : KoreaConstitution.Part) (n : Nat) : List SiteKey :=
+  (delegationSites.filter (fun s => s.part == p && s.article == n)).map textSiteKey
+
+/-- 본문 제lo조~제hi조의 위임 자리 (텍스트 순서) -/
+def sitesIn (lo hi : Nat) : List SiteKey :=
+  (delegationSites.filter (fun s => s.part == .main && decide (lo ≤ s.article) && decide (s.article ≤ hi))).map textSiteKey
+
+/-- 한 조의 위임 자리 수 -/
+def siteCount (p : KoreaConstitution.Part) (n : Nat) : Nat := (sitesOf p n).length
+
+/-- 생성기가 찾은 본문·부칙 위임 자리 수와 위임 아닌 법률 언급 수 -/
+theorem delegation_site_total : delegationSites.length = 101 := by decide +kernel
+theorem statute_mention_total : statuteMentions.length = 39 := by decide +kernel
+
+/-- 제13조 ① "행위시의 법률에 의하여"는 위임 자리가 아니라 법률주의 언급으로 분류된다 -/
+theorem art13_legality_not_delegation :
+    siteCount .main 13 = 0 ∧
+    statuteMentions.any (fun m => m.article == 13 && m.paragraph == 1 && m.kind == .legality) = true := by
+  decide +kernel
+
+/-- 제12조 ①, 제41조 ②, 제50조 ②, 제107조 ③ 의 위임 자리를 생성기가 잡는다 -/
+theorem previously_missed_sites :
+    ((sitesOf .main 12).filter (·.para == 1)).length = 2 ∧ (sitesOf .main 41).any (·.para == 2) = true ∧
+    (sitesOf .main 50).any (·.para == 2) = true ∧ (sitesOf .main 107).any (·.para == 3) = true := by
   decide +kernel
 
 /-- 문자열 s 가 참조 r 의 조(항이 지정되면 그 항) 원문 안에 그대로 들어 있는가.

@@ -1,5 +1,3 @@
--- CORE-REQUEST: Core 권한 데이터 타입(Actor/Modality/Competence; Ch03Assembly 의 요청과 같음). 지금은 이 파일의 지역 사본.
--- CORE-REQUEST: Office 에 지방자치단체의 장(제118조 ②)을 추가해 달라. 지금은 PendingActor.localHead.
 import KoreaConstitution.Core
 import KoreaConstitution.Text.Checks
 /-!
@@ -36,35 +34,10 @@ def done : List Nat := [117, 118]
 ②지방의회의 조직ㆍ권한ㆍ의원선거와 지방자치단체의 장의 선임방법 기타 지방자치단체의 조직과 운영에 관한 사항은 법률로 정한다.
 -/
 
-/-! ## 지역 대체 (CORE-REQUEST 참조) -/
+/-! ## 공통 타입 -/
 
-/-- CORE-REQUEST 지역 대체: core 의 Organ·Office 에 없는 주체 -/
-inductive PendingActor
-  /-- 지방자치단체의 장 (제118조 ②) -/
-  | localHead
-  deriving DecidableEq, Repr
+-- 권한·의무 데이터는 core 의 공통 타입 Actor, Modality, Competence (Core/Allocation.lean)를 쓴다.
 
-/-- CORE-REQUEST 지역 대체: 권한·의무의 주체 (Ch03Assembly.Actor 와 같은 모양) -/
-inductive Actor
-  | organ (o : Organ)
-  | office (o : Office)
-  | pending (p : PendingActor)
-  deriving DecidableEq, Repr
-
-/-- CORE-REQUEST 지역 대체: 조문 문구의 양태 -/
-inductive Modality | power | duty | prohibition | immunity
-  deriving DecidableEq, Repr
-
-/-- CORE-REQUEST 지역 대체: Ch03Assembly.Competence 와 같은 모양 -/
-structure Competence where
-  holder : Actor
-  modality : Modality
-  what : String
-  toward : Option Actor := none
-  onProposalOf : Option Actor := none
-  consentOf : Option Actor := none
-  ref : Ref
-  deriving DecidableEq, Repr
 
 /-! ## 제117조 [구조] -/
 
@@ -131,7 +104,7 @@ theorem art118_council_mandatory (_s : Statute localOrganization) (l : LocalSetu
 
 def art118 : List Competence :=
   [{ holder := .organ .localGovernment, modality := .duty, what := "의회를 둠", ref := art 118 1 },
-   { holder := .pending .localHead, modality := .power, what := "지방자치단체의 장 (선임방법은 법률)", ref := art 118 2 }]
+   { holder := .office .localHead, modality := .power, what := "지방자치단체의 장 (선임방법은 법률)", ref := art 118 2 }]
 
 /-! # 단위 점검 -/
 

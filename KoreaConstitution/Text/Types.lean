@@ -66,6 +66,8 @@ inductive DelegationKind
   | ministerialOrdinance
   /-- 국회·대법원·헌재·선관위 등의 규칙 제정권 -/
   | internalRules
+  /-- "국제법과 조약이 정하는 바에 의하여" (제6조 ②) -/
+  | internationalLaw
   deriving DecidableEq, Repr, Inhabited
 
 /-- 텍스트에서 찾은 위임 문구 한 자리. `paragraph`·`item`이 0이면 번호 없음. -/
@@ -75,6 +77,32 @@ structure DelegationSite where
   paragraph : Nat
   item : Nat
   kind : DelegationKind
+  phrase : String
+  deriving DecidableEq, Repr, Inhabited
+
+/-- 위임이 아닌 '법률' 언급의 종류 -/
+inductive StatuteMentionKind
+  /-- 제13조 ① "행위시의 법률에 의하여": 형벌법규 법률주의. 범죄를 정하는 법률이 행위 당시의 것이어야 한다는 제약이지 위임이 아니다. -/
+  | legality
+  /-- 제103조 "헌법과 법률에 의하여" 심판: 구속력 -/
+  | bindingLaw
+  /-- 제49조 "헌법 또는 법률에 특별한 규정이 없는 한": 기본 규칙의 예외 유보 -/
+  | exceptionClause
+  /-- "법률에 저촉되지 아니하는 범위", "법령의 범위": 하위 규범의 한계 -/
+  | subordination
+  /-- 제75조·제95조: 명령 제정권의 근거로서의 법률 -/
+  | delegationSource
+  /-- 법률안, 법률의 효력 등 법률을 대상으로만 가리키는 자리 -/
+  | reference
+  deriving DecidableEq, Repr, Inhabited
+
+/-- 위임이 아닌 '법률' 언급 한 자리 -/
+structure StatuteMention where
+  part : Part
+  article : Nat
+  paragraph : Nat
+  item : Nat
+  kind : StatuteMentionKind
   phrase : String
   deriving DecidableEq, Repr, Inhabited
 

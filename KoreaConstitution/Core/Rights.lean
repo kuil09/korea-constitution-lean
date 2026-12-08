@@ -56,4 +56,14 @@ theorem Restriction.not_permitted_without_purpose (r : Restriction) (h : r.purpo
     ¬ r.Permitted := by
   intro hp; have := hp.2.1; rw [h] at this; exact Bool.noConfusion this
 
+/-- 제37조 ② 위에 조문별 금지를 더한 허용 판정 (예: 제21조 ② 허가·검열 금지, 제13조 ② 소급입법 금지).
+    extra 는 그 조문이 추가로 요구하는 조건이다. -/
+def Restriction.PermittedWith (r : Restriction) (extra : Prop) : Prop := r.Permitted ∧ extra
+
+theorem Restriction.PermittedWith.permitted {r : Restriction} {e : Prop} (h : r.PermittedWith e) :
+    r.Permitted := h.1
+
+theorem Restriction.not_permittedWith_of_not {r : Restriction} {e : Prop} (h : ¬ e) :
+    ¬ r.PermittedWith e := fun hp => h hp.2
+
 end KoreaConstitution

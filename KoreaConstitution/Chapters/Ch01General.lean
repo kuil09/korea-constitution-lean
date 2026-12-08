@@ -1,7 +1,3 @@
--- CORE-REQUEST: Organ.state (국가 전체). 제2조 ②, 제8조 ③, 제9조 등 "국가는 …"의 의무 주체가 Organ에 없다. 지금은 국소 Bearer.state 로 대신한다.
--- CORE-REQUEST: Organ.politicalParty 또는 별도 타입 (정당). 제8조 ④ 해산 심판의 피청구인. 지금은 국소 Bearer.party.
--- CORE-REQUEST: DelegationPhrase.internationalLaw ("국제법과 조약이 정하는 바에 의하여", 제6조 ②). 법률 위임이 아니라 국제법 위임이라 Delegated 에 맞는 문구 종류가 없다. 지금은 국소 IntlDelegated.
--- CORE-REQUEST: 공통 "권한·의무 배분" 레코드 (주체, 양태, 내용, 제안·동의·상대 기관). Ch01·Ch02 가 각자 Allocation 을 따로 정의하고 있다.
 import KoreaConstitution.Core
 import KoreaConstitution.Text.Checks
 /-!
@@ -33,65 +29,15 @@ def done : List Nat := [1, 2, 3, 4, 5, 6, 7, 8, 9]
 
 theorem done_eq_workList : done = workList.map (·.1) := by decide
 
-/-! ## 국소 보조 정의 (core 요청이 받아들여지면 대체) -/
+/-! ## 공통 타입
 
-/-- 권한·의무의 주체. core 의 `Organ`/`Office`를 감싸고, core 에 없는 주체만 국소로 둔다 (CORE-REQUEST 참고). -/
-inductive Bearer
-  | organ (o : Organ)
-  | office (o : Office)
-  /-- 국가 (CORE-REQUEST: Organ.state) -/
-  | state
-  /-- 정당 (CORE-REQUEST) -/
-  | party
-  deriving DecidableEq, Repr, Inhabited
+권한·의무 배분은 core 의 `Actor`(=`Bearer`), `Modality`, `Competence`(=`Allocation`)를 쓴다.
+위임 자리 대조 도구는 `Text.Checks`의 `SiteKey`, `siteKey`, `sitesIn`을 쓴다. -/
 
-/-- 배분의 양태 -/
-inductive Modality
-  /-- 할 수 있다 (권한) -/
-  | power
-  /-- 하여야 한다 / 의무를 진다 -/
-  | duty
-  /-- 받는다 / 보장된다 -/
-  | entitlement
-  deriving DecidableEq, Repr, Inhabited
-
-/-- 권한·의무 한 건: 누가, 어떤 양태로, 무엇을, 누구에게(상대 기관) -/
-structure Allocation where
-  ref : Ref
-  bearer : Bearer
-  modality : Modality
-  what : String
-  /-- 상대 기관 (제소를 받는 기관 등) -/
-  toward : Option Bearer := none
-  deriving DecidableEq, Repr, Inhabited
-
-/-- 위임 문구 종류를 텍스트 계층의 분류로 옮긴다 (위임 자리 대조용) -/
-def phraseKind : DelegationPhrase → Text.DelegationKind
-  | .byStatute => .byStatute
-  | .asStatuteProvides => .asStatuteProvides
-  | .statuteDefined => .statuteDefined
-  | .byStatuteMeans => .byStatuteMeans
-  | .presidentialDecree => .presidentialDecree
-  | .ministerialOrdinance => .ministerialOrdinance
-  | .internalRules => .internalRules
-
-/-- 위임 자리 대조용 요약: (조, 항, 호, 종류) -/
-structure SiteKey where
-  art : Nat
-  para : Nat
-  item : Nat
-  kind : Text.DelegationKind
-  deriving DecidableEq, Repr
-
-def siteKey {α : Type} (d : Delegated α) : SiteKey :=
-  { art := d.ref.art, para := d.ref.para, item := d.ref.item, kind := phraseKind d.phrase }
-
-def textSiteKey (s : Text.DelegationSite) : SiteKey :=
-  { art := s.article, para := s.paragraph, item := s.item, kind := s.kind }
+open KoreaConstitution.Text (SiteKey siteKey textSiteKey)
 
 /-- 이 단위(제1~9조)의 본문 위임 자리 -/
-def unitSites : List SiteKey :=
-  (Text.delegationSites.filter (fun s => s.part == .main && decide (1 ≤ s.article) && decide (s.article ≤ 9))).map textSiteKey
+def unitSites : List SiteKey := Text.sitesIn 1 9
 
 /-!
 ## 제1조 [술어]
@@ -130,7 +76,7 @@ def overseasNationalsProtection : Delegated Situation :=
 
 /-- 제2조 ②: 국가의 재외국민 보호 의무 -/
 def art2_duty : Allocation :=
-  { ref := art 2 2, bearer := .state, modality := .duty, what := "재외국민을 보호할 의무" }
+  { ref := art 2 2, holder := .organ .state, modality := .duty, what := "재외국민을 보호할 의무" }
 
 /-- 제2조 ①: 국민 요건은 헌법이 조건을 걸지 않은 위임이므로 어떤 법률 값도 헌법 조건을 지킨다. -/
 theorem art2_1_any_statute_respects (s : Statute nationalityRequirements) : s.Respects := trivial
@@ -183,7 +129,7 @@ def armedForcesNeutrality : OpenNorm :=
 
 /-- 제5조 ②: 사명과 중립 의무의 주체는 국군 -/
 def art5_duty : Allocation :=
-  { ref := art 5 2, bearer := .organ .armedForces, modality := .duty, what := "안전보장과 국토방위의 의무 수행, 정치적 중립성 준수" }
+  { ref := art 5 2, holder := .organ .armedForces, modality := .duty, what := "안전보장과 국토방위의 의무 수행, 정치적 중립성 준수" }
 
 /-!
 ## 제6조 [구조]
@@ -228,16 +174,9 @@ theorem art6_1_needs_conclusion (t : Treaty) (h : t.concludedPerConstitution = f
 example : art6_1_treatyClause ⟨true, true⟩ := by decide
 example : ¬ art6_1_treatyClause ⟨true, false⟩ := by decide
 
-/-- 제6조 ② "국제법과 조약이 정하는 바에 의하여": 법률이 아니라 국제법에 맡긴 사항.
-    core 의 `Delegated`는 법률 위임용 문구만 있어서 국소 구조로 둔다 (CORE-REQUEST). -/
-structure IntlDelegated where
-  ref : Ref
-  matter : String
-  deriving DecidableEq, Repr
-
-/-- 제6조 ②: 외국인의 지위 -/
-def foreignersStatus : IntlDelegated :=
-  { ref := art 6 2, matter := "외국인의 지위 보장의 내용" }
+/-- 제6조 ② "국제법과 조약이 정하는 바에 의하여": 법률이 아니라 국제법에 맡긴 사항 (core `DelegationPhrase.internationalLaw`). -/
+def foreignersStatus : Delegated Situation :=
+  { ref := art 6 2, phrase := .internationalLaw, matter := "외국인의 지위 보장의 내용" }
 
 /-- 제6조 ②: 외국인의 지위 보장 (주체 문구) -/
 def foreignersRight : Right :=
@@ -275,7 +214,7 @@ theorem art7_2_respects_iff (s : Statute civilServiceGuarantee) :
 
 /-- 제7조: 주체는 공무원 일반 -/
 def art7_duty : Allocation :=
-  { ref := art 7 1, bearer := .office .publicOfficial, modality := .duty, what := "국민전체에 대한 봉사, 국민에 대한 책임" }
+  { ref := art 7 1, holder := .office .publicOfficial, modality := .duty, what := "국민전체에 대한 봉사, 국민에 대한 책임" }
 
 /-!
 ## 제8조 [구조]
@@ -332,10 +271,10 @@ def partySubsidy : Delegated Situation :=
 
 /-- 제8조 ③: 국가는 보조"할 수 있다" (의무가 아니라 권한) -/
 def art8_3_subsidy : Allocation :=
-  { ref := art 8 3, bearer := .state, modality := .power, what := "정당운영에 필요한 자금 보조" }
+  { ref := art 8 3, holder := .organ .state, modality := .power, what := "정당운영에 필요한 자금 보조" }
 /-- 제8조 ③: 정당은 보호를 받는다 -/
 def art8_3_protection : Allocation :=
-  { ref := art 8 3, bearer := .party, modality := .entitlement, what := "법률이 정하는 국가의 보호" }
+  { ref := art 8 3, holder := .organ .politicalParty, modality := .entitlement, what := "법률이 정하는 국가의 보호" }
 
 /-- 제8조 ④ 해산 사유. 제4조의 "자유민주적 기본질서"와 문구가 다르므로 다른 규범으로 둔다. -/
 def democraticBasicOrder : OpenNorm :=
@@ -343,7 +282,7 @@ def democraticBasicOrder : OpenNorm :=
 
 /-- 제8조 ④: 정부의 해산 제소 권한, 상대는 헌법재판소 -/
 def art8_4_petition : Allocation :=
-  { ref := art 8 4, bearer := .organ .government, modality := .power, what := "정당해산의 제소",
+  { ref := art 8 4, holder := .organ .government, modality := .power, what := "정당해산의 제소",
     toward := some (.organ .constitutionalCourt) }
 
 /-- 제8조 ④ 교차 참조: 헌재 관장(제111조 ① 3호), 인용 정족수(제113조 ①), 국무회의 심의(제89조 14호) -/
@@ -401,7 +340,7 @@ def culturalHeritage : OpenNorm :=
   { ref := art 9, name := "전통문화의 계승·발전과 민족문화의 창달", text := "국가는 전통문화의 계승ㆍ발전과 민족문화의 창달에 노력하여야 한다" }
 
 def art9_duty : Allocation :=
-  { ref := art 9, bearer := .state, modality := .duty, what := "전통문화 계승·발전, 민족문화 창달 노력" }
+  { ref := art 9, holder := .organ .state, modality := .duty, what := "전통문화 계승·발전, 민족문화 창달 노력" }
 
 /-! ## 단위 점검 -/
 
@@ -421,17 +360,17 @@ def allocations : List Allocation :=
 
 /-- 위임 값 (텍스트 계층 순서대로) -/
 def delegationKeys : List SiteKey :=
-  [siteKey nationalityRequirements, siteKey overseasNationalsProtection, siteKey civilServiceGuarantee,
+  [siteKey nationalityRequirements, siteKey overseasNationalsProtection, siteKey foreignersStatus, siteKey civilServiceGuarantee,
    siteKey partyProtection, siteKey partySubsidy]
 
 -- 인용문은 원문 그대로다
 #guard openNorms.all (fun n => Text.quotes n.ref n.text)
 #guard rights.all (fun r => Text.quotes r.ref r.text)
 
-/-- 위임 자리 5곳이 모두 (조·항·종류까지) 대응하는 `Delegated` 값을 가진다 -/
+/-- 위임 자리 6곳(제6조 ② 국제법 위임 포함)이 모두 (조·항·종류까지) 대응하는 `Delegated` 값을 가진다 -/
 theorem delegations_match_sites : delegationKeys = unitSites := by decide +kernel
 
-/-- 조별 위임 자리 수가 맞는다 (제2조 2, 제7조 1, 제8조 2, 나머지 0) -/
+/-- 조별 위임 자리 수가 맞는다 (제2조 2, 제6조 1, 제7조 1, 제8조 2, 나머지 0) -/
 theorem delegation_counts :
     (List.range' 1 9).all (fun n => (delegationKeys.filter (·.art == n)).length ==
       (Text.delegationSites.filter (fun s => s.part == .main && s.article == n)).length) = true := by

@@ -1,9 +1,3 @@
--- CORE-REQUEST: Office에 전직대통령(제85조), 직전대통령(제90조 ②), 대통령 당선자(제68조 ②)를 추가해 주세요. 지금은 Ch04Executive.Actor의 지역 생성자 formerPresident, immediatePastPresident, presidentElect로 대신합니다.
--- CORE-REQUEST: 권한 데이터 타입(주체, 행위, 제청, 동의, 의무/재량, Ref)을 core에 두면 구조 단위들이 같은 모양을 씁니다. 지금은 Ch04Executive.Power와 Actor(Organ/Office 감싸기)로 대신합니다.
--- CORE-REQUEST: Text.DelegationKind → DelegationPhrase 변환과 위임 자리 키(Ref × DelegationPhrase)를 core 또는 Text.Checks에 두면 단위마다 위임 자리 대조를 같은 방식으로 할 수 있습니다. 지금은 Ch04Executive.phraseOfKind, siteKey.
--- CORE-REQUEST: 임기 규칙 일반 술어 "이미 n번 맡은 사람이 다시 맡을 수 있는가"(Renewal.maxTerms 기반)를 core Time에 두면 제70조·제98조·제105조·제112조가 같이 씁니다. 지금은 Ch04Executive.MayServeAgainUnder.
--- CORE-REQUEST: "지체없이"(제76조 ③⑤, 제77조 ④ 등)를 core의 공통 OpenNorm 생성자로 두면 좋겠습니다. 지금은 Ch04Executive.promptly.
--- CORE-REQUEST: 군인 신분(현역/전역/민간인, 제86조 ③·제87조 ④)을 core에 두면 좋겠습니다. 지금은 Ch04Executive.MilitaryStatus.
 import KoreaConstitution.Core
 import KoreaConstitution.Text.Checks
 import KoreaConstitution.Chapters.Ch04Executive.Common
@@ -335,8 +329,8 @@ def unitSites : List SiteKey := [
   delegatedKey electionLaw, delegatedKey actingOrderLaw, delegatedKey armedForcesCommandLaw, delegatedKey armedForcesOrganizationLaw,
   delegatedKey presidentialDecreeSite, delegatedKey martialLawProcedureLaw, delegatedKey specialMeasuresLaw, delegatedKey appointmentLaw,
   delegatedKey clemencyGrantLaw, delegatedKey clemencyMattersLaw, delegatedKey honorsLaw, delegatedKey incompatiblePostsLaw, delegatedKey formerPresidentLaw,
-  delegatedKey decreeDraftSite, delegatedKey keyAppointmentsLaw, delegatedKey elderCouncilLaw, delegatedKey securityCouncilLaw,
-  delegatedKey unificationCouncilLaw, delegatedKey economicCouncilLaw, delegatedKey ordinanceDecreeSite, delegatedKey pmOrdinanceSite,
+  delegatedKey keyAppointmentsLaw, delegatedKey elderCouncilLaw, delegatedKey securityCouncilLaw,
+  delegatedKey unificationCouncilLaw, delegatedKey economicCouncilLaw, delegatedKey pmOrdinanceSite,
   delegatedKey ministryOrdinanceSite, delegatedKey ministriesLaw, delegatedKey auditedBodiesLaw, delegatedKey boardOfAuditLaw]
 
 /-- 제66조~제100조의 원문 위임 자리 -/
@@ -348,22 +342,22 @@ theorem delegations_match_text : unitSites = textSites := by decide +kernel
 
 /-- 조별 위임 수 일치 (제66조~제100조 각각) -/
 def siteCountMatches (n : Nat) : Bool :=
-  (unitSites.filter (·.1.art == n)).length == (Text.delegationSites.filter (fun s => s.part == .main && s.article == n)).length
+  (unitSites.filter (·.art == n)).length == (Text.delegationSites.filter (fun s => s.part == .main && s.article == n)).length
 
 theorem delegation_counts_per_article : (workList.map (·.1)).all siteCountMatches = true := by decide +kernel
 
 /-- 모든 위임 값의 참조가 원문에 있다 -/
-theorem delegation_refs_exist : unitSites.all (fun k => Text.refExists k.1) = true := by decide +kernel
+theorem delegation_refs_exist : unitSites.all (fun k => Text.refExists { part := k.part, art := k.art, para := k.para, item := k.item }) = true := by decide +kernel
 
 /-- 제85조·제96조·제100조처럼 법률에 맡기는 조의 입법 의무 -/
 def legislativeDuties : List Power := [
-  { ref := art 85, holder := .organ .nationalAssembly, act := "전직대통령의 신분과 예우를 법률로 정함", mandatory := true },
-  { ref := art 96, holder := .organ .nationalAssembly, act := "행정각부의 설치ㆍ조직과 직무범위를 법률로 정함", mandatory := true },
-  { ref := art 97, holder := .office .president, act := "대통령 소속하에 감사원을 둠 (감사원의 소속)", mandatory := true },
-  { ref := art 97, holder := .organ .boardOfAudit, act := "결산, 회계검사, 직무감찰", mandatory := true },
-  { ref := art 100, holder := .organ .nationalAssembly, act := "감사원의 조직ㆍ직무범위ㆍ감사위원의 자격ㆍ감사대상공무원의 범위를 법률로 정함", mandatory := true },
-  { ref := art 83, holder := .office .president, act := "국무총리ㆍ국무위원ㆍ행정각부의 장 기타 법률이 정하는 공사의 직을 겸하지 않음", mandatory := true },
-  { ref := art 84, holder := .office .president, act := "재직 중 형사상 소추를 받지 아니함 (내란ㆍ외환 제외)" }]
+  { ref := art 85, holder := .organ .nationalAssembly, what := "전직대통령의 신분과 예우를 법률로 정함", modality := .duty },
+  { ref := art 96, holder := .organ .nationalAssembly, what := "행정각부의 설치ㆍ조직과 직무범위를 법률로 정함", modality := .duty },
+  { ref := art 97, holder := .office .president, what := "대통령 소속하에 감사원을 둠 (감사원의 소속)", modality := .duty },
+  { ref := art 97, holder := .organ .boardOfAudit, what := "결산, 회계검사, 직무감찰", modality := .duty },
+  { ref := art 100, holder := .organ .nationalAssembly, what := "감사원의 조직ㆍ직무범위ㆍ감사위원의 자격ㆍ감사대상공무원의 범위를 법률로 정함", modality := .duty },
+  { ref := art 83, holder := .office .president, what := "국무총리ㆍ국무위원ㆍ행정각부의 장 기타 법률이 정하는 공사의 직을 겸하지 않음", modality := .duty },
+  { ref := art 84, holder := .office .president, what := "재직 중 형사상 소추를 받지 아니함 (내란ㆍ외환 제외)" }]
 
 /-- 이 단위의 권한·의무 데이터 전부 -/
 def unitPowers : List Power :=
@@ -381,7 +375,7 @@ theorem power_refs_in_unit : unitPowers.all (fun p => 66 ≤ p.ref.art && p.ref.
 /-- 구조 조문은 모두 권한 데이터나 위임 값이 하나 이상 있다 -/
 theorem structure_articles_covered :
     ((workList.filter (·.2 == .structureOnly)).map (·.1)).all
-      (fun n => unitPowers.any (·.ref.art == n) || unitSites.any (·.1.art == n)) = true := by decide +kernel
+      (fun n => unitPowers.any (·.ref.art == n) || unitSites.any (·.art == n)) = true := by decide +kernel
 
 /-- 이 단위의 개방적 규범 전부 -/
 def unitNorms : List OpenNorm :=

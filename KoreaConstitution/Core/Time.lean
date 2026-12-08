@@ -23,6 +23,9 @@ instance : LT Date := ⟨fun a b => a.day < b.day⟩
 instance (a b : Date) : Decidable (a ≤ b) := inferInstanceAs (Decidable (a.day ≤ b.day))
 instance (a b : Date) : Decidable (a < b) := inferInstanceAs (Decidable (a.day < b.day))
 
+@[simp] theorem Date.le_iff (a b : Date) : a ≤ b ↔ a.day ≤ b.day := Iff.rfl
+@[simp] theorem Date.lt_iff (a b : Date) : a < b ↔ a.day < b.day := Iff.rfl
+
 def Date.addDays (d : Date) (n : Nat) : Date := ⟨d.day + n⟩
 /-- a 부터 b 까지 지난 일수 (b < a 면 0) -/
 def Date.daysSince (b a : Date) : Nat := b.day - a.day
@@ -64,6 +67,74 @@ def AtLeastAfter (cal : Calendar) (start : Date) (s : Span) (stop : Date) : Prop
 def NoLaterThanBefore (cal : Calendar) (t : Date) (s : Span) (deadline : Date) : Prop :=
   cal.add t s ≤ deadline
 
+instance decWithin (cal : Calendar) (a : Date) (s : Span) (t : Date) : Decidable (Within cal a s t) :=
+  inferInstanceAs (Decidable (a ≤ t ∧ t ≤ cal.add a s))
+instance decAtLeastAfter (cal : Calendar) (start : Date) (s : Span) (stop : Date) :
+    Decidable (AtLeastAfter cal start s stop) :=
+  inferInstanceAs (Decidable (cal.add start s ≤ stop))
+instance decNoLaterThanBefore (cal : Calendar) (t : Date) (s : Span) (d : Date) :
+    Decidable (NoLaterThanBefore cal t s d) :=
+  inferInstanceAs (Decidable (cal.add t s ≤ d))
+
+/-- 일 단위 기간이면 달력과 상관없이 산술로 판정된다. -/
+theorem within_days_iff (cal : Calendar) (a t : Date) (n : Nat) :
+    Within cal a (.days n) t ↔ a.day ≤ t.day ∧ t.day ≤ a.day + n := by
+  simp [Within, cal.add_days, Date.addDays]
+
+/-- 그레고리력 달력 날짜. 법적 기간 계산이 아니라 날짜를 일수로 옮기는 산술만 한다. -/
+structure CivilDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving DecidableEq, Repr, Inhabited
+
+/-- 0000년 3월 1일부터 센 일수로 바꾼다 (days-from-civil, 역산 그레고리력). 월·일 범위는 검사하지 않는다. -/
+def CivilDate.toDate (c : CivilDate) : Date :=
+  let y := if c.month ≤ 2 then c.year - 1 else c.year
+  let era := y / 400
+  let yoe := y - era * 400
+  let mp := (c.month + 9) % 12
+  let doy := (153 * mp + 2) / 5 + c.day - 1
+  let doe := yoe * 365 + yoe / 4 - yoe / 100 + doy
+  ⟨era * 146097 + doe⟩
+
+-- 산술 점검: 1988년은 윤년이라 2월 28일과 3월 1일 사이가 2일, 1987년 10월 29일부터 1988년 2월 25일까지 119일.
+example : (CivilDate.toDate ⟨1988, 3, 1⟩).day - (CivilDate.toDate ⟨1988, 2, 28⟩).day = 2 := by decide
+example : (CivilDate.toDate ⟨1987, 3, 1⟩).day - (CivilDate.toDate ⟨1987, 2, 28⟩).day = 1 := by decide
+example : (CivilDate.toDate ⟨1988, 2, 25⟩).day - (CivilDate.toDate ⟨1987, 10, 29⟩).day = 119 := by decide
+
+/-- 교체일 s 앞: 종전 주체가 직무를 행한다 (s 전일까지) -/
+def BeforeSwitch (s t : Date) : Prop := t < s
+/-- 교체일 s 부터: 새 주체가 직무를 행한다 -/
+def FromSwitch (s t : Date) : Prop := s ≤ t
+
+instance decBeforeSwitch (s t : Date) : Decidable (BeforeSwitch s t) := inferInstanceAs (Decidable (t < s))
+instance decFromSwitch (s t : Date) : Decidable (FromSwitch s t) := inferInstanceAs (Decidable (s ≤ t))
+
+/-- 어느 날이든 종전 주체와 새 주체 가운데 정확히 하나만 직무를 행한다 -/
+theorem switch_exclusive (s t : Date) : BeforeSwitch s t ↔ ¬ FromSwitch s t := by
+  simp only [BeforeSwitch, FromSwitch, Date.lt_iff, Date.le_iff]; omega
+
+/-- 인계: 교체일 전에는 outgoing, 교체일부터는 incoming 이 직무를 행한다 (부칙 제3조 ②, 제4조 ①, 제6조) -/
+structure Handover (α : Type) where
+  switch : Date
+  outgoing : α
+  incoming : α
+  ref : Ref
+  deriving Repr
+
+def Handover.actor {α : Type} (h : Handover α) (t : Date) : α :=
+  if t < h.switch then h.outgoing else h.incoming
+
+theorem Handover.actor_before {α : Type} (h : Handover α) (t : Date) (ht : BeforeSwitch h.switch t) :
+    h.actor t = h.outgoing := by
+  simp [Handover.actor, BeforeSwitch] at *; omega
+
+theorem Handover.actor_from {α : Type} (h : Handover α) (t : Date) (ht : FromSwitch h.switch t) :
+    h.actor t = h.incoming := by
+  simp only [Handover.actor, FromSwitch, Date.le_iff, Date.lt_iff] at *
+  rw [ite_eq_right_of_eq_false _ _ (by simp; omega)]
+
 /-- 연임·중임 규칙 -/
 inductive Renewal
   /-- "중임할 수 없다" -/
@@ -89,5 +160,34 @@ def Renewal.maxTerms : Renewal → Option Nat
   | .once => some 2
   | .unlimited => Option.none
   | .unspecified => Option.none
+
+/-- 임기 규칙에 따라 이미 n 번 맡은 사람이 한 번 더 맡을 수 있는가 (제70조, 제98조, 제105조, 제112조) -/
+def Renewal.MayServeAgain (r : Renewal) (n : Nat) : Prop :=
+  match r.maxTerms with
+  | some m => n + 1 ≤ m
+  | Option.none => True
+
+instance Renewal.decMayServeAgain : (r : Renewal) → (n : Nat) → Decidable (r.MayServeAgain n)
+  | .none, n => inferInstanceAs (Decidable (n + 1 ≤ 1))
+  | .once, n => inferInstanceAs (Decidable (n + 1 ≤ 2))
+  | .unlimited, _ => instDecidableTrue
+  | .unspecified, _ => instDecidableTrue
+
+@[simp] theorem Renewal.mayServeAgain_none (n : Nat) : Renewal.none.MayServeAgain n ↔ n = 0 := by
+  simp only [Renewal.MayServeAgain, Renewal.maxTerms]; omega
+@[simp] theorem Renewal.mayServeAgain_once (n : Nat) : Renewal.once.MayServeAgain n ↔ n ≤ 1 := by
+  simp only [Renewal.MayServeAgain, Renewal.maxTerms]; omega
+@[simp] theorem Renewal.mayServeAgain_unlimited (n : Nat) : Renewal.unlimited.MayServeAgain n := by
+  simp [Renewal.MayServeAgain, Renewal.maxTerms]
+@[simp] theorem Renewal.mayServeAgain_unspecified (n : Nat) : Renewal.unspecified.MayServeAgain n := by
+  simp [Renewal.MayServeAgain, Renewal.maxTerms]
+
+/-- 임기 값에 대한 같은 규칙 -/
+def Term.MayServeAgain (t : Term) (n : Nat) : Prop := t.renewal.MayServeAgain n
+
+instance Term.decMayServeAgain (t : Term) (n : Nat) : Decidable (t.MayServeAgain n) :=
+  Renewal.decMayServeAgain t.renewal n
+
+@[simp] theorem Term.mayServeAgain_iff (t : Term) (n : Nat) : t.MayServeAgain n ↔ t.renewal.MayServeAgain n := Iff.rfl
 
 end KoreaConstitution

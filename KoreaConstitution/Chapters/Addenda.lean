@@ -1,9 +1,5 @@
 import KoreaConstitution.Core
 import KoreaConstitution.Text.Checks
--- CORE-REQUEST: civil (year, month, day) dates and their conversion to Date (Core/Time.lean says Date has no calendar conversion, but 부칙 제1조 and the 전문 date line are civil dates). Stand-in: Addenda.CivilDate with toDate (days-from-civil, proleptic Gregorian).
--- CORE-REQUEST: Decidable instances for Within, AtLeastAfter, NoLaterThanBefore (Core/Time.lean). Stand-in: local instances in Addenda.
--- CORE-REQUEST: Date.lt / Date.le unfolding lemmas (a < b ↔ a.day < b.day). Stand-in: Addenda.date_lt_iff, date_le_iff.
--- CORE-REQUEST: a shared "handover at a switch date" notion (old body acts strictly before the date, new one from it) used by 부칙 제3조 ②, 제4조 ①, 제6조. Stand-in: Addenda.BeforeSwitch / FromSwitch.
 /-!
 # 부칙
 
@@ -36,30 +32,9 @@ def done : List Nat := [1, 2, 3, 4, 5, 6]
 
 /-! ## 지역 도구 -/
 
-theorem date_lt_iff (a b : Date) : a < b ↔ a.day < b.day := Iff.rfl
-theorem date_le_iff (a b : Date) : a ≤ b ↔ a.day ≤ b.day := Iff.rfl
-
-instance (cal : Calendar) (t : Date) (s : Span) (d : Date) : Decidable (NoLaterThanBefore cal t s d) :=
-  inferInstanceAs (Decidable (cal.add t s ≤ d))
-instance (cal : Calendar) (a : Date) (s : Span) (t : Date) : Decidable (Within cal a s t) :=
-  inferInstanceAs (Decidable (a ≤ t ∧ t ≤ cal.add a s))
-
-/-- 달력 날짜. 헌법 본문이 말하는 날짜(부칙 제1조의 시행일, 전문의 날짜줄)를 적기 위한 것이다. -/
-structure CivilDate where
-  year : Nat
-  month : Nat
-  day : Nat
-  deriving DecidableEq, Repr
-
-/-- 그레고리력 날짜를 'Date'(일수)로: 0000년 3월 1일부터 센 일수 (days-from-civil). 법적 규칙이 아니라 산술이다. -/
-def CivilDate.toDate (c : CivilDate) : Date :=
-  let y := if c.month ≤ 2 then c.year - 1 else c.year
-  let era := y / 400
-  let yoe := y - era * 400
-  let mp := (c.month + 9) % 12
-  let doy := (153 * mp + 2) / 5 + c.day - 1
-  let doe := yoe * 365 + yoe / 4 - yoe / 100 + doy
-  ⟨era * 146097 + doe⟩
+-- 날짜 비교 보조정리, Within/NoLaterThanBefore 판정, CivilDate, BeforeSwitch/FromSwitch 는 core(Core/Time.lean)의 것을 쓴다.
+theorem date_lt_iff (a b : Date) : a < b ↔ a.day < b.day := Date.lt_iff a b
+theorem date_le_iff (a b : Date) : a ≤ b ↔ a.day ≤ b.day := Date.le_iff a b
 
 /-- 기간과 근거 -/
 structure Timing where
@@ -67,17 +42,6 @@ structure Timing where
   span : Span
   deriving DecidableEq, Repr
 
-/-- 교체일 s 앞: 종전 것이 직무를 행한다 (s 전일까지) -/
-def BeforeSwitch (s t : Date) : Prop := t < s
-/-- 교체일 s 부터: 새 것이 직무를 행한다 -/
-def FromSwitch (s t : Date) : Prop := s ≤ t
-
-instance (s t : Date) : Decidable (BeforeSwitch s t) := inferInstanceAs (Decidable (t < s))
-instance (s t : Date) : Decidable (FromSwitch s t) := inferInstanceAs (Decidable (s ≤ t))
-
-/-- 어느 날이든 종전과 새 것 가운데 정확히 하나만 직무를 행한다: 빈틈도 겹침도 없다. -/
-theorem switch_exclusive (s t : Date) : BeforeSwitch s t ↔ ¬ FromSwitch s t := by
-  simp only [BeforeSwitch, FromSwitch, date_lt_iff, date_le_iff]; omega
 
 /-! ## 부칙 제1조 [증명] 시행일 -/
 
@@ -402,15 +366,9 @@ def countedTerms (first : Date) (starts : List Date) : Nat :=
   (starts.filter (fun t => decide (first ≤ t))).length
 
 /-- 임기 제한(core의 'Renewal.maxTerms')에 비추어 이미 센 임기 수 'counted' 다음에 임기를 시작할 수 있는가 -/
-def TermStartable (r : Renewal) (counted : Nat) : Prop :=
-  match r.maxTerms with
-  | some k => counted < k
-  | Option.none => True
+def TermStartable (r : Renewal) (counted : Nat) : Prop := r.MayServeAgain counted
 
-instance (r : Renewal) (n : Nat) : Decidable (TermStartable r n) :=
-  match h : r.maxTerms with
-  | some k => if hk : n < k then isTrue (by simp [TermStartable, h, hk]) else isFalse (by simp [TermStartable, h, hk])
-  | Option.none => isTrue (by simp [TermStartable, h])
+instance (r : Renewal) (n : Nat) : Decidable (TermStartable r n) := inferInstanceAs (Decidable (r.MayServeAgain n))
 
 theorem addendum4_every_incumbent_classified :
     ∀ i : Incumbent, i ∈ Incumbent.all := by intro i; cases i <;> decide
@@ -454,7 +412,7 @@ theorem addendum4_prior_terms_not_counted (first : Date) (starts : List Date)
 theorem addendum4_fresh_start (r : Renewal) (hr : r.maxTerms ≠ some 0) (first : Date) (starts : List Date)
     (h : ∀ t ∈ starts, t < first) : TermStartable r (countedTerms first starts) := by
   rw [addendum4_prior_terms_not_counted first starts h]
-  unfold TermStartable
+  unfold TermStartable Renewal.MayServeAgain
   cases hm : r.maxTerms with
   | none => trivial
   | some k =>

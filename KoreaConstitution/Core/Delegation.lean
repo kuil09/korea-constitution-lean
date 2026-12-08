@@ -21,6 +21,7 @@ inductive DelegationPhrase
   | presidentialDecree   -- 대통령령
   | ministerialOrdinance -- 총리령·부령
   | internalRules        -- 규칙 제정권
+  | internationalLaw     -- 국제법과 조약이 정하는 바에 의하여 (제6조 ②). 법률 위임이 아니라 국제법에 맡김
   deriving DecidableEq, Repr, Inhabited
 
 /-- 헌법이 법률에 맡긴 사항 -/

@@ -1,6 +1,3 @@
--- CORE-REQUEST: Core 에 권한 데이터 타입(Actor = Organ | Office, Modality = power/duty/prohibition/immunity, Competence = holder·modality·what·toward·onProposalOf·consentOf·ref)을 두어 달라. 구조 조문을 장마다 같은 모양으로 적기 위해서다. 지금은 Ch03Assembly.Competence 로 대신한다 (Ch06·Ch07·Ch08 에도 같은 지역 사본).
--- CORE-REQUEST: Office 에 정부위원(제62조), Organ 에 국회의 위원회(제62조)를 추가해 달라. 지금은 PendingActor 로 대신한다.
--- CORE-REQUEST: gen_text.py 위임 탐지가 제41조 ② "법률로 정하되"와 제50조 ② "법률이 정하는 바에 의한다"를 놓친다. 지금은 extraDelegations 로 따로 센다.
 import KoreaConstitution.Core
 import KoreaConstitution.Text.Checks
 /-!
@@ -348,46 +345,7 @@ theorem dismissal_eq_impeach_other (s : Nat) (v : Vote) :
 
 /-! # 단위 공통: 권한 데이터, 위임, 상호 참조 (core 요청의 지역 대체) -/
 
-/-- CORE-REQUEST 지역 대체: core 의 `Organ`·`Office`에 없는 주체. -/
-inductive PendingActor
-  /-- 국회의 위원회 (제62조) -/
-  | committee
-  /-- 정부위원 (제62조) -/
-  | governmentDelegate
-  deriving DecidableEq, Repr
-
-/-- CORE-REQUEST 지역 대체: 권한·의무의 주체 -/
-inductive Actor
-  | organ (o : Organ)
-  | office (o : Office)
-  | pending (p : PendingActor)
-  deriving DecidableEq, Repr
-
-/-- CORE-REQUEST 지역 대체: 조문 문구의 양태 -/
-inductive Modality
-  /-- "할 수 있다", "권한을 가진다", "동의권을 가진다" -/
-  | power
-  /-- "하여야 한다" -/
-  | duty
-  /-- "할 수 없다" -/
-  | prohibition
-  /-- "책임을 지지 아니한다", "체포되지 아니한다" -/
-  | immunity
-  deriving DecidableEq, Repr
-
-/-- CORE-REQUEST 지역 대체: 누가 무엇을 (누구의 제안·동의로) 할 수 있거나 해야 하는가 -/
-structure Competence where
-  holder : Actor
-  modality : Modality
-  what : String
-  /-- 상대방 -/
-  toward : Option Actor := none
-  /-- 누구의 제청·건의·요구로 -/
-  onProposalOf : Option Actor := none
-  /-- 누구의 동의·의결·승인을 얻어 -/
-  consentOf : Option Actor := none
-  ref : Ref
-  deriving DecidableEq, Repr
+-- 권한·의무 데이터는 core 의 공통 타입 Actor, Modality, Competence (Core/Allocation.lean)를 쓴다.
 
 /-- 국회 -/
 abbrev assembly : Actor := .organ .nationalAssembly
@@ -440,8 +398,7 @@ theorem art41_any_violation_fails (m : ElectionMethod) (p : ElectionPrinciple) (
 example : (ElectionMethod.mk true true true true).Compliant ∧ ¬ (ElectionMethod.mk true true false true).Compliant := by
   decide
 
-/-- 제41조 ②: 국회의원의 수는 법률로 정하되 200인 이상.
-    생성된 위임 목록은 이 자리("법률로 정하되")를 잡지 못했다(`extraDelegations` 참조). -/
+/-- 제41조 ②: 국회의원의 수는 법률로 정하되 200인 이상 -/
 def seatCount : Delegated Nat :=
   { ref := art 41 2, phrase := .byStatute, matter := "국회의원의 수", constraint := fun n => 200 ≤ n }
 
@@ -830,7 +787,7 @@ theorem art50_tie_cannot_close (v : Vote) (h : 2 * v.yes = v.present) :
   · simp only [votePasses, closureQuorumB_passes, Majority] at hv; omega
   · exact Bool.noConfusion hv
 
-/-- 제50조 ②: 비공개 회의내용의 공표. 생성된 위임 목록은 "법률이 정하는 바에 의한다"를 잡지 못했다. -/
+/-- 제50조 ②: 비공개 회의내용의 공표는 법률이 정하는 바에 의한다 -/
 def closedMinutesPublication : Delegated Unit :=
   { ref := art 50 2, phrase := .asStatuteProvides, matter := "공개하지 아니한 회의내용의 공표" }
 
@@ -1012,9 +969,13 @@ def ProvisionalPurpose.ref : ProvisionalPurpose → Ref
   | .statutoryObligations => art 54 3 2
   | .approvedProjects => art 54 3 3
 
-/-- 제54조 ③ 1호의 "법률에 의하여 설치된" 기관·시설 (위임 자리 하나로 센다) -/
-def statutoryInstitutions : Delegated Unit :=
-  { ref := art 54 3 1, phrase := .byStatuteMeans, matter := "법률에 의하여 설치된 기관 또는 시설" }
+/-- 제54조 ③ 1호의 "헌법이나 법률에 의하여 설치된" 기관·시설. 이미 설치된 기관을 가리키는 말이지
+    입법자에게 사항을 맡기는 위임이 아니므로, 텍스트 계층은 이 자리를 위임 아닌 법률 언급(reference)으로 분류한다. -/
+def statutoryInstitutionsRef : Ref := art 54 3 1
+
+theorem art54_3_1_is_reference :
+    Text.statuteMentions.any (fun m => m.article == 54 && m.paragraph == 3 && m.item == 1 && m.kind == .reference) = true :=
+  by decide +kernel
 
 /-- 시점 t 에 예산안이 아직 의결되지 않았는가 (passedOn: 의결일) -/
 def unpassedAt : Option Date → Date → Bool
@@ -1187,7 +1148,7 @@ def auditProcedure : Delegated Unit :=
 
 /-- 제62조의 정부 측 출석자 -/
 def art62Attendees : List Actor :=
-  [.office .primeMinister, .office .stateCouncilMember, .pending .governmentDelegate]
+  [.office .primeMinister, .office .stateCouncilMember, .office .governmentDelegate]
 
 def art62 : List Competence :=
   (art62Attendees.map fun a =>
@@ -1373,28 +1334,24 @@ theorem structure_articles_have_competences :
     [40, 43, 45, 48, 52, 55, 56, 58, 59, 60, 61, 62].all (fun a => competences.any (·.ref.art == a)) = true := by
   decide
 
-/-- 이 단위의 위임 값 전부 (Ref 로 모음, 조 순서) -/
+/-- 이 단위의 위임 값 전부 (텍스트 순서). 제41조 ②, 제50조 ②는 생성기 수정 뒤 위임 자리로 잡힌다. -/
+def delegationKeys : List Text.SiteKey :=
+  [Text.siteKey seatCount, Text.siteKey electoralMatters, Text.siteKey incompatibleOffices,
+    Text.siteKey regularSessionConvening, Text.siteKey closedMinutesPublication, Text.siteKey taxation,
+    Text.siteKey auditProcedure, Text.siteKey assemblyRules, Text.siteKey otherImpeachable]
+
+/-- 위임 값의 참조 -/
 def delegations : List Ref :=
-  [electoralMatters.ref, incompatibleOffices.ref, regularSessionConvening.ref, statutoryInstitutions.ref,
-    taxation.ref, auditProcedure.ref, assemblyRules.ref, otherImpeachable.ref]
+  [seatCount.ref, electoralMatters.ref, incompatibleOffices.ref, regularSessionConvening.ref,
+    closedMinutesPublication.ref, taxation.ref, auditProcedure.ref, assemblyRules.ref, otherImpeachable.ref]
 
-/-- 생성된 위임 목록이 잡지 못한 위임 (제41조 ② "법률로 정하되", 제50조 ② "법률이 정하는 바에 의한다") -/
-def extraDelegations : List Ref := [seatCount.ref, closedMinutesPublication.ref]
-
-/-- 위임 값이 생성된 위임 자리와 조·항·호까지 하나씩 맞는다 (따라서 조별 개수도 같다) -/
-theorem delegations_match_sites :
-    delegations.map (fun r => (r.art, r.para, r.item)) =
-      (Text.delegationSites.filter (fun d => d.part == .main && 40 ≤ d.article && d.article ≤ 65)).map
-        (fun d => (d.article, d.paragraph, d.item)) := by decide +kernel
-
-theorem extra_delegations_not_in_sites :
-    extraDelegations.all (fun r => !(Text.delegationSites.any
-      (fun d => d.article == r.art && d.paragraph == r.para))) = true := by decide +kernel
+/-- 위임 값이 생성된 위임 자리와 조·항·호·종류까지 하나씩 맞는다 (따라서 조별 개수도 같다) -/
+theorem delegations_match_sites : delegationKeys = Text.sitesIn 40 65 := by decide +kernel
 
 /-- 이 단위가 다른 조를 가리키는 참조 -/
 def crossRefs : List Ref := [art 49, art 53 4, art 73, art 101, art 104, art 111 4, art 114 2, art 113 1]
 
-theorem cross_refs_exist : (crossRefs ++ extraDelegations ++ delegations).all Text.refExists = true := by decide +kernel
+theorem cross_refs_exist : (crossRefs ++ [statutoryInstitutionsRef] ++ delegations).all Text.refExists = true := by decide +kernel
 
 /-- 이 단위의 개방적 규범 -/
 def openNorms : List OpenNorm := [integrity, nationalInterest, positionAbuse, securityFinding, importantOrg, majorBurden,

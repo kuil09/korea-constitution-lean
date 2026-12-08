@@ -1,11 +1,5 @@
 import KoreaConstitution.Core
 import KoreaConstitution.Text.Checks
--- CORE-REQUEST: Organ.lowerCourts (각급법원, 제101조 ②, 제102조 ③). Stand-in: Ch05Courts.Actor.lowerCourts.
--- CORE-REQUEST: Organ.justicesConference (대법관회의, 제104조 ③). Stand-in: Ch05Courts.Actor.justicesConference.
--- CORE-REQUEST: Office.lowerJudge ("대법원장과 대법관이 아닌 법관", 제104조 ③, 제105조 ③). Stand-in: Ch05Courts.JudgeRank.lowerJudge, which maps to Office.judge.
--- CORE-REQUEST: shared Actor / Modality / Provision types ("who holds which power or duty" as data). Stand-in: Ch05Courts.Actor, Modality, Provision.
--- CORE-REQUEST: Decidable instances for Within, AtLeastAfter, NoLaterThanBefore (Core/Time.lean). Stand-in: local instances in Ch05Courts.
--- CORE-REQUEST: a delegation-site counting helper (Text.delegationSitesOf : Part → Nat → List (Nat × Nat)). Stand-in: Ch05Courts.sitesOf.
 /-!
 # 제5장 법원
 
@@ -13,7 +7,7 @@ import KoreaConstitution.Text.Checks
 규칙은 CONTRIBUTING.md. 조문 원문은 'KoreaConstitution.Text'에 있고 아래 주석은 읽기 편하게 옮긴 사본이다.
 
 구성
-* 지역 어휘: 'Actor', 'Modality', 'Provision', 'JudgeRank' (core에 없는 기관·직위의 임시 대역)
+* 공통 어휘: core 의 'Actor', 'Modality', 'Competence'('Provision'은 그 별칭). 'JudgeRank'는 세 직급을 core 'Office'에 대응시킨다.
 * 제101~103조: 사법권의 귀속, 조직, 심판의 독립 (구조와 술어)
 * 제104조: 임명 연쇄 (제청 → 동의 → 임명), 순서와 행위자를 정리로 증명
 * 제105조: 임기와 정년 (증명 조): 임기, 연임 한도, 정년 위임, 달력에 대한 임기 창
@@ -45,43 +39,15 @@ theorem workList_matches : workList = Text.classesOfChapter 5 := by decide +kern
 /-- 완료한 조 번호. CONTRIBUTING.md의 완료 기준을 채운 조만 넣는다. -/
 def done : List Nat := [101, 102, 103, 104, 105, 106, 107, 108, 109, 110]
 
-/-! ## 지역 어휘 (core 요청 전까지의 대역) -/
+/-! ## 공통 어휘 -/
 
-/-- 행위자: core의 'Organ'과 'Office'를 감싸고, core에 없는 둘만 더한다. -/
-inductive Actor
-  | organ (o : Organ)
-  | office (o : Office)
-  /-- 각급법원 (제101조 ②) -/
-  | lowerCourts
-  /-- 대법관회의 (제104조 ③) -/
-  | justicesConference
-  deriving DecidableEq, Repr
-
-/-- 권한·의무의 양태 -/
-inductive Modality
-  /-- "속한다", "가진다" -/
-  | holds
-  /-- "~한다", "~하여야 한다" -/
-  | must
-  /-- "~할 수 있다", "둘 수 있다" -/
-  | may
-  /-- "~할 수 없다" -/
-  | mustNot
-  deriving DecidableEq, Repr
-
-/-- 누가 무엇을 하는가 하나 -/
-structure Provision where
-  ref : Ref
-  subject : Actor
-  modality : Modality
-  what : String
-  deriving DecidableEq, Repr
+/-- 누가 무엇을 하는가 하나 (core `Competence`; 주체는 `subject`로도 읽는다) -/
+abbrev Provision := Competence
 
 /-- 사람 번호 (법률이 자격·퇴직 요건을 정할 때 쓰는 술어의 인자). 사람 타입은 core에 없다. -/
 abbrev PersonId := Nat
 
-/-- 법관의 직급. core의 'Office'에는 "대법원장과 대법관이 아닌 법관"이 따로 없어서
-    'lowerJudge'를 'Office.judge'로 대응시킨다. -/
+/-- 법관의 직급. "대법원장과 대법관이 아닌 법관"은 core 'Office.lowerJudge'에 대응한다. -/
 inductive JudgeRank
   | chiefJustice
   | justice
@@ -91,7 +57,7 @@ inductive JudgeRank
 def JudgeRank.office : JudgeRank → Office
   | .chiefJustice => .chiefJustice
   | .justice => .supremeJustice
-  | .lowerJudge => .judge
+  | .lowerJudge => .lowerJudge
 
 def JudgeRank.all : List JudgeRank := [.chiefJustice, .justice, .lowerJudge]
 
@@ -102,24 +68,18 @@ theorem JudgeRank.office_organ_is_court (r : JudgeRank) :
     r.office.organ = some Organ.supremeCourt ∨ r.office.organ = some Organ.courts := by
   cases r <;> decide
 
-/-- 위임 자리 점검용: 이 조에 대해 생성된 위임 자리의 (항, 호) 목록 (본문만) -/
-def sitesOf (n : Nat) : List (Nat × Nat) :=
-  (Text.delegationSites.filter (fun s => s.part == Part.main && s.article == n)).map
-    (fun s => (s.paragraph, s.item))
-
-/-- 'Within', 'AtLeastAfter', 'NoLaterThanBefore'의 판정 가능성 (core 요청 전까지의 대역) -/
-instance (cal : Calendar) (a : Date) (s : Span) (t : Date) : Decidable (Within cal a s t) :=
-  inferInstanceAs (Decidable (a ≤ t ∧ t ≤ cal.add a s))
+/-- 위임 자리 점검용: 이 조에 대해 생성된 위임 자리의 (항, 호) 목록 (본문만, Text.sitesOf 를 줄인 것) -/
+def sitesOf (n : Nat) : List (Nat × Nat) := (Text.sitesOf .main n).map (fun k => (k.para, k.item))
 
 /-! ## 제101조 [구조] -/
 
 /-- 제101조 ① 사법권의 귀속과 ② 조직 -/
 def art101Provisions : List Provision := [
-  ⟨art 101 1, .organ .courts, .holds, "사법권"⟩,
-  ⟨art 101 2, .organ .courts, .must, "최고법원인 대법원과 각급법원으로 조직된다"⟩]
+  .simple (art 101 1) (.organ .courts) .vests "사법권",
+  .simple (art 101 2) (.organ .courts) .duty "최고법원인 대법원과 각급법원으로 조직된다"]
 
 /-- 제101조 ②: 법원의 층위. 첫째가 최고법원이다. -/
-def courtTiers : List Actor := [.organ .supremeCourt, .lowerCourts]
+def courtTiers : List Actor := [.organ .supremeCourt, .organ .lowerCourts]
 
 /-- 제101조 ①: 법원은 법관으로 구성된다. -/
 structure Composition where
@@ -150,9 +110,9 @@ theorem art101_qualification_left_to_statute (s : Statute judgeQualification) : 
 /-! ## 제102조 [구조] -/
 
 def art102Provisions : List Provision := [
-  ⟨art 102 1, .organ .supremeCourt, .may, "부를 둘 수 있다"⟩,
-  ⟨art 102 2, .organ .supremeCourt, .must, "대법관을 둔다"⟩,
-  ⟨art 102 2, .organ .supremeCourt, .may, "법률이 정하는 바에 의하여 대법관이 아닌 법관을 둘 수 있다"⟩]
+  .simple (art 102 1) (.organ .supremeCourt) .power "부를 둘 수 있다",
+  .simple (art 102 2) (.organ .supremeCourt) .duty "대법관을 둔다",
+  .simple (art 102 2) (.organ .supremeCourt) .power "법률이 정하는 바에 의하여 대법관이 아닌 법관을 둘 수 있다"]
 
 /-- 제102조 ②: 법률이 정하는 바에 의하여 대법원에 두는 대법관 아닌 법관의 수 (0이면 두지 않음) -/
 def nonJusticeJudgesOnSupremeCourt : Delegated Nat :=
@@ -168,10 +128,10 @@ def courtOrganization : Delegated (Actor → CourtOrg) :=
 
 /-- 제102조 ②: 대법관을 두는 것은 의무이고 대법관 아닌 법관은 임의다. -/
 theorem art102_justices_required_others_optional :
-    (art102Provisions.filter (fun p => p.ref.para == 2)).map (·.modality) = [Modality.must, Modality.may] := by decide
+    (art102Provisions.filter (fun p => p.ref.para == 2)).map (·.modality) = [Modality.duty, Modality.power] := by decide
 
 /-- 제102조 ①: 부는 임의다. -/
-theorem art102_chambers_optional : (art102Provisions.head?.map (·.modality)) = some Modality.may := by decide
+theorem art102_chambers_optional : (art102Provisions.head?.map (·.modality)) = some Modality.power := by decide
 
 /-! ## 제103조 [술어] -/
 
@@ -184,9 +144,13 @@ def independence : OpenNorm :=
 
 def art103Norms : List OpenNorm := [lawBound, conscience, independence]
 
-/-- 제103조: 법관이 헌법과 법률에 구속되는 점에서 법률이 채울 자리 (심판의 기준이 되는 법률의 이름) -/
-def adjudicationLaw : Delegated (List String) :=
-  { ref := art 103, phrase := .byStatuteMeans, matter := "심판의 기준이 되는 법률" }
+/-- 제103조 "헌법과 법률에 의하여" 심판한다: 법관을 구속하는 기준을 말하는 것이지 입법자에게 사항을 맡기는 위임이 아니다.
+    텍스트 계층은 이 자리를 위임 아닌 법률 언급(bindingLaw)으로 분류한다. -/
+def adjudicationLawRef : Ref := art 103
+
+theorem art103_binding_not_delegation :
+    Text.statuteMentions.any (fun m => m.article == 103 && m.kind == .bindingLaw) = true ∧ sitesOf 103 = [] := by
+  decide +kernel
 
 /-- 제103조: 이 조의 의무자는 모든 직급의 법관이다 (판정 가능한 부분). -/
 def art103Binds : JudgeRank → Bool := fun _ => true
@@ -246,7 +210,7 @@ def chain : JudgeRank → AppointmentChain
   | .lowerJudge =>
     { ref := art 104 3
       rank := .lowerJudge
-      steps := [⟨.consent, .justicesConference⟩, ⟨.appoint, .office .chiefJustice⟩] }
+      steps := [⟨.consent, .organ .justicesConference⟩, ⟨.appoint, .office .chiefJustice⟩] }
 
 def strictlyIncreasing : List Nat → Bool
   | a :: b :: t => decide (a < b) && strictlyIncreasing (b :: t)
@@ -308,7 +272,7 @@ theorem art104_top_two_not_complete_without_assembly (r : JudgeRank) (hr : r ≠
 
 /-- 제104조 ③: 대법관회의의 동의 없이는 그 밖의 법관 임명이 완료되지 않는다. -/
 theorem art104_lower_judges_not_complete_without_conference (done : List Step)
-    (h : ⟨Act.consent, Actor.justicesConference⟩ ∉ done) :
+    (h : ⟨Act.consent, Actor.organ .justicesConference⟩ ∉ done) :
     ¬ (chain .lowerJudge).Completed done := by
   intro hc; exact h (hc _ (by decide))
 
@@ -323,6 +287,11 @@ def justiceTerm : Term := { length := .years 6, renewal := .unlimited, ref := ar
 
 /-- 제105조 ③: 그 밖의 법관 임기 10년, 법률이 정하는 바에 따라 연임 가능 -/
 def lowerJudgeTerm : Term := { length := .years 10, renewal := .unlimited, ref := art 105 3 }
+
+/-- 제105조 ①: 대법원장은 중임할 수 없다. 제105조 ②③: 대법관·법관은 연임 횟수가 헌법에 정해져 있지 않다 (core `Term.MayServeAgain`) -/
+theorem art105_chief_single_term : chiefJusticeTerm.MayServeAgain 0 ∧ ¬ chiefJusticeTerm.MayServeAgain 1 := by decide
+theorem art105_justice_no_constitutional_cap (n : Nat) : justiceTerm.MayServeAgain n := by
+  simp [justiceTerm]
 
 def termOf : JudgeRank → Term
   | .chiefJustice => chiefJusticeTerm
@@ -557,9 +526,9 @@ def DisabilityRetirementAllowed (s : Statute disabilityRetirement) (p : PersonId
   Permissible .retirementForDisability g = true ∧ s.value p
 
 def art106Provisions : List Provision := [
-  ⟨art 106 1, .office .judge, .mustNot, "탄핵 또는 금고 이상의 형의 선고에 의하지 아니하고는 파면되지 아니한다"⟩,
-  ⟨art 106 1, .office .judge, .mustNot, "징계처분에 의하지 아니하고는 정직ㆍ감봉 기타 불리한 처분을 받지 아니한다"⟩,
-  ⟨art 106 2, .office .judge, .may, "중대한 심신상의 장해로 직무를 수행할 수 없을 때에는 법률이 정하는 바에 의하여 퇴직하게 할 수 있다"⟩]
+  .simple (art 106 1) (.office .judge) .prohibition "탄핵 또는 금고 이상의 형의 선고에 의하지 아니하고는 파면되지 아니한다",
+  .simple (art 106 1) (.office .judge) .prohibition "징계처분에 의하지 아니하고는 정직ㆍ감봉 기타 불리한 처분을 받지 아니한다",
+  .simple (art 106 2) (.office .judge) .power "중대한 심신상의 장해로 직무를 수행할 수 없을 때에는 법률이 정하는 바에 의하여 퇴직하게 할 수 있다"]
 
 theorem art106_dismissal_iff (g : Ground) :
     Permissible .dismissal g = true ↔ g = .impeachment ∨ g = .sentenceOfImprisonmentOrHeavier := by
@@ -613,16 +582,16 @@ structure AdminAppealProcedure where
   appliesJudicialProcedure : Bool
   deriving DecidableEq, Repr
 
-/-- 제107조 ③: 행정심판 절차의 위임. 생성된 위임 자리 목록(법률로 정하되)에는 없지만 문언상 위임이라 따로 적는다.
+/-- 제107조 ③: 행정심판 절차의 위임 ("법률로 정하되").
     헌법의 조건: 사법절차 준용. -/
 def adminAppealProcedure : Delegated AdminAppealProcedure :=
   { ref := art 107 3, phrase := .byStatute, matter := "행정심판의 절차",
     constraint := fun p => p.appliesJudicialProcedure = true }
 
 def art107Provisions : List Provision := [
-  ⟨art 107 1, .organ .courts, .must, "법률의 위헌 여부가 재판의 전제가 된 경우 헌법재판소에 제청하여 그 심판에 의하여 재판한다"⟩,
-  ⟨art 107 2, .organ .supremeCourt, .holds, "명령ㆍ규칙 또는 처분의 위헌ㆍ위법 여부를 최종적으로 심사할 권한"⟩,
-  ⟨art 107 3, .organ .government, .may, "재판의 전심절차로서 행정심판"⟩]
+  .simple (art 107 1) (.organ .courts) .duty "법률의 위헌 여부가 재판의 전제가 된 경우 헌법재판소에 제청하여 그 심판에 의하여 재판한다",
+  .simple (art 107 2) (.organ .supremeCourt) .vests "명령ㆍ규칙 또는 처분의 위헌ㆍ위법 여부를 최종적으로 심사할 권한",
+  .simple (art 107 3) (.organ .government) .power "재판의 전심절차로서 행정심판"]
 
 /-- 제107조 ① ②의 근거가 되는 다른 조: 헌법재판소의 위헌법률심판 (제111조 ① 1호) -/
 def art107CrossRef : Ref := art 111 1 1
@@ -664,7 +633,7 @@ def supremeCourtRules : Delegated CourtRule :=
     constraint := fun r => r.contradictsStatute = false }
 
 def art108Provisions : List Provision := [
-  ⟨art 108, .organ .supremeCourt, .may, "소송에 관한 절차, 법원의 내부규율과 사무처리에 관한 규칙을 제정할 수 있다"⟩]
+  .simple (art 108) (.organ .supremeCourt) .power "소송에 관한 절차, 법원의 내부규율과 사무처리에 관한 규칙을 제정할 수 있다"]
 
 theorem art108_rule_never_contradicts_statute (s : Statute supremeCourtRules) (h : s.Respects) :
     s.value.contradictsStatute = false := h
@@ -715,8 +684,8 @@ def ClosureDecision.Permitted (c : ClosureDecision) : Prop :=
   c.stage = .hearing ∧ c.byCourtDecision = true ∧ ∃ g, c.ground = some g ∧ (closureNorm g).Holds c.situation
 
 def art109Provisions : List Provision := [
-  ⟨art 109, .organ .courts, .must, "재판의 심리와 판결은 공개한다"⟩,
-  ⟨art 109, .organ .courts, .may, "심리는 법원의 결정으로 공개하지 아니할 수 있다"⟩]
+  .simple (art 109) (.organ .courts) .duty "재판의 심리와 판결은 공개한다",
+  .simple (art 109) (.organ .courts) .power "심리는 법원의 결정으로 공개하지 아니할 수 있다"]
 
 theorem art109_judgment_never_closed (c : ClosureDecision) (h : c.stage = .judgment) : ¬ c.Permitted := by
   intro hp; have := hp.1; rw [h] at this; cases this
@@ -788,15 +757,15 @@ def singleInstanceB (designated : Offense → Bool) (t : MilitaryTrial) : Bool :
   t.emergencyMartialLaw && !t.deathSentence && decide (t.offense ≠ .other) && designated t.offense
 
 def art110Provisions : List Provision := [
-  ⟨art 110 1, .organ .militaryCourts, .may, "군사재판을 관할하기 위하여 특별법원으로서 군사법원을 둘 수 있다"⟩,
-  ⟨art 110 2, .organ .supremeCourt, .holds, "군사법원의 상고심"⟩,
-  ⟨art 110 4, .organ .militaryCourts, .may, "비상계엄하의 군사재판을 단심으로 할 수 있다 (열거된 죄에 한하고 사형 선고는 제외)"⟩]
+  .simple (art 110 1) (.organ .militaryCourts) .power "군사재판을 관할하기 위하여 특별법원으로서 군사법원을 둘 수 있다",
+  .simple (art 110 2) (.organ .supremeCourt) .vests "군사법원의 상고심",
+  .simple (art 110 4) (.organ .militaryCourts) .power "비상계엄하의 군사재판을 단심으로 할 수 있다 (열거된 죄에 한하고 사형 선고는 제외)"]
 
 theorem art110_supreme_court_hears_appeals :
     (art110Provisions.filter (fun p => p.ref.para == 2)).map (·.subject) = [Actor.organ .supremeCourt] := by decide
 
 theorem art110_military_courts_optional :
-    (art110Provisions.head?.map (·.modality)) = some Modality.may := by decide
+    (art110Provisions.head?.map (·.modality)) = some Modality.power := by decide
 
 /-- 읽기 A: 사형을 선고한 경우는 어떤 법률이 와도 단심이 아니다. -/
 theorem art110_A_death_sentence_never_single_instance (s : Statute singleInstanceOffenses)
@@ -845,41 +814,37 @@ theorem art110_readings_differ (s : Statute singleInstanceOffenses)
 
 /-! ## 점검 -/
 
-/-- 이 단위에서 만든 위임 값의 근거 (생성된 위임 자리와 같은 순서). 제107조 ③은 생성된 자리에 없어 따로 센다. -/
+/-- 이 단위에서 만든 위임 값의 근거 (생성된 위임 자리와 같은 순서) -/
 def delegationRefs : List Ref := [
-  judgeQualification.ref, nonJusticeJudgesOnSupremeCourt.ref, courtOrganization.ref, adjudicationLaw.ref,
+  judgeQualification.ref, nonJusticeJudgesOnSupremeCourt.ref, courtOrganization.ref,
   justiceRenewal.ref, lowerJudgeRenewal.ref, retirementAge.ref, disabilityRetirement.ref,
-  supremeCourtRules.ref, militaryCourtOrganization.ref, singleInstanceOffenses.ref]
+  adminAppealProcedure.ref, supremeCourtRules.ref, militaryCourtOrganization.ref, singleInstanceOffenses.ref]
 
-/-- 제107조 ③의 위임 (생성된 위임 자리에 없다) -/
-def extraDelegationRefs : List Ref := [adminAppealProcedure.ref]
+/-- 같은 값의 위임 자리 키 (조·항·호·문구 종류) -/
+def delegationKeys : List Text.SiteKey := [
+  Text.siteKey judgeQualification, Text.siteKey nonJusticeJudgesOnSupremeCourt, Text.siteKey courtOrganization,
+  Text.siteKey justiceRenewal, Text.siteKey lowerJudgeRenewal, Text.siteKey retirementAge,
+  Text.siteKey disabilityRetirement, Text.siteKey adminAppealProcedure, Text.siteKey supremeCourtRules,
+  Text.siteKey militaryCourtOrganization, Text.siteKey singleInstanceOffenses]
 
 /-- 제110조 ③은 한 자리에 두 사항(조직ㆍ권한, 재판관의 자격)이 있어 값이 둘이다. -/
 def secondaryDelegationRefs : List Ref := [militaryJudgeQualification.ref]
 
-def refKeys (rs : List Ref) : List (Nat × Nat × Nat) := rs.map (fun r => (r.art, r.para, r.item))
+/-- 제101~110조의 생성된 위임 자리 11곳과 이 단위의 위임 값이 종류까지 정확히 일치한다. -/
+theorem delegation_sites_matched : delegationKeys = Text.sitesIn 101 110 := by decide +kernel
 
-def siteKeys : List (Nat × Nat × Nat) :=
-  (Text.delegationSites.filter (fun s => s.part == Part.main && 101 ≤ s.article && s.article ≤ 110)).map
-    (fun s => (s.article, s.paragraph, s.item))
+theorem delegation_site_count : (Text.sitesIn 101 110).length = 11 := by decide +kernel
 
-/-- 제101~110조의 생성된 위임 자리 11곳과 이 단위의 위임 값이 정확히 일치한다. -/
-theorem delegation_sites_matched : siteKeys = refKeys delegationRefs := by decide +kernel
-
-theorem delegation_site_count : siteKeys.length = 11 := by decide +kernel
-
-/-- 조별 개수 (제101조 1, 제102조 2, 제103조 1, 제105조 3, 제106조 1, 제108조 1, 제110조 2, 그 밖은 0) -/
+/-- 조별 개수 (제101조 1, 제102조 2, 제105조 3, 제106조 1, 제107조 1, 제108조 1, 제110조 2, 그 밖은 0) -/
 theorem delegation_counts_per_article :
     [101, 102, 103, 104, 105, 106, 107, 108, 109, 110].map (fun n => (sitesOf n).length) =
-      [1, 2, 1, 0, 3, 1, 0, 1, 0, 2] := by decide +kernel
-
-theorem extra_delegations_not_in_sites : sitesOf 107 = [] := by decide +kernel
+      [1, 2, 0, 0, 3, 1, 1, 1, 0, 2] := by decide +kernel
 
 /-- 이 단위가 참조하는 모든 조·항·호 -/
 def allRefs : List Ref :=
   art101Provisions.map (·.ref) ++ art102Provisions.map (·.ref) ++ art106Provisions.map (·.ref) ++
   art107Provisions.map (·.ref) ++ art108Provisions.map (·.ref) ++ art109Provisions.map (·.ref) ++
-  art110Provisions.map (·.ref) ++ delegationRefs ++ extraDelegationRefs ++ secondaryDelegationRefs ++
+  art110Provisions.map (·.ref) ++ delegationRefs ++ [adjudicationLawRef] ++ secondaryDelegationRefs ++
   (JudgeRank.all.map (fun r => (chain r).ref)) ++ (JudgeRank.all.map (fun r => (termOf r).ref)) ++
   art103Norms.map (·.ref) ++
   [art107CrossRef, art 65 1, art 111 1 2, art 77 1, judicialPowerBody.ref,

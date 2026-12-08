@@ -1,8 +1,5 @@
 import KoreaConstitution.Core
 import KoreaConstitution.Text.Checks
--- CORE-REQUEST: shared Bearer / Modality / Duty types for state duties and powers ("국가는 ~하여야 한다 / ~할 수 있다"). Stand-in: Ch09Economy.Bearer, Modality, Duty.
--- CORE-REQUEST: a delegation-site counting helper (Text.delegationSitesOf : Part → Nat → List (Nat × Nat)). Stand-in: Ch09Economy.sitesOf.
--- CORE-REQUEST: an Organ or Subject value for "국가" (the state in general), used by 제120~127조. Stand-in: Ch09Economy.Bearer.state.
 /-!
 # 제9장 경제
 
@@ -35,39 +32,15 @@ theorem workList_matches : workList = Text.classesOfChapter 9 := by decide +kern
 /-- 완료한 조 번호. CONTRIBUTING.md의 완료 기준을 채운 조만 넣는다. -/
 def done : List Nat := [119, 120, 121, 122, 123, 124, 125, 126, 127]
 
-/-! ## 지역 어휘 -/
+/-! ## 공통 어휘
 
-/-- 의무·권한의 주체 -/
-inductive Bearer
-  /-- "국가" 일반 -/
-  | state
-  | organ (o : Organ)
-  | office (o : Office)
-  deriving DecidableEq, Repr
+주체·양태·배분은 core 의 `Actor`(=`Bearer`), `Modality`, `Competence`. "국가"는 `.organ .state`. -/
 
-inductive Modality
-  /-- "~하여야 한다", "~의무를 진다", "~한다" (국가의 의무) -/
-  | must
-  /-- "~할 수 있다" -/
-  | may
-  /-- "~할 수 없다", "금지된다" -/
-  | mustNot
-  /-- "보장한다", "인정된다" -/
-  | guarantees
-  deriving DecidableEq, Repr
-
-/-- 누가 무엇을 해야 하는가/할 수 있는가 하나 -/
-structure Duty where
-  ref : Ref
-  bearer : Bearer
-  modality : Modality
-  what : String
-  deriving DecidableEq, Repr
+/-- 누가 무엇을 해야 하는가/할 수 있는가 하나 (core `Competence`) -/
+abbrev Duty := Competence
 
 /-- 위임 자리 점검용: 이 조에 대해 생성된 위임 자리의 (항, 호) 목록 (본문만) -/
-def sitesOf (n : Nat) : List (Nat × Nat) :=
-  (Text.delegationSites.filter (fun s => s.part == Part.main && s.article == n)).map
-    (fun s => (s.paragraph, s.item))
+def sitesOf (n : Nat) : List (Nat × Nat) := (Text.sitesOf .main n).map (fun k => (k.para, k.item))
 
 /-! ## 제119조 [술어] -/
 
@@ -112,7 +85,7 @@ def EconRegulation.Permitted (r : EconRegulation) : Prop :=
   ∃ p, r.purpose = some p ∧ (purposeNorm p).Holds r.situation
 
 def art119Duties : List Duty := [
-  ⟨art 119 2, .state, .may, "경제에 관한 규제와 조정을 할 수 있다"⟩]
+  .simple (art 119 2) (.organ .state) .power "경제에 관한 규제와 조정을 할 수 있다"]
 
 theorem art119_no_purpose_no_regulation (r : EconRegulation) (h : r.purpose = none) : ¬ r.Permitted := by
   intro ⟨p, hp, _⟩; rw [h] at hp; cases hp
@@ -168,8 +141,8 @@ def necessaryPlan : OpenNorm :=
   { ref := art 120 2, name := "필요한 계획", text := "필요한 계획을 수립한다" }
 
 def art120Duties : List Duty := [
-  ⟨art 120 1, .state, .may, "법률이 정하는 바에 의하여 일정한 기간 채취ㆍ개발 또는 이용을 특허할 수 있다"⟩,
-  ⟨art 120 2, .state, .must, "국토와 자원의 균형있는 개발과 이용을 위하여 필요한 계획을 수립한다"⟩]
+  .simple (art 120 1) (.organ .state) .power "법률이 정하는 바에 의하여 일정한 기간 채취ㆍ개발 또는 이용을 특허할 수 있다",
+  .simple (art 120 2) (.organ .state) .duty "국토와 자원의 균형있는 개발과 이용을 위하여 필요한 계획을 수립한다"]
 
 /-- 제120조 ①: 헌법 조건을 지키는 법률은 기한 없는 특허를 정하지 않는다. -/
 theorem art120_concession_has_period (s : Statute concessionRule) (h : s.Respects) :
@@ -195,7 +168,7 @@ example : ¬ (⟨⟨none⟩, "예시"⟩ : Statute concessionRule).Respects := b
 
 /-- 제120조 ②: 계획 수립은 국가의 의무이고 특허는 임의다. -/
 theorem art120_plan_is_duty_concession_is_option :
-    art120Duties.map (·.modality) = [Modality.may, Modality.must] := by decide
+    art120Duties.map (·.modality) = [Modality.power, Modality.duty] := by decide
 
 /-! ## 제121조 [술어] -/
 
@@ -239,9 +212,9 @@ def farmlandReasonNorm : FarmlandReason → OpenNorm
   | .unavoidable => unavoidableCircumstance
 
 def art121Duties : List Duty := [
-  ⟨art 121 1, .state, .must, "농지에 관하여 경자유전의 원칙이 달성될 수 있도록 노력하여야 한다"⟩,
-  ⟨art 121 1, .state, .mustNot, "농지의 소작제도는 금지된다"⟩,
-  ⟨art 121 2, .state, .guarantees, "법률이 정하는 바에 의하여 농지의 임대차와 위탁경영이 인정된다"⟩]
+  .simple (art 121 1) (.organ .state) .duty "농지에 관하여 경자유전의 원칙이 달성될 수 있도록 노력하여야 한다",
+  .simple (art 121 1) (.organ .state) .prohibition "농지의 소작제도는 금지된다",
+  .simple (art 121 2) (.organ .state) .guarantee "법률이 정하는 바에 의하여 농지의 임대차와 위탁경영이 인정된다"]
 
 /-- 제121조 ①: 소작은 어떤 법률, 어떤 사유로도 허용되지 않는다. -/
 theorem art121_tenancy_never_allowed (s : Statute farmlandRecognition) (r : FarmlandReason) :
@@ -288,7 +261,7 @@ def LandMeasurePermitted (s : Statute landUseMeasures) (k : LandMeasureKind) (si
   s.value k = true ∧ landUsePurpose.Holds sit ∧ landUseNecessity.Holds sit
 
 def art122Duties : List Duty := [
-  ⟨art 122, .state, .may, "법률이 정하는 바에 의하여 국토의 이용ㆍ개발과 보전에 필요한 제한과 의무를 과할 수 있다"⟩]
+  .simple (art 122) (.organ .state) .power "법률이 정하는 바에 의하여 국토의 이용ㆍ개발과 보전에 필요한 제한과 의무를 과할 수 있다"]
 
 theorem art122_no_statute_no_measure (s : Statute landUseMeasures) (k : LandMeasureKind) (sit : Situation)
     (h : s.value k = false) : ¬ LandMeasurePermitted s k sit := by
@@ -333,15 +306,15 @@ def selfHelpOrganizations : OpenNorm :=
   { ref := art 123 5, name := "자조조직의 육성과 자율적 활동 보장", text := "자조조직을 육성하여야 하며, 그 자율적 활동과 발전을 보장한다" }
 
 def art123Duties : List Duty := [
-  ⟨art 123 1, .state, .must, "농업 및 어업의 보호ㆍ육성을 위한 필요한 계획을 수립ㆍ시행하여야 한다"⟩,
-  ⟨art 123 2, .state, .must, "지역경제를 육성할 의무를 진다"⟩,
-  ⟨art 123 3, .state, .must, "중소기업을 보호ㆍ육성하여야 한다"⟩,
-  ⟨art 123 4, .state, .must, "농수산물의 수급균형과 유통구조의 개선에 노력하여 가격안정을 도모한다"⟩,
-  ⟨art 123 5, .state, .must, "농ㆍ어민과 중소기업의 자조조직을 육성하여야 한다"⟩]
+  .simple (art 123 1) (.organ .state) .duty "농업 및 어업의 보호ㆍ육성을 위한 필요한 계획을 수립ㆍ시행하여야 한다",
+  .simple (art 123 2) (.organ .state) .duty "지역경제를 육성할 의무를 진다",
+  .simple (art 123 3) (.organ .state) .duty "중소기업을 보호ㆍ육성하여야 한다",
+  .simple (art 123 4) (.organ .state) .duty "농수산물의 수급균형과 유통구조의 개선에 노력하여 가격안정을 도모한다",
+  .simple (art 123 5) (.organ .state) .duty "농ㆍ어민과 중소기업의 자조조직을 육성하여야 한다"]
 
 /-- 제123조: 다섯 항 모두 국가의 의무다. -/
 theorem art123_all_paragraphs_are_state_duties :
-    art123Duties.all (fun d => d.bearer == Bearer.state && d.modality == Modality.must) = true := by decide
+    art123Duties.all (fun d => d.bearer == Actor.organ .state && d.modality == Modality.duty) = true := by decide
 
 /-- 제123조 ③: 중소기업 보호ㆍ육성의 대상은 중소기업뿐이다. -/
 theorem art123_para3_beneficiary : art123Beneficiaries.lookup 3 = some [Beneficiary.smallBusiness] := by decide
@@ -363,12 +336,12 @@ def productQuality : OpenNorm :=
   { ref := art 124, name := "생산품의 품질향상 촉구", text := "생산품의 품질향상을 촉구" }
 
 def art124Duties : List Duty := [
-  ⟨art 124, .state, .guarantees, "법률이 정하는 바에 의하여 소비자보호운동을 보장한다"⟩]
+  .simple (art 124) (.organ .state) .guarantee "법률이 정하는 바에 의하여 소비자보호운동을 보장한다"]
 
 /-- 제124조: 보장의 수단은 법률이 채우며 헌법은 조건을 두지 않는다. -/
 theorem art124_means_left_to_statute (s : Statute consumerProtectionGuarantee) : s.Respects := trivial
 
-theorem art124_is_guarantee : art124Duties.map (·.modality) = [Modality.guarantees] := by decide
+theorem art124_is_guarantee : art124Duties.map (·.modality) = [Modality.guarantee] := by decide
 
 /-! ## 제125조 [술어] -/
 
@@ -380,19 +353,19 @@ inductive TradeAction
 
 /-- 제125조: 육성은 의무 (한다), 규제ㆍ조정은 재량 (할 수 있다) -/
 def tradeModality : TradeAction → Modality
-  | .foster => .must
-  | .regulate => .may
-  | .coordinate => .may
+  | .foster => .duty
+  | .regulate => .power
+  | .coordinate => .power
 
 def foreignTradeFostering : OpenNorm :=
   { ref := art 125, name := "대외무역의 육성", text := "대외무역을 육성" }
 
 def art125Duties : List Duty := [
-  ⟨art 125, .state, .must, "대외무역을 육성한다"⟩,
-  ⟨art 125, .state, .may, "대외무역을 규제ㆍ조정할 수 있다"⟩]
+  .simple (art 125) (.organ .state) .duty "대외무역을 육성한다",
+  .simple (art 125) (.organ .state) .power "대외무역을 규제ㆍ조정할 수 있다"]
 
 theorem art125_fostering_is_duty_regulation_is_option :
-    tradeModality .foster = .must ∧ tradeModality .regulate = .may ∧ tradeModality .coordinate = .may := by
+    tradeModality .foster = .duty ∧ tradeModality .regulate = .power ∧ tradeModality .coordinate = .power := by
   decide
 
 theorem art125_duties_match_table :
@@ -426,9 +399,9 @@ def EnterpriseMeasurePermitted (s : Statute privateEnterpriseCases) (m : Enterpr
   ∃ g', g = some g' ∧ s.value m g' = true ∧ pressingNeed.Holds sit
 
 def art126Duties : List Duty := [
-  ⟨art 126, .state, .mustNot, "사영기업을 국유 또는 공유로 이전하거나 그 경영을 통제 또는 관리할 수 없다 (법률이 정하는 경우는 제외)"⟩]
+  .simple (art 126) (.organ .state) .prohibition "사영기업을 국유 또는 공유로 이전하거나 그 경영을 통제 또는 관리할 수 없다 (법률이 정하는 경우는 제외)"]
 
-theorem art126_prohibition_is_default : art126Duties.map (·.modality) = [Modality.mustNot] := by decide
+theorem art126_prohibition_is_default : art126Duties.map (·.modality) = [Modality.prohibition] := by decide
 
 theorem art126_no_ground_no_measure (s : Statute privateEnterpriseCases) (m : EnterpriseMeasure)
     (sit : Situation) : ¬ EnterpriseMeasurePermitted s m none sit := by
@@ -467,9 +440,9 @@ def AdvisoryBody.Permitted (b : AdvisoryBody) : Prop :=
   b.purpose = art 127 1 ∧ necessaryAdvisoryBody.Holds b.situation
 
 def art127Duties : List Duty := [
-  ⟨art 127 1, .state, .must, "과학기술의 혁신과 정보 및 인력의 개발을 통하여 국민경제의 발전에 노력하여야 한다"⟩,
-  ⟨art 127 2, .state, .must, "국가표준제도를 확립한다"⟩,
-  ⟨art 127 3, .office .president, .may, "제1항의 목적을 달성하기 위하여 필요한 자문기구를 둘 수 있다"⟩]
+  .simple (art 127 1) (.organ .state) .duty "과학기술의 혁신과 정보 및 인력의 개발을 통하여 국민경제의 발전에 노력하여야 한다",
+  .simple (art 127 2) (.organ .state) .duty "국가표준제도를 확립한다",
+  .simple (art 127 3) (.office .president) .power "제1항의 목적을 달성하기 위하여 필요한 자문기구를 둘 수 있다"]
 
 theorem art127_advisory_body_only_for_para1_purpose (b : AdvisoryBody) (h : b.purpose ≠ art 127 1) :
     ¬ b.Permitted := fun hp => h hp.1
@@ -478,11 +451,11 @@ theorem art127_advisory_body_needs_necessity (b : AdvisoryBody) (h : ¬ necessar
     ¬ b.Permitted := fun hp => h hp.2
 
 theorem art127_only_president_may_set_up :
-    (art127Duties.filter (fun d => d.modality == Modality.may)).map (·.bearer) = [Bearer.office .president] := by
+    (art127Duties.filter (fun d => d.modality == Modality.power)).map (·.bearer) = [Actor.office .president] := by
   decide
 
 theorem art127_state_duties_are_para1_and_2 :
-    (art127Duties.filter (fun d => d.bearer == Bearer.state)).map (·.ref.para) = [1, 2] := by decide
+    (art127Duties.filter (fun d => d.bearer == Actor.organ .state)).map (·.ref.para) = [1, 2] := by decide
 
 /-! ## 점검 -/
 
@@ -498,6 +471,12 @@ def siteKeys : List (Nat × Nat × Nat) :=
     (fun s => (s.article, s.paragraph, s.item))
 
 theorem delegation_sites_matched : siteKeys = refKeys delegationRefs := by decide +kernel
+
+/-- 위임 값이 생성된 위임 자리와 문구 종류까지 맞는다 -/
+theorem delegation_kinds_matched :
+    [Text.siteKey concessionRule, Text.siteKey farmlandRecognition, Text.siteKey landUseMeasures,
+      Text.siteKey consumerProtectionGuarantee, Text.siteKey privateEnterpriseCases] = Text.sitesIn 119 127 := by
+  decide +kernel
 
 theorem delegation_counts_per_article :
     [119, 120, 121, 122, 123, 124, 125, 126, 127].map (fun n => (sitesOf n).length) =

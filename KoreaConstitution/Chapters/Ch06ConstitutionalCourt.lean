@@ -1,8 +1,6 @@
--- CORE-REQUEST: 단위 간 import 간선 Ch06ConstitutionalCourt → Ch03Assembly 를 추가해 달라 (제65조 소추와 제111·113조 심판을 잇는 정리). 지금은 제65조 ② 정족수의 지역 사본 prosecutionMirror 를 쓴다.
--- CORE-REQUEST: Core 권한 데이터 타입(Actor/Modality/Competence; Ch03Assembly 의 요청과 같음). 지금은 이 파일의 지역 사본.
--- CORE-REQUEST: Organ 또는 Core 에 정당(제8조, 제111조 ① 3호, 제114조 ①)을 추가해 달라. 지금은 PendingActor.politicalParty.
 import KoreaConstitution.Core
 import KoreaConstitution.Text.Checks
+import KoreaConstitution.Chapters.Ch03Assembly
 /-!
 # 제6장 헌법재판소
 
@@ -70,35 +68,10 @@ theorem five_sitting_impossible (v : Vote) (hw : v.WellFormed) (hs : v.seated �
     ¬ upholdQuorum.Passes v := by
   simp [upholdQuorum, Quorum.Passes]; omega
 
-/-! ## 지역 대체 (CORE-REQUEST 참조) -/
+/-! ## 공통 타입 -/
 
-/-- CORE-REQUEST 지역 대체: core 의 Organ·Office 에 없는 주체 -/
-inductive PendingActor
-  /-- 정당 (제111조 ① 3호 정당해산의 상대방) -/
-  | politicalParty
-  deriving DecidableEq, Repr
+-- 권한·의무 데이터는 core 의 공통 타입 Actor, Modality, Competence (Core/Allocation.lean)를 쓴다.
 
-/-- CORE-REQUEST 지역 대체: 권한·의무의 주체 (Ch03Assembly.Actor 와 같은 모양) -/
-inductive Actor
-  | organ (o : Organ)
-  | office (o : Office)
-  | pending (p : PendingActor)
-  deriving DecidableEq, Repr
-
-/-- CORE-REQUEST 지역 대체: 조문 문구의 양태 -/
-inductive Modality | power | duty | prohibition | immunity
-  deriving DecidableEq, Repr
-
-/-- CORE-REQUEST 지역 대체: Ch03Assembly.Competence 와 같은 모양 -/
-structure Competence where
-  holder : Actor
-  modality : Modality
-  what : String
-  toward : Option Actor := none
-  onProposalOf : Option Actor := none
-  consentOf : Option Actor := none
-  ref : Ref
-  deriving DecidableEq, Repr
 
 /-! ## 제111조 -/
 
@@ -226,6 +199,9 @@ def art111 : List Competence :=
 /-- 제112조 ① 임기 6년. Reading: 연임 횟수의 헌법상 한도는 없고, 조건은 법률이 정한다. -/
 def ccTerm : Term := { length := .years 6, renewal := .unlimited, ref := art 112 1 }
 
+/-- 제112조 ① "연임할 수 있다": 헌법은 연임 횟수를 제한하지 않는다 (core `Term.MayServeAgain`) -/
+theorem art112_reappointment_uncapped (n : Nat) : ccTerm.MayServeAgain n := by simp [ccTerm]
+
 def reappointment : Delegated Unit :=
   { ref := art 112 1, phrase := .asStatuteProvides, matter := "헌법재판소 재판관의 연임" }
 
@@ -325,10 +301,10 @@ def ccOrganization : Delegated Unit :=
 
 /-! ## 제65조 · 제111조 · 제113조: 탄핵 전 과정 -/
 
-/-- CORE-REQUEST 지역 대체: Ch03Assembly.impeachRule (제65조 ②)의 사본. Ch06 → Ch03 간선이 생기면 지운다. -/
-def prosecutionMirror : Bool → MotionRule
-  | true => { motion := .majority, resolution := { attendance := none, approval := .twoThirds, base := .seated, ref := art 65 2 } }
-  | false => { motion := .oneThird, resolution := { attendance := none, approval := .majority, base := .seated, ref := art 65 2 } }
+/-- 제65조 ② 소추 규칙은 Ch03Assembly.impeachRule 을 그대로 쓴다 (import 간선 Ch06 → Ch03) -/
+def prosecutionRule : Bool → MotionRule
+  | true => Ch03Assembly.impeachRule .president
+  | false => Ch03Assembly.impeachRule .other
 
 /-- 탄핵 사건 한 건 -/
 structure ImpeachmentCase where
@@ -343,7 +319,7 @@ structure ImpeachmentCase where
 
 /-- 제65조 ②, 제111조 ① 2호, 제113조 ①, 제65조 ④: 파면에 이르는가 -/
 def ImpeachmentCase.Removed (c : ImpeachmentCase) : Prop :=
-  (prosecutionMirror c.president).Passes c.sponsors c.prosecution ∧ upholdQuorum.Passes c.bench
+  (prosecutionRule c.president).Passes c.sponsors c.prosecution ∧ upholdQuorum.Passes c.bench
 
 instance (c : ImpeachmentCase) : Decidable c.Removed := inferInstanceAs (Decidable (_ ∧ _))
 
@@ -351,14 +327,14 @@ instance (c : ImpeachmentCase) : Decidable c.Removed := inferInstanceAs (Decidab
 theorem art65_113_president_removal_requires (c : ImpeachmentCase) (hp : c.president = true) (h : c.Removed) :
     Majority c.sponsors c.prosecution.seated ∧ TwoThirds c.prosecution.yes c.prosecution.seated ∧ 6 ≤ c.bench.yes := by
   obtain ⟨h1, h2⟩ := h; rw [hp] at h1; rw [upholdQuorum_passes] at h2
-  simp [prosecutionMirror, MotionRule.Passes, Quorum.Passes, Base.of] at h1
+  simp [prosecutionRule, Ch03Assembly.impeachRule, Ch03Assembly.impeachPresidentRule, MotionRule.Passes, Quorum.Passes, Base.of] at h1
   exact ⟨by simp only [Majority]; omega, by simp only [TwoThirds]; omega, h2⟩
 
 /-- 그 밖의 공무원이 파면되었다면: 재적 3분의 1 이상 발의, 재적 과반수 소추 찬성, 재판관 6인 이상 찬성 -/
 theorem art65_113_other_removal_requires (c : ImpeachmentCase) (hp : c.president = false) (h : c.Removed) :
     OneThird c.sponsors c.prosecution.seated ∧ Majority c.prosecution.yes c.prosecution.seated ∧ 6 ≤ c.bench.yes := by
   obtain ⟨h1, h2⟩ := h; rw [hp] at h1; rw [upholdQuorum_passes] at h2
-  simp [prosecutionMirror, MotionRule.Passes, Quorum.Passes, Base.of] at h1
+  simp [prosecutionRule, Ch03Assembly.impeachRule, Ch03Assembly.impeachOtherRule, MotionRule.Passes, Quorum.Passes, Base.of] at h1
   exact ⟨by simp only [OneThird]; omega, by simp only [Majority]; omega, h2⟩
 
 /-- 국회가 만장일치로 소추해도 재판관 4인이 찬성하지 않으면 파면되지 않는다 -/
