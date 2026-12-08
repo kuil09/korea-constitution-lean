@@ -6,6 +6,7 @@
 결과는 헌법 문언을 옮긴 모델에 대한 기계 검증 증명이며, 법적 해석이나 유권해석이 아닙니다.
 
 - 원문 출처: 국가법령정보센터 https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=61603&efYd=19880225
+- 연구 문서: [docs/](docs/README.md) (미국 연방법 사례, 적용 검토, 형식화 결과)
 - 작업 규칙: CONTRIBUTING.md (영문)
 
 ## 빌드와 검사
