@@ -7,3 +7,6 @@
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Generated summary site (CI writes this)
+site/

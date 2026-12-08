@@ -7,6 +7,7 @@
 
 - 원문 출처: 국가법령정보센터 https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=61603&efYd=19880225
 - 연구 문서: [docs/](docs/README.md) (미국 연방법 사례, 적용 검토, 형식화 결과)
+- 요약 페이지: https://kuil09.github.io/korea-constitution-lean/ (`main`에 푸시된 빌드가 성공할 때마다 `scripts/stats.py`가 저장소와 빌드 로그에서 다시 센 수치)
 - 작업 규칙: CONTRIBUTING.md (영문)
 
 ## 빌드와 검사
