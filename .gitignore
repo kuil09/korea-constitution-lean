@@ -1,2 +1,9 @@
+# Lake build output
 .lake/
+*.olean
+*.ilean
+*.ir
+
+# Python bytecode
 __pycache__/
+*.pyc

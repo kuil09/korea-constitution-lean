@@ -1,5 +1,7 @@
 # korea-constitution-lean
 
+[![CI](https://github.com/kuil09/korea-constitution-lean/actions/workflows/ci.yml/badge.svg)](https://github.com/kuil09/korea-constitution-lean/actions/workflows/ci.yml)
+
 대한민국헌법(헌법 제10호, 1987. 10. 29. 전부개정, 1988. 2. 25. 시행) 전문, 본문 130개조, 부칙 6개조를 Lean 4로 옮긴 프로젝트입니다.
 결과는 헌법 문언을 옮긴 모델에 대한 기계 검증 증명이며, 법적 해석이나 유권해석이 아닙니다.
 
