@@ -9,20 +9,25 @@ open KoreaConstitution
 /-! ## 제66조 [술어] 국가원수, 책무, 행정권 -/
 
 /-- 제66조 ① 국가의 원수 -/
+-- REVIEW: #5
 def headOfState : OpenNorm :=
   { ref := art 66 1, name := "국가의 원수", text := "대통령은 국가의 원수이며" }
 /-- 제66조 ① 외국에 대한 국가 대표 -/
+-- REVIEW: #5
 def representsState : OpenNorm :=
   { ref := art 66 1, name := "외국에 대하여 국가를 대표", text := "외국에 대하여 국가를 대표한다" }
 /-- 제66조 ② 수호 책무 -/
+-- REVIEW: #5
 def guardianDuty : OpenNorm :=
   { ref := art 66 2, name := "국가의 독립ㆍ영토의 보전ㆍ국가의 계속성과 헌법을 수호할 책무",
     text := "국가의 독립ㆍ영토의 보전ㆍ국가의 계속성과 헌법을 수호할 책무를 진다" }
 /-- 제66조 ③ 평화적 통일 의무 -/
+-- REVIEW: #5
 def unificationDuty : OpenNorm :=
   { ref := art 66 3, name := "평화적 통일을 위한 성실한 의무",
     text := "조국의 평화적 통일을 위한 성실한 의무를 진다" }
 /-- 제66조 ④ 행정권의 귀속 -/
+-- REVIEW: #5
 def executivePowerNorm : OpenNorm :=
   { ref := art 66 4, name := "행정권", text := "행정권은 대통령을 수반으로 하는 정부에 속한다" }
 
@@ -86,6 +91,7 @@ instance (v : Tally) (i : Nat) : Decidable (TopScore v i) := inferInstanceAs (De
 
 /-- 후보 i 가 혼자서 가장 많이 얻었는가 (다른 모든 후보보다 많음).
     Reading: "다수표를 얻은 자"는 상대다수, 동수 없이 가장 많은 표를 얻은 한 사람. -/
+-- REVIEW: #64
 def SoleLeader (v : Tally) (i : Nat) : Prop :=
   i < v.length ∧ ∀ j, j < v.length → j ≠ i → v.getD j 0 < v.getD i 0
 
@@ -186,6 +192,7 @@ structure Runoff where
 
 /-- 제67조 ②: 후보 i 가 국회 결선에서 당선된다.
     Reading: "다수표"는 상대다수 (다른 후보보다 많은 표), 동수면 당선자 없음. -/
+-- REVIEW: #64
 def Runoff.Elects (r : Runoff) (i : Nat) : Prop :=
   runoffAttendance.Holds r.present r.seated ∧ r.openSession = true ∧ SoleLeader r.tally i
 
@@ -223,6 +230,7 @@ def presidentialMinAge : Span := .years 40
 
 /-- 제67조 ④: 선거일 현재 피선거권이 있는가.
     Reading: "40세에 달하여야" = 출생일에 40년을 더한 날(만료일 계산은 달력, 즉 법률 계층)이 선거일 이전. -/
+-- REVIEW: #64
 def Eligible (cal : Calendar) (c : Candidate) (electionDay : Date) : Prop :=
   c.assemblyEligible = true ∧ cal.add c.birth presidentialMinAge ≤ electionDay
 
@@ -249,6 +257,7 @@ example : Eligible .naive ⟨⟨0⟩, true, 0⟩ ⟨14600⟩ ∧ ¬ Eligible .na
 
 /-- 제67조 ⑤ 대통령 선거에 관한 사항. 법률이 채우는 값: 헌법 요건에 덧붙는 피선거권 요건.
     헌법이 이 위임에 직접 거는 조건은 없다 (제①항 원칙과의 관계는 해석 문제). -/
+-- REVIEW: #17
 def electionLaw : Delegated (Candidate → Bool) :=
   { ref := art 67 5, phrase := .byStatute, matter := "대통령의 선거에 관한 사항" }
 
@@ -264,6 +273,7 @@ theorem art67_statute_only_adds (cal : Calendar) (s : Statute electionLaw) (c : 
     (h : FullyEligible cal s c e) : Eligible cal c e := h.1
 
 /-- 예시(illustrative): 공직선거법 제16조 ①의 "5년 이상 국내 거주" 요건을 가진 법률 값. -/
+-- REVIEW: #24
 def residenceStatuteExample : Statute electionLaw :=
   { value := fun c => decide (5 ≤ c.residentYears), source := "공직선거법 제16조 ① (예시)" }
 
@@ -279,6 +289,7 @@ def regularLatest : Span := .days 40
 
 /-- 제68조 ①: 선거일 e 가 임기만료일 expiry 의 "70일 내지 40일 전"에 드는가.
     Reading: e + 40일 ≤ 만료일 ≤ e + 70일 (양 끝 포함). 초일 산입 여부는 법률 계층 문제다. -/
+-- REVIEW: #65
 def RegularElectionOk (cal : Calendar) (expiry e : Date) : Prop :=
   NoLaterThanBefore cal e regularLatest expiry ∧ expiry ≤ cal.add e regularEarliest
 
@@ -321,6 +332,7 @@ def vacancyDeadline : Span := .days 60
 
 /-- 제68조 ②: 사유 발생일 t 부터 60일 이내에 선거.
     Reading: 사유 발생일 ≤ 선거일 ≤ 사유 발생일 + 60일 (양 끝 포함). -/
+-- REVIEW: #65
 def VacancyElectionOk (cal : Calendar) (t e : Date) : Prop := Within cal t vacancyDeadline e
 
 instance (cal : Calendar) (t e : Date) : Decidable (VacancyElectionOk cal t e) :=
@@ -400,6 +412,7 @@ inductive ActingCandidate
   deriving DecidableEq, Repr
 
 /-- 제71조 "법률이 정한 국무위원의 순서". 법률이 채우는 값: 국무위원 소관의 순서 -/
+-- REVIEW: #17
 def actingOrderLaw : Delegated (List String) :=
   { ref := art 71, phrase := .statuteDefined, matter := "권한대행 국무위원의 순서" }
 

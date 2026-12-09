@@ -43,15 +43,19 @@ structure Interpretation (n : OpenNorm) where
 
 namespace OpenNorm
 /-- 제10조 인간으로서의 존엄과 가치 -/
+-- REVIEW: #3
 def dignity : OpenNorm :=
   { ref := art 10, name := "인간의 존엄과 가치", text := "모든 국민은 인간으로서의 존엄과 가치를 가지며" }
 /-- 제37조 ② 필요한 경우 (비례원칙의 근거로 읽힌다) -/
+-- REVIEW: #3
 def necessity : OpenNorm :=
   { ref := art 37 2, name := "필요한 경우에 한하여", text := "국가안전보장ㆍ질서유지 또는 공공복리를 위하여 필요한 경우에 한하여" }
 /-- 제37조 ② 본질적 내용 침해 금지 -/
+-- REVIEW: #3
 def essenceIntact : OpenNorm :=
   { ref := art 37 2, name := "본질적인 내용을 침해하지 아니함", text := "제한하는 경우에도 자유와 권리의 본질적인 내용을 침해할 수 없다" }
 /-- 조문 r 의 "지체없이" (제53조 ⑥, 제76조 ③⑤, 제77조 ④ 등). 기간이 숫자로 정해지지 않은 개방적 시간 문구다. -/
+-- REVIEW: #13
 def promptly (r : Ref) : OpenNorm := { ref := r, name := "지체없이", text := "지체없이" }
 end OpenNorm
 

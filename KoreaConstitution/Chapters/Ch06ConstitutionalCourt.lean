@@ -13,8 +13,8 @@ open KoreaConstitution
 
 /-- 이 단위의 조문과 분류. 분류를 바꾸려면 source/classification.csv를 고치고 생성기를 다시 돌린다. -/
 def workList : List (Nat × Text.ArticleClass) := [
-  (111, .provable),
-  (112, .provable),
+  (111, .provable),  -- REVIEW: #35
+  (112, .provable),  -- REVIEW: #36
   (113, .provable)]
 
 theorem workList_matches : workList = Text.classesOfChapter 6 := by decide +kernel
@@ -55,6 +55,7 @@ def done : List Nat := [111, 112, 113]
 /-! ## 형식화: 제113조 ① (이전 시제품에서 옮김) -/
 
 /-- 제113조 ①: 위헌·탄핵·정당해산·헌법소원 인용은 재판관 6인 이상 찬성. Vote.seated 는 심판에 참여한 재판관 수. -/
+-- REVIEW: #82
 def upholdQuorum : Quorum :=
   { attendance := none, approval := .atLeast 6, base := .seated, ref := art 113 1 }
 
@@ -102,6 +103,7 @@ def allJurisdictions : List Jurisdiction :=
 theorem art111_five_matters : allJurisdictions.length = 5 := rfl
 
 /-- 제111조 ① 5호: 헌법소원의 범위는 법률이 정한다 -/
+-- REVIEW: #19
 def complaintScope : Delegated Unit :=
   { ref := art 111 1 5, phrase := .statuteDefined, matter := "헌법소원 (심판 대상이 되는 범위)" }
 
@@ -130,6 +132,7 @@ inductive Selector
   deriving DecidableEq, Repr
 
 /-- 제111조 ③ 고정 몫 -/
+-- REVIEW: #71
 def fixedShare : Selector → Option Nat
   | .assembly => some 3
   | .chiefJustice => some 3
@@ -178,6 +181,7 @@ structure CcPresidentAppointment where
   assemblyConsent : Bool
   deriving DecidableEq, Repr
 
+-- REVIEW: #71
 def CcPresidentAppointment.Valid (a : CcPresidentAppointment) : Prop :=
   a.fromAmongJustices = true ∧ a.assemblyConsent = true
 
@@ -197,17 +201,20 @@ def art111 : List Competence :=
 /-! ## 제112조 -/
 
 /-- 제112조 ① 임기 6년. Reading: 연임 횟수의 헌법상 한도는 없고, 조건은 법률이 정한다. -/
+-- REVIEW: #72
 def ccTerm : Term := { length := .years 6, renewal := .unlimited, ref := art 112 1 }
 
 /-- 제112조 ① "연임할 수 있다": 헌법은 연임 횟수를 제한하지 않는다 (core `Term.MayServeAgain`) -/
 theorem art112_reappointment_uncapped (n : Nat) : ccTerm.MayServeAgain n := by simp [ccTerm]
 
+-- REVIEW: #19
 def reappointment : Delegated Unit :=
   { ref := art 112 1, phrase := .asStatuteProvides, matter := "헌법재판소 재판관의 연임" }
 
 theorem art112_no_constitutional_cap : ccTerm.renewal.maxTerms = none := rfl
 
 /-- 임기 중인가. Reading: 시작일 포함, 만료일 불포함. -/
+-- REVIEW: #72
 def InTerm (cal : Calendar) (start t : Date) : Prop := start ≤ t ∧ t < cal.add start ccTerm.length
 
 instance (cal : Calendar) (s t : Date) : Decidable (InTerm cal s t) := inferInstanceAs (Decidable (_ ∧ _))
@@ -215,6 +222,7 @@ instance (cal : Calendar) (s t : Date) : Decidable (InTerm cal s t) := inferInst
 example : InTerm Calendar.naive ⟨0⟩ ⟨2189⟩ ∧ ¬ InTerm Calendar.naive ⟨0⟩ ⟨2190⟩ := by decide
 
 /-- 제112조 ② "정치에 관여" -/
+-- REVIEW: #7
 def politicalInvolvement : OpenNorm :=
   { ref := art 112 2, name := "정치 관여 금지", text := "정당에 가입하거나 정치에 관여할 수 없다" }
 
@@ -238,6 +246,7 @@ inductive RemovalGround
   | other
   deriving DecidableEq, Repr
 
+-- REVIEW: #72
 def removable : RemovalGround → Bool
   | .other => false
   | _ => true
@@ -293,9 +302,11 @@ theorem art113_four_dissents_block (v : Vote) (hs : v.seated = 9) (hd : 4 ≤ v.
   rw [upholdQuorum_passes]; omega
 
 /-- 제113조 ② 규칙 제정권 -/
+-- REVIEW: #19
 def ccRules : Delegated Unit :=
   { ref := art 113 2, phrase := .internalRules, matter := "심판에 관한 절차, 내부규율과 사무처리에 관한 규칙" }
 /-- 제113조 ③ -/
+-- REVIEW: #19
 def ccOrganization : Delegated Unit :=
   { ref := art 113 3, phrase := .byStatute, matter := "헌법재판소의 조직과 운영 기타 필요한 사항" }
 

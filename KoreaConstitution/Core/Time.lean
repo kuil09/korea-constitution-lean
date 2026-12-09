@@ -38,6 +38,7 @@ inductive Span
   deriving DecidableEq, Repr, Inhabited
 
 /-- 기간 계산 규칙. 법률 계층(민법 기간 규정 등)이 채운다. 필드에 대한 가정은 `mono` 하나뿐이다. -/
+-- REVIEW: #83
 structure Calendar where
   /-- 기산일 d 에 기간 s 를 더한 만료일 -/
   add : Date → Span → Date
@@ -47,6 +48,7 @@ structure Calendar where
   mono : ∀ d s, d ≤ add d s
 
 /-- 가장 단순한 달력: 일은 그대로, 1월 = 30일, 1년 = 365일. 예시와 테스트용이며 법적 계산이 아니다. -/
+-- REVIEW: #83
 def Calendar.naive : Calendar where
   add d s := match s with
     | .days n => d.addDays n
@@ -56,14 +58,17 @@ def Calendar.naive : Calendar where
   mono d s := by cases s <;> exact Nat.le_add_right _ _
 
 /-- "기산일부터 s 이내": anchor ≤ t ≤ anchor + s -/
+-- REVIEW: #44
 def Within (cal : Calendar) (anchor : Date) (s : Span) (t : Date) : Prop :=
   anchor ≤ t ∧ t ≤ cal.add anchor s
 
 /-- "s 이상의 기간": start 부터 stop 까지가 s 이상 -/
+-- REVIEW: #44
 def AtLeastAfter (cal : Calendar) (start : Date) (s : Span) (stop : Date) : Prop :=
   cal.add start s ≤ stop
 
 /-- "기준일 s 전까지": t + s ≤ deadline -/
+-- REVIEW: #44
 def NoLaterThanBefore (cal : Calendar) (t : Date) (s : Span) (deadline : Date) : Prop :=
   cal.add t s ≤ deadline
 

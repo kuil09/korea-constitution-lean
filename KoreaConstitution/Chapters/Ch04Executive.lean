@@ -21,12 +21,12 @@ def workList : List (Nat × Text.ArticleClass) := [
   (68, .provable),
   (69, .structureOnly),
   (70, .provable),
-  (71, .provable),
+  (71, .provable),  -- REVIEW: #31
   (72, .structureOnly),
   (73, .structureOnly),
   (74, .structureOnly),
   (75, .predicateOnly),
-  (76, .provable),
+  (76, .provable),  -- REVIEW: #32
   (77, .provable),
   (78, .structureOnly),
   (79, .structureOnly),
@@ -34,12 +34,12 @@ def workList : List (Nat × Text.ArticleClass) := [
   (81, .structureOnly),
   (82, .structureOnly),
   (83, .structureOnly),
-  (84, .provable),
+  (84, .provable),  -- REVIEW: #33
   (85, .structureOnly),
   (86, .structureOnly),
   (87, .structureOnly),
   (88, .provable),
-  (89, .structureOnly),
+  (89, .structureOnly),  -- REVIEW: #34
   (90, .structureOnly),
   (91, .structureOnly),
   (92, .structureOnly),

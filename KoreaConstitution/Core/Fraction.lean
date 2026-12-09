@@ -40,8 +40,10 @@ instance Threshold.decHolds : (t : Threshold) → (x n : Nat) → Decidable (t.H
 
 namespace Threshold
 /-- 과반수 -/
+-- REVIEW: #43
 def majority : Threshold := .gt ⟨1, 2⟩
 /-- 3분의 2 이상 -/
+-- REVIEW: #43
 def twoThirds : Threshold := .ge ⟨2, 3⟩
 /-- 3분의 1 이상 -/
 def oneThird : Threshold := .ge ⟨1, 3⟩

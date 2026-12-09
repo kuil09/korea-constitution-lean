@@ -25,6 +25,7 @@ inductive DelegationPhrase
   deriving DecidableEq, Repr, Inhabited
 
 /-- 헌법이 법률에 맡긴 사항 -/
+-- REVIEW: #25
 structure Delegated (α : Type) where
   ref : Ref
   phrase : DelegationPhrase
@@ -34,6 +35,7 @@ structure Delegated (α : Type) where
   constraint : α → Prop := fun _ => True
 
 /-- 위임을 채우는 법률 계층의 값 -/
+-- REVIEW: #85
 structure Statute {α : Type} (d : Delegated α) where
   value : α
   /-- 근거 법률 조문 (예: "공직선거법 제21조 ①") -/

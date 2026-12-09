@@ -20,7 +20,7 @@ def workList : List (Nat × Text.ArticleClass) := [
   (45, .structureOnly),
   (46, .predicateOnly),
   (47, .provable),
-  (48, .structureOnly),
+  (48, .structureOnly),  -- REVIEW: #30
   (49, .provable),
   (50, .provable),
   (51, .provable),
@@ -233,6 +233,8 @@ def done : List Nat := [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 
 /-! ## 형식화: 제49조, 제53조, 제63조, 제64조 ③, 제65조 ② (이전 시제품에서 옮김) -/
 
 /-- 제49조 일반 의결 정족수: 재적 과반수 출석, 출석 과반수 찬성 -/
+-- REVIEW: #42
+-- REVIEW: #45
 def generalQuorum : Quorum :=
   { attendance := some .majority, approval := .majority, base := .present, ref := art 49 }
 
@@ -399,6 +401,7 @@ example : (ElectionMethod.mk true true true true).Compliant ∧ ¬ (ElectionMeth
   decide
 
 /-- 제41조 ②: 국회의원의 수는 법률로 정하되 200인 이상 -/
+-- REVIEW: #16
 def seatCount : Delegated Nat :=
   { ref := art 41 2, phrase := .byStatute, matter := "국회의원의 수", constraint := fun n => 200 ≤ n }
 
@@ -410,6 +413,7 @@ instance (s : Statute seatCount) : Decidable s.Respects := inferInstanceAs (Deci
 example : (⟨200, "예시"⟩ : Statute seatCount).Respects ∧ ¬ (⟨199, "예시"⟩ : Statute seatCount).Respects := by decide
 
 /-- 제41조 ③: 선거구·비례대표제 기타 선거에 관한 사항 -/
+-- REVIEW: #16
 def electoralMatters : Delegated Unit :=
   { ref := art 41 3, phrase := .byStatute, matter := "국회의원의 선거구와 비례대표제 기타 선거에 관한 사항" }
 
@@ -421,12 +425,14 @@ theorem art41_49_general_floor (s : Statute seatCount) (hs : s.Respects) (v : Vo
 /-! ## 제42조 [증명] -/
 
 /-- 제42조: 국회의원 임기 4년. Reading: 연임 제한은 헌법에 없다(`unspecified`). -/
+-- REVIEW: #56
 def memberTerm : Term := { length := .years 4, renewal := .unspecified, ref := art 42 }
 
 /-- 임기 시작일 start 의 임기 만료일 (기간 계산은 달력 몫) -/
 def memberTermEnd (cal : Calendar) (start : Date) : Date := cal.add start memberTerm.length
 
 /-- 제42조. Reading: 임기는 시작일을 포함하고 만료일을 포함하지 않는다 (start ≤ t < 만료일). -/
+-- REVIEW: #56
 def InTerm (cal : Calendar) (start t : Date) : Prop := start ≤ t ∧ t < memberTermEnd cal start
 
 instance (cal : Calendar) (start t : Date) : Decidable (InTerm cal start t) := inferInstanceAs (Decidable (_ ∧ _))
@@ -443,6 +449,7 @@ example : InTerm Calendar.naive ⟨0⟩ ⟨1459⟩ ∧ ¬ InTerm Calendar.naive 
 /-! ## 제43조 [구조] -/
 
 /-- 제43조: 국회의원이 겸할 수 없는 직은 법률이 정한다 -/
+-- REVIEW: #16
 def incompatibleOffices : Delegated (List String) :=
   { ref := art 43, phrase := .statuteDefined, matter := "국회의원이 겸할 수 없는 직" }
 
@@ -462,6 +469,7 @@ def art43Ban : Competence :=
 
 /-- 제44조 ①의 사안. 동의는 국회의 의결이므로 표결로 적는다.
     Reading: 국회의 동의에는 특별 규정이 없으니 제49조 일반 정족수를 쓴다. -/
+-- REVIEW: #57
 structure ArrestCase where
   /-- 회기 중인가 -/
   duringSession : Bool
@@ -557,11 +565,14 @@ example : art45Bars ⟨true, true, true⟩ .outsideAssembly = true ∧ art45Bars
 /-! ## 제46조 [술어] -/
 
 /-- 제46조 ① -/
+-- REVIEW: #4
 def integrity : OpenNorm := { ref := art 46 1, name := "청렴의 의무", text := "국회의원은 청렴의 의무가 있다" }
 /-- 제46조 ② -/
+-- REVIEW: #4
 def nationalInterest : OpenNorm :=
   { ref := art 46 2, name := "국가이익 우선과 양심", text := "국가이익을 우선하여 양심에 따라 직무를 행한다" }
 /-- 제46조 ③ -/
+-- REVIEW: #4
 def positionAbuse : OpenNorm := { ref := art 46 3, name := "지위 남용", text := "그 지위를 남용하여" }
 
 /-- 제46조 ③의 상대방 -/
@@ -606,6 +617,7 @@ theorem art46_prohibited_of_interp (I : Interpretation positionAbuse) (p : Situa
 /-! ## 제47조 [증명] -/
 
 /-- 제47조 ① 정기회 집회 -/
+-- REVIEW: #16
 def regularSessionConvening : Delegated Unit :=
   { ref := art 47 1, phrase := .asStatuteProvides, matter := "정기회의 집회 (매년 1회)" }
 
@@ -631,6 +643,7 @@ def Session.Lawful (s : Session) : Prop := s.days ≤ sessionCap s.kind
 instance (s : Session) : Decidable s.Lawful := inferInstanceAs (Decidable (_ ≤ _))
 
 /-- Reading: 집회일을 첫날로 하여 days 일 동안 (opens ≤ t < opens + days) -/
+-- REVIEW: #58
 def Session.Contains (s : Session) (t : Date) : Prop := s.opens ≤ t ∧ t < s.opens.addDays s.days
 
 instance (s : Session) (t : Date) : Decidable (s.Contains t) := inferInstanceAs (Decidable (_ ∧ _))
@@ -725,9 +738,11 @@ theorem art49_specials_differ :
 /-! ## 제50조 [증명] -/
 
 /-- 제50조 ① 단서 비공개 의결. Reading A: 의결이므로 제49조의 출석 요건(재적 과반수)도 걸린다. -/
+-- REVIEW: #46
 def closureQuorumA : Quorum :=
   { attendance := some .majority, approval := .majority, base := .present, ref := art 50 1 }
 /-- Reading B: 문언대로 출석의원 과반수 찬성만 본다. -/
+-- REVIEW: #46
 def closureQuorumB : Quorum :=
   { attendance := none, approval := .majority, base := .present, ref := art 50 1 }
 
@@ -750,6 +765,7 @@ example : closureQuorumB.Passes ⟨300, 100, 51⟩ ∧ ¬ closureQuorumA.Passes 
 example : closureQuorumB.Passes ⟨300, 100, 51⟩ ∧ ¬ closureQuorumB.Passes ⟨300, 100, 50⟩ := by decide
 
 /-- 제50조 ① 단서 후단: 의장의 판단 -/
+-- REVIEW: #4
 def securityFinding : OpenNorm :=
   { ref := art 50 1, name := "의장의 안전보장상 필요 인정", text := "의장이 국가의 안전보장을 위하여 필요하다고 인정할 때" }
 
@@ -788,6 +804,7 @@ theorem art50_tie_cannot_close (v : Vote) (h : 2 * v.yes = v.present) :
   · exact Bool.noConfusion hv
 
 /-- 제50조 ②: 비공개 회의내용의 공표는 법률이 정하는 바에 의한다 -/
+-- REVIEW: #16
 def closedMinutesPublication : Delegated Unit :=
   { ref := art 50 2, phrase := .asStatuteProvides, matter := "공개하지 아니한 회의내용의 공표" }
 
@@ -811,6 +828,7 @@ theorem art51_by_term_expiry : lapsesBy .termExpiry = true := rfl
 
 /-- 제51조 + 제42조: 임기 시작 start 인 국회에 sub 에 제출된 의안이 t 에 계류 중인가.
     Reading: 회기·폐회와 무관하고, 임기 만료일에 폐기된다. -/
+-- REVIEW: #59
 def Pending (cal : Calendar) (start sub t : Date) : Prop := sub ≤ t ∧ t < memberTermEnd cal start
 
 instance (cal : Calendar) (start sub t : Date) : Decidable (Pending cal start sub t) :=
@@ -849,6 +867,7 @@ def effectLag : Span := .days 20
 
 /-- 제53조 ①·②: 이송일 transfer 부터 15일 이내인가. Reading: 이송일 당일부터 이송일+15일까지(경계 포함);
     초일불산입 같은 계산 규칙은 `Calendar`가 정한다. -/
+-- REVIEW: #60
 def WithinPromulgationPeriod (cal : Calendar) (transfer t : Date) : Prop := Within cal transfer promulgationPeriod t
 
 instance (cal : Calendar) (transfer t : Date) : Decidable (WithinPromulgationPeriod cal transfer t) :=
@@ -879,6 +898,7 @@ theorem art53_no_line_item_veto (s : VetoScope) (h : s.Permitted = true) : s = .
   cases s <;> simp_all [VetoScope.Permitted]
 
 /-- 제53조 ②: 재의 요구는 기간 안에, 전체에 대하여만. Reading: "폐회 중에도 또한 같다"이므로 회기 여부는 조건이 아니다. -/
+-- REVIEW: #60
 def ReturnValid (cal : Calendar) (transfer t : Date) (scope : VetoScope) : Prop :=
   WithinPromulgationPeriod cal transfer t ∧ scope.Permitted = true
 
@@ -934,8 +954,10 @@ def budgetSubmissionLead : Span := .days 90
 def budgetPassageLead : Span := .days 30
 
 /-- Reading: "90일 전까지" = 제출일 + 90일 ≤ 회계연도 개시일 -/
+-- REVIEW: #61
 def SubmittedInTime (cal : Calendar) (sub fy : Date) : Prop := NoLaterThanBefore cal sub budgetSubmissionLead fy
 /-- Reading: "30일 전까지" = 의결일 + 30일 ≤ 회계연도 개시일 -/
+-- REVIEW: #61
 def PassedInTime (cal : Calendar) (pass fy : Date) : Prop := NoLaterThanBefore cal pass budgetPassageLead fy
 
 instance (cal : Calendar) (a b : Date) : Decidable (SubmittedInTime cal a b) := inferInstanceAs (Decidable (_ ≤ _))
@@ -1038,6 +1060,7 @@ def art56Supplementary : Competence :=
 
 /-- 제57조: 각 항의 금액(정부안 순서대로)을 늘리지 않고 새 비목을 만들지 않았는가.
     Reading: 국회안이 정부안보다 짧으면 뒤의 항목을 삭감(0)한 것으로 본다. -/
+-- REVIEW: #62
 def NoIncreaseNoNewItem : List Nat → List Nat → Bool
   | [], [] => true
   | [], _ :: _ => false
@@ -1099,6 +1122,7 @@ def art58 : Competence :=
 /-! ## 제59조 [구조] -/
 
 /-- 제59조 조세법률주의 -/
+-- REVIEW: #16
 def taxation : Delegated Unit := { ref := art 59, phrase := .byStatute, matter := "조세의 종목과 세율" }
 
 def art59 : Competence :=
@@ -1119,7 +1143,9 @@ def allTreatyKinds : List TreatyKind :=
 theorem art60_seven_kinds : allTreatyKinds.length = 7 := rfl
 
 /-- 제60조 ①의 개방적 문구 -/
+-- REVIEW: #4
 def importantOrg : OpenNorm := { ref := art 60 1, name := "중요한 국제조직", text := "중요한 국제조직에 관한 조약" }
+-- REVIEW: #4
 def majorBurden : OpenNorm :=
   { ref := art 60 1, name := "중대한 재정적 부담", text := "국가나 국민에게 중대한 재정적 부담을 지우는 조약" }
 
@@ -1141,6 +1167,7 @@ def art61 : List Competence :=
    { holder := assembly, modality := .power, what := "서류 제출, 증인 출석과 증언이나 의견 진술의 요구",
      ref := art 61 1 }]
 
+-- REVIEW: #16
 def auditProcedure : Delegated Unit :=
   { ref := art 61 2, phrase := .byStatute, matter := "국정감사 및 조사에 관한 절차 기타 필요한 사항" }
 
@@ -1193,6 +1220,7 @@ theorem art63_41_floor (st : Statute seatCount) (hs : st.Respects) (s : Nat) (v 
 /-! ## 제64조 [증명] -/
 
 /-- 제64조 ① 국회 규칙 제정권. "법률에 저촉되지 아니하는 범위"는 `rulesBounded`로 적는다. -/
+-- REVIEW: #16
 def assemblyRules : Delegated Unit :=
   { ref := art 64 1, phrase := .internalRules, matter := "의사와 내부규율에 관한 규칙" }
 
@@ -1241,11 +1269,13 @@ def art64 : List Competence :=
 /-- 제65조 ①에 이름이 나오는 탄핵 대상. Reading: "법관"에는 대법원장·대법관(제104조)이, "헌법재판소 재판관"에는
     재판관 중에서 임명되는 헌법재판소장(제111조 ④)이, "중앙선거관리위원회 위원"에는 위원 중에서 호선되는
     위원장(제114조 ②)이 들어간다. -/
+-- REVIEW: #63
 def impeachableListed : List Office :=
   [.president, .primeMinister, .stateCouncilMember, .ministryHead, .ccJustice, .ccPresident, .judge,
     .supremeJustice, .chiefJustice, .necMember, .necChair, .auditChair, .auditCommissioner]
 
 /-- 제65조 ① "기타 법률이 정한 공무원" -/
+-- REVIEW: #16
 def otherImpeachable : Delegated (List Office) :=
   { ref := art 65 1, phrase := .statuteDefined, matter := "기타 법률이 정한 공무원 (탄핵소추 대상)" }
 
@@ -1267,6 +1297,7 @@ theorem art65_members_not_listed :
 def targetOf (o : Office) : ImpeachTarget := if o = .president then .president else .other
 
 /-- 제65조 ① 소추 사유 -/
+-- REVIEW: #4
 def dutyViolation : OpenNorm :=
   { ref := art 65 1, name := "직무집행상 헌법·법률 위배", text := "그 직무집행에 있어서 헌법이나 법률을 위배한 때" }
 
@@ -1286,6 +1317,7 @@ theorem art65_41_president_floor (st : Statute seatCount) (hs : st.Respects) (k 
   simp only [Majority, TwoThirds] at h; omega
 
 /-- 제65조 ③: 소추 의결일 resolved 부터 탄핵심판이 있을 때까지 권한행사 정지. Reading: resolved ≤ t < 심판일. -/
+-- REVIEW: #63
 def Suspended (resolved : Date) (judgment : Option Date) (t : Date) : Prop :=
   resolved ≤ t ∧ (match judgment with | some j => t < j | none => True)
 

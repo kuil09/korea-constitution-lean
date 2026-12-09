@@ -164,6 +164,7 @@ theorem art89_3_decree_draft_not_delegation :
     Text.statuteMentions.any (fun m => m.article == 89 && m.item == 3 && m.phrase == "대통령령안") = true ∧
     (Text.sitesOf .main 89).all (·.item != 3) = true := by decide +kernel
 /-- 제89조 16호: 법률이 정한 공무원과 국영기업체관리자 -/
+-- REVIEW: #17
 def keyAppointmentsLaw : Delegated (List String) :=
   { ref := art 89 0 16, phrase := .statuteDefined, matter := "국무회의 심의를 거쳐 임명할 공무원" }
 
@@ -287,12 +288,16 @@ def securityPolicyOrder : List SecurityPolicyStep := [.nscAdvice, .councilDelibe
 theorem art91_advice_before_deliberation :
     securityPolicyOrder.idxOf .nscAdvice < securityPolicyOrder.idxOf .councilDeliberation := by decide
 
+-- REVIEW: #17
 def elderCouncilLaw : Delegated Unit :=
   { ref := art 90 3, phrase := .byStatute, matter := "국가원로자문회의의 조직ㆍ직무범위 기타 필요한 사항" }
+-- REVIEW: #17
 def securityCouncilLaw : Delegated Unit :=
   { ref := art 91 3, phrase := .byStatute, matter := "국가안전보장회의의 조직ㆍ직무범위 기타 필요한 사항" }
+-- REVIEW: #17
 def unificationCouncilLaw : Delegated Unit :=
   { ref := art 92 2, phrase := .byStatute, matter := "민주평화통일자문회의의 조직ㆍ직무범위 기타 필요한 사항" }
+-- REVIEW: #17
 def economicCouncilLaw : Delegated Unit :=
   { ref := art 93 2, phrase := .byStatute, matter := "국민경제자문회의의 조직ㆍ직무범위 기타 필요한 사항" }
 
@@ -351,8 +356,10 @@ theorem art95_issuers (o : Office) (h : (ordinanceOf o).isSome = true) : o = .pr
 theorem art95_decree_is_source :
     Text.statuteMentions.any (fun m => m.article == 95 && m.kind == .delegationSource) = true ∧
     (Text.sitesOf .main 95).map (·.kind) = [.ministerialOrdinance, .ministerialOrdinance] := by decide +kernel
+-- REVIEW: #17
 def pmOrdinanceSite : Delegated OrdinanceBasis :=
   { ref := art 95, phrase := .ministerialOrdinance, matter := "총리령" }
+-- REVIEW: #17
 def ministryOrdinanceSite : Delegated OrdinanceBasis :=
   { ref := art 95, phrase := .ministerialOrdinance, matter := "부령" }
 
@@ -362,6 +369,7 @@ def art95Powers : List Power := [
 
 /-! ## 제96조 [구조] 행정각부 법정주의 -/
 
+-- REVIEW: #17
 def ministriesLaw : Delegated Unit :=
   { ref := art 96, phrase := .byStatute, matter := "행정각부의 설치ㆍ조직과 직무범위" }
 
@@ -377,6 +385,7 @@ inductive AuditFunction
 def auditFunctions : List AuditFunction := [.settlement, .accounts, .inspection]
 
 /-- 제97조: 회계검사 대상인 "법률이 정한 단체" -/
+-- REVIEW: #17
 def auditedBodiesLaw : Delegated (List String) :=
   { ref := art 97, phrase := .statuteDefined, matter := "회계검사를 받는 단체" }
 
@@ -500,6 +509,7 @@ theorem art99_cross_refs_exist : art99CrossRefs.all Text.refExists = true := by 
 
 /-! ## 제100조 [구조] 감사원 법정주의 -/
 
+-- REVIEW: #17
 def boardOfAuditLaw : Delegated Unit :=
   { ref := art 100, phrase := .byStatute,
     matter := "감사원의 조직ㆍ직무범위ㆍ감사위원의 자격ㆍ감사대상공무원의 범위 기타 필요한 사항" }

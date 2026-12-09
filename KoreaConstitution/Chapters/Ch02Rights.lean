@@ -20,12 +20,12 @@ open KoreaConstitution
 /-- 이 단위의 조문과 분류. 분류를 바꾸려면 source/classification.csv를 고치고 생성기를 다시 돌린다. -/
 def workList : List (Nat × Text.ArticleClass) := [
   (10, .predicateOnly),
-  (11, .predicateOnly),
-  (12, .provable),
-  (13, .provable),
+  (11, .predicateOnly),  -- REVIEW: #38
+  (12, .provable),  -- REVIEW: #26
+  (13, .provable),  -- REVIEW: #27
   (14, .predicateOnly),
   (15, .predicateOnly),
-  (16, .structureOnly),
+  (16, .structureOnly),  -- REVIEW: #39
   (17, .predicateOnly),
   (18, .predicateOnly),
   (19, .predicateOnly),
@@ -36,17 +36,17 @@ def workList : List (Nat × Text.ArticleClass) := [
   (24, .structureOnly),
   (25, .structureOnly),
   (26, .structureOnly),
-  (27, .provable),
-  (28, .provable),
+  (27, .provable),  -- REVIEW: #28
+  (28, .provable),  -- REVIEW: #29
   (29, .structureOnly),
   (30, .structureOnly),
-  (31, .structureOnly),
+  (31, .structureOnly),  -- REVIEW: #40
   (32, .predicateOnly),
   (33, .structureOnly),
   (34, .predicateOnly),
   (35, .predicateOnly),
   (36, .predicateOnly),
-  (37, .predicateOnly),
+  (37, .predicateOnly),  -- REVIEW: #41
   (38, .structureOnly),
   (39, .structureOnly)]
 
@@ -84,6 +84,7 @@ def dignityRight : Right :=
 def pursuitOfHappiness : Right :=
   { ref := art 10, name := "행복추구권", holder := .allCitizens, text := "행복을 추구할 권리를 가진다" }
 /-- 제10조 불가침의 기본적 인권 -/
+-- REVIEW: #3
 def inviolableHumanRights : OpenNorm :=
   { ref := art 10, name := "불가침의 기본적 인권", text := "개인이 가지는 불가침의 기본적 인권을 확인하고 이를 보장할 의무를 진다" }
 /-- 제10조: 국가의 기본권 확인·보장 의무 -/
@@ -114,9 +115,11 @@ def nonDiscrimination : Right :=
   { ref := art 11 1, name := "차별받지 아니할 권리", holder := .anyone,
     text := "누구든지 성별ㆍ종교 또는 사회적 신분에 의하여 정치적ㆍ경제적ㆍ사회적ㆍ문화적 생활의 모든 영역에 있어서 차별을 받지 아니한다" }
 /-- 제11조 ① "차별" 해당 여부 (합리적 차별과의 구별은 해석 문제) -/
+-- REVIEW: #3
 def discrimination : OpenNorm :=
   { ref := art 11 1, name := "차별", text := "차별을 받지 아니한다" }
 /-- 제11조 ② 사회적 특수계급 -/
+-- REVIEW: #3
 def specialSocialClass : OpenNorm :=
   { ref := art 11 2, name := "사회적 특수계급", text := "사회적 특수계급의 제도는 인정되지 아니하며" }
 
@@ -132,6 +135,7 @@ def listedSpheres : List LifeSphere := [.political, .economic, .social, .cultura
 
 /-- 제11조 ①: 열거된 사유와 영역의 조합은 모두 차별 금지의 범위에 든다 ("모든 영역에 있어서").
     Reading: 열거된 사유는 예시인지 한정인지 다툼이 있다. 이 정의는 열거된 것이 "적어도" 포함된다는 것만 적는다. -/
+-- REVIEW: #50
 def ExplicitlyCovered (g : DiscriminationGround) (sp : LifeSphere) : Prop := g ∈ listedGrounds ∧ sp ∈ listedSpheres
 
 instance (g : DiscriminationGround) (sp : LifeSphere) : Decidable (ExplicitlyCovered g sp) :=
@@ -182,6 +186,7 @@ example : ¬ (Honor.mk 1 ["연금"]).Conforms := by decide
 def personalLiberty : Right :=
   { ref := art 12 1, name := "신체의 자유", holder := .allCitizens, text := "모든 국민은 신체의 자유를 가진다" }
 /-- 제12조 ① 적법한 절차 -/
+-- REVIEW: #3
 def dueProcess : OpenNorm :=
   { ref := art 12 1, name := "적법한 절차", text := "법률과 적법한 절차에 의하지 아니하고는" }
 /-- 제12조 ② 고문 금지, 진술거부권 -/
@@ -219,9 +224,11 @@ def Art12_1Ok (a : CoerciveAction) : Prop :=
   a.statutoryBasis = true ∧ (a.measure.isSanction = true → dueProcess.Holds a.situation)
 
 /-- 제12조 ① 첫째 위임: "법률에 의하지 아니하고는" 체포·구속·압수·수색·심문을 받지 아니한다 -/
+-- REVIEW: #15
 def arrestByStatute : Delegated Situation :=
   { ref := art 12 1, phrase := .byStatuteMeans, matter := "체포·구속·압수·수색·심문의 요건 (법률유보)" }
 /-- 제12조 ① 둘째 위임: "법률과 적법한 절차에 의하지 아니하고는" 처벌·보안처분·강제노역을 받지 아니한다 -/
+-- REVIEW: #15
 def sanctionByStatuteAndDueProcess : Delegated Situation :=
   { ref := art 12 1, phrase := .byStatuteMeans, matter := "처벌·보안처분·강제노역의 요건과 절차",
     constraint := fun s => dueProcess.Holds s }
@@ -260,6 +267,7 @@ def art12_3_allocation : Allocation :=
 
 /-- 제12조 ③ 단서의 "장기 3년 이상의 형": 법정형 장기(년)의 문턱.
     Reading: "장기"는 법정형의 상한, "이상"은 3년을 포함한다. -/
+-- REVIEW: #51
 def exPostSentence : Threshold := .atLeast 3
 
 theorem exPostSentence_passes (y : Nat) : exPostSentence.Holds y 0 ↔ 3 ≤ y := Iff.rfl
@@ -268,6 +276,7 @@ example : exPostSentence.Holds 3 0 := by decide
 example : ¬ exPostSentence.Holds 2 0 := by decide
 
 /-- 제12조 ③ "도피 또는 증거인멸의 염려" -/
+-- REVIEW: #3
 def fleeOrDestroyRisk : OpenNorm :=
   { ref := art 12 3, name := "도피 또는 증거인멸의 염려", text := "도피 또는 증거인멸의 염려가 있을 때에는" }
 
@@ -307,12 +316,14 @@ theorem art12_3_ex_post_needs_risk (c : WarrantlessCase) (hf : c.flagrante = fal
   · exact h
 
 /-- 제12조 ④ 단서: 형사피고인을 위한 국선변호 -/
+-- REVIEW: #15
 def publicDefender : Delegated Situation :=
   { ref := art 12 4, phrase := .asStatuteProvides, matter := "스스로 변호인을 구할 수 없는 형사피고인에게 국가가 변호인을 붙이는 요건과 절차" }
 def art12_4_allocation : Allocation :=
   { ref := art 12 4, holder := .organ .state, modality := .duty, what := "스스로 변호인을 구할 수 없는 형사피고인에게 변호인을 붙인다" }
 
 /-- 제12조 ⑤ 둘째 문장: 통지받을 사람(가족 등) -/
+-- REVIEW: #15
 def notifiedPersons : Delegated (List String) :=
   { ref := art 12 5, phrase := .statuteDefined, matter := "체포·구속 사실을 통지받을 가족등 법률이 정하는 자" }
 
@@ -338,6 +349,7 @@ def art12_6_allocation : Allocation :=
     toward := some (.organ .courts) }
 
 /-- 제12조 ⑦ "자의로 진술된 것이 아니라고 인정될 때" -/
+-- REVIEW: #3
 def involuntaryConfession : OpenNorm :=
   { ref := art 12 7, name := "자의로 진술된 것이 아님",
     text := "고문ㆍ폭행ㆍ협박ㆍ구속의 부당한 장기화 또는 기망 기타의 방법에 의하여 자의로 진술된 것이 아니라고 인정될 때" }
@@ -393,6 +405,7 @@ def noGuiltByAssociation : Right :=
 /-- 제13조 ① "행위시의 법률에 의하여": 범죄 구성 여부는 행위 당시의 법률이 정한다 (형벌법규 법률주의).
     입법자에게 채울 사항을 맡기는 위임이 아니라 어떤 법률을 적용하는가에 대한 제약이므로,
     텍스트 계층은 이 자리를 위임 자리가 아닌 `StatuteMentionKind.legality`로 분류한다. -/
+-- REVIEW: #47
 def crimeByLawAtTimeRef : Ref := art 13 1
 
 theorem art13_1_tagged_legality :
@@ -406,6 +419,7 @@ structure PenalLaw where
   covers : Nat → Bool
 
 /-- 법규가 날짜 t 에 시행 중인가. Reading: 시행일 포함, 폐지일 불포함. -/
+-- REVIEW: #52
 def PenalLaw.InForceAt (l : PenalLaw) (t : Date) : Prop :=
   l.effective.day ≤ t.day ∧ ∀ r, l.repealed = some r → t.day < r.day
 
@@ -446,6 +460,7 @@ theorem art13_1_repealed_before_act (l : PenalLaw) (a : Act) (r : Date) (hr : l.
 
 /-- 제13조 ① 일사부재리: 같은 범죄(식별자)에 대한 처벌이 두 번 이상 없어야 한다.
     Reading: "동일한 범죄"의 동일성 판단은 식별자 부여에서 끝난 것으로 둔다 (동일성 자체는 해석 문제). -/
+-- REVIEW: #52
 def NoDoublePunishment (punished : List Nat) : Prop := punished.Nodup
 
 theorem art13_1_twice_violates (c : Nat) (rest : List Nat) : ¬ NoDoublePunishment (c :: c :: rest) := by
@@ -469,6 +484,7 @@ structure Enactment where
   deriving DecidableEq, Repr
 
 /-- 소급입법: 효과가 제정일 전으로 미친다. Reading: 진정소급만 잡는다 (부진정소급은 해석 문제). -/
+-- REVIEW: #52
 def Enactment.Retroactive (e : Enactment) : Prop := e.appliesFrom.day < e.enacted.day
 
 instance (e : Enactment) : Decidable e.Retroactive := inferInstanceAs (Decidable (e.appliesFrom.day < e.enacted.day))
@@ -607,6 +623,7 @@ def conscience : Right :=
 def religion : Right :=
   { ref := art 20 1, name := "종교의 자유", holder := .allCitizens, text := "종교의 자유를 가진다" }
 /-- 제20조 ② 정교분리 -/
+-- REVIEW: #3
 def churchStateSeparation : OpenNorm :=
   { ref := art 20 2, name := "정교분리", text := "종교와 정치는 분리된다" }
 
@@ -639,10 +656,12 @@ def speechPress : Right :=
 def assemblyAssociation : Right :=
   { ref := art 21 1, name := "집회·결사의 자유", holder := .allCitizens, text := "집회ㆍ결사의 자유를 가진다" }
 /-- 제21조 ④ 언론·출판의 한계 -/
+-- REVIEW: #3
 def speechLimits : OpenNorm :=
   { ref := art 21 4, name := "언론·출판의 한계", text := "타인의 명예나 권리 또는 공중도덕이나 사회윤리를 침해하여서는 아니된다" }
 
 /-- 제21조 ③: 통신·방송 시설기준과 신문 기능 보장에 필요한 사항 -/
+-- REVIEW: #15
 def mediaStandards : Delegated Situation :=
   { ref := art 21 3, phrase := .byStatute, matter := "통신·방송의 시설기준과 신문의 기능을 보장하기 위하여 필요한 사항" }
 
@@ -702,6 +721,7 @@ def scholarshipArts : Right :=
 def intellectualProperty : Right :=
   { ref := art 22 2, name := "저작자·발명가·과학기술자와 예술가의 권리", holder := .specific "저작자ㆍ발명가ㆍ과학기술자와 예술가",
     text := "저작자ㆍ발명가ㆍ과학기술자와 예술가의 권리는 법률로써 보호한다" }
+-- REVIEW: #15
 def ipProtection : Delegated Situation :=
   { ref := art 22 2, phrase := .byStatuteMeans, matter := "저작자·발명가·과학기술자와 예술가의 권리 보호" }
 
@@ -717,18 +737,23 @@ def ipProtection : Delegated Situation :=
 def property : Right :=
   { ref := art 23 1, name := "재산권", holder := .allCitizens, text := "모든 국민의 재산권은 보장된다" }
 /-- 제23조 ①: 재산권의 내용과 한계 -/
+-- REVIEW: #15
 def propertyContent : Delegated Situation :=
   { ref := art 23 1, phrase := .byStatute, matter := "재산권의 내용과 한계" }
 /-- 제23조 ② 공공복리 적합 의무 -/
+-- REVIEW: #3
 def propertySocialBond : OpenNorm :=
   { ref := art 23 2, name := "재산권 행사의 공공복리 적합성", text := "재산권의 행사는 공공복리에 적합하도록 하여야 한다" }
 /-- 제23조 ③ 공공필요 -/
+-- REVIEW: #3
 def publicNecessity : OpenNorm :=
   { ref := art 23 3, name := "공공필요", text := "공공필요에 의한 재산권의 수용ㆍ사용 또는 제한" }
 /-- 제23조 ③ 정당한 보상 -/
+-- REVIEW: #3
 def justCompensation : OpenNorm :=
   { ref := art 23 3, name := "정당한 보상", text := "정당한 보상을 지급하여야 한다" }
 /-- 제23조 ③: 수용·사용·제한과 보상은 법률로써 -/
+-- REVIEW: #15
 def expropriationLaw : Delegated Situation :=
   { ref := art 23 3, phrase := .byStatuteMeans, matter := "공공필요에 의한 재산권의 수용·사용·제한과 그 보상" }
 
@@ -764,6 +789,7 @@ theorem art23_3_needs_public_necessity (e : Expropriation) (h : e.Permitted) : p
 def suffrage : Right :=
   { ref := art 24, name := "선거권", holder := .allCitizens, text := "모든 국민은 법률이 정하는 바에 의하여 선거권을 가진다" }
 /-- 제24조: 선거권의 요건과 행사 방법. 법률이 줄 것은 "누가 선거권을 가지는가"의 판정이다. -/
+-- REVIEW: #15
 def suffrageLaw : Delegated (Situation → Prop) :=
   { ref := art 24, phrase := .asStatuteProvides, matter := "선거권의 요건과 행사" }
 def art24_allocation : Allocation :=
@@ -780,6 +806,7 @@ def art24_crossRefs : List Ref := [art 67 1, art 41 1]
 /-- 제25조 공무담임권 -/
 def publicOffice : Right :=
   { ref := art 25, name := "공무담임권", holder := .allCitizens, text := "모든 국민은 법률이 정하는 바에 의하여 공무담임권을 가진다" }
+-- REVIEW: #15
 def publicOfficeLaw : Delegated (Situation → Prop) :=
   { ref := art 25, phrase := .asStatuteProvides, matter := "공무담임권의 요건과 내용" }
 def art25_allocation : Allocation :=
@@ -797,6 +824,7 @@ def art25_crossRefs : List Ref := [art 67 4]
 /-- 제26조 ① 청원권 -/
 def petition : Right :=
   { ref := art 26 1, name := "청원권", holder := .allCitizens, text := "국가기관에 문서로 청원할 권리를 가진다" }
+-- REVIEW: #15
 def petitionLaw : Delegated Situation :=
   { ref := art 26 1, phrase := .asStatuteProvides, matter := "청원의 절차와 방법" }
 def art26_1_allocation : Allocation :=
@@ -812,6 +840,7 @@ inductive PetitionForm | written | oral
   deriving DecidableEq, Repr
 
 /-- 제26조 ①이 보장하는 청원: 국가기관에 문서로. Reading: 구두 청원을 금지하는 것은 아니고, 이 항의 보장 범위 밖일 뿐이다. -/
+-- REVIEW: #53
 def Art26Covered (f : PetitionForm) : Prop := f = .written
 
 instance (f : PetitionForm) : Decidable (Art26Covered f) := inferInstanceAs (Decidable (f = .written))
@@ -835,9 +864,11 @@ theorem art26_petition_meets_duty : art26_1_allocation.toward = some art26_2_all
 def fairTrial : Right :=
   { ref := art 27 1, name := "재판을 받을 권리", holder := .allCitizens, text := "헌법과 법률이 정한 법관에 의하여 법률에 의한 재판을 받을 권리를 가진다" }
 /-- 제27조 ①: 법관의 자격 (제101조 ③도 법률에 맡긴다) -/
+-- REVIEW: #15
 def judgeQualification : Delegated Situation :=
   { ref := art 27 1, phrase := .statuteDefined, matter := "재판할 법관 (헌법과 법률이 정한 법관)" }
 /-- 제27조 ①: 재판의 근거 법률 -/
+-- REVIEW: #15
 def trialByLaw : Delegated Situation :=
   { ref := art 27 1, phrase := .byStatuteMeans, matter := "재판의 근거가 되는 법률" }
 
@@ -852,6 +883,7 @@ def listedMilitaryOffenses : List MilitaryOffense :=
   [.militarySecrets, .sentinel, .guardPost, .poisonedFood, .prisonersOfWar, .militaryProperty]
 
 /-- 제27조 ②: "…에 관한 죄중 법률이 정한 경우". 헌법 조건: 법률은 열거된 죄 안에서만 고를 수 있다. -/
+-- REVIEW: #15
 def militaryCourtCases : Delegated (List MilitaryOffense) :=
   { ref := art 27 2, phrase := .statuteDefined, matter := "민간인이 군사법원 재판을 받는 죄의 범위",
     constraint := fun l => ∀ o ∈ l, o ∈ listedMilitaryOffenses }
@@ -912,6 +944,7 @@ def speedyTrial : Right :=
 def publicTrial : Right :=
   { ref := art 27 3, name := "공개재판을 받을 권리", holder := .specific "형사피고인",
     text := "형사피고인은 상당한 이유가 없는 한 지체없이 공개재판을 받을 권리를 가진다" }
+-- REVIEW: #3
 def publicTrialException : OpenNorm :=
   { ref := art 27 3, name := "상당한 이유", text := "상당한 이유가 없는 한" }
 
@@ -932,6 +965,7 @@ theorem art27_4_only_final_conviction (v : Verdict) : presumedInnocent v = false
   cases v <;> decide
 
 /-- 제27조 ⑤ 형사피해자의 진술권 -/
+-- REVIEW: #15
 def victimStatement : Delegated Situation :=
   { ref := art 27 5, phrase := .asStatuteProvides, matter := "형사피해자의 재판절차 진술" }
 def victimStatementRight : Right :=
@@ -949,11 +983,14 @@ def criminalCompensation : Right :=
   { ref := art 28, name := "형사보상청구권", holder := .specific "구금되었던 형사피의자 또는 형사피고인",
     text := "국가에 정당한 보상을 청구할 수 있다" }
 /-- 제28조: 청구 절차 (텍스트 계층 순서상 첫째 자리) -/
+-- REVIEW: #15
 def criminalCompensationProcedure : Delegated Situation :=
   { ref := art 28, phrase := .asStatuteProvides, matter := "형사보상 청구의 절차와 보상의 내용" }
 /-- 제28조: 보상 대상인 불기소처분의 종류 (식별자 목록) -/
+-- REVIEW: #15
 def compensableNonProsecution : Delegated (List Nat) :=
   { ref := art 28, phrase := .statuteDefined, matter := "보상 대상인 불기소처분" }
+-- REVIEW: #3
 def criminalJustCompensation : OpenNorm :=
   { ref := art 28, name := "형사보상의 정당한 보상", text := "국가에 정당한 보상을 청구할 수 있다" }
 
@@ -1009,6 +1046,7 @@ theorem art28_acquittal_claims (s : Statute compensableNonProsecution) (c : Dete
 def stateLiability : Right :=
   { ref := art 29 1, name := "국가배상청구권", holder := .specific "공무원의 직무상 불법행위로 손해를 받은 국민",
     text := "국가 또는 공공단체에 정당한 배상을 청구할 수 있다" }
+-- REVIEW: #15
 def stateLiabilityLaw : Delegated Situation :=
   { ref := art 29 1, phrase := .asStatuteProvides, matter := "국가배상 청구의 요건과 절차" }
 def art29_1_allocation : Allocation :=
@@ -1022,9 +1060,11 @@ def officialPersonalLiability : Allocation :=
   { ref := art 29 1, holder := .office .publicOfficial, modality := .duty, what := "직무상 불법행위에 대한 자신의 책임 (면제되지 아니함)" }
 
 /-- 제29조 ②: "기타 법률이 정하는 자" (식별자 목록) -/
+-- REVIEW: #15
 def otherExcludedClaimants : Delegated (List Nat) :=
   { ref := art 29 2, phrase := .statuteDefined, matter := "이중배상이 금지되는 기타 법률이 정하는 자" }
 /-- 제29조 ②: "법률이 정하는 보상" -/
+-- REVIEW: #15
 def statutoryMilitaryCompensation : Delegated Situation :=
   { ref := art 29 2, phrase := .statuteDefined, matter := "군인 등이 받는 법률이 정하는 보상" }
 
@@ -1045,6 +1085,7 @@ def Excluded29 (s : Statute otherExcludedClaimants) : Claimant → Prop
 
 /-- 제29조 ②: 직무상 불법행위로 인한 배상(법률이 정하는 보상 외)을 청구할 수 있는가.
     Reading: "전투ㆍ훈련등 직무집행과 관련하여"는 사실관계 쪽 Bool 로 둔다. -/
+-- REVIEW: #54
 def TortClaimAvailable (s : Statute otherExcludedClaimants) (c : Claimant) (dutyRelated : Bool) : Prop :=
   ¬ (Excluded29 s c ∧ dutyRelated = true)
 
@@ -1072,6 +1113,7 @@ theorem art29_2_unlisted_ok (s : Statute otherExcludedClaimants) (i : Nat) (h : 
 def crimeVictimAid : Right :=
   { ref := art 30, name := "범죄피해자구조청구권", holder := .specific "타인의 범죄행위로 생명ㆍ신체에 대한 피해를 받은 국민",
     text := "타인의 범죄행위로 인하여 생명ㆍ신체에 대한 피해를 받은 국민은 법률이 정하는 바에 의하여 국가로부터 구조를 받을 수 있다" }
+-- REVIEW: #15
 def crimeVictimAidLaw : Delegated Situation :=
   { ref := art 30, phrase := .asStatuteProvides, matter := "범죄피해자 구조의 요건과 내용" }
 def art30_allocation : Allocation :=
@@ -1108,21 +1150,26 @@ example : Art30Covered .lifeOrBody .othersCrime := by decide
 /-- 제31조 ① 교육을 받을 권리 -/
 def education : Right :=
   { ref := art 31 1, name := "교육을 받을 권리", holder := .allCitizens, text := "능력에 따라 균등하게 교육을 받을 권리를 가진다" }
+-- REVIEW: #3
 def equalEducation : OpenNorm :=
   { ref := art 31 1, name := "능력에 따른 균등한 교육", text := "능력에 따라 균등하게" }
 /-- 제31조 ④ 교육의 자주성 등 -/
+-- REVIEW: #3
 def educationAutonomy : OpenNorm :=
   { ref := art 31 4, name := "교육의 자주성·전문성·정치적 중립성 및 대학의 자율성",
     text := "교육의 자주성ㆍ전문성ㆍ정치적 중립성 및 대학의 자율성은" }
+-- REVIEW: #15
 def educationAutonomyLaw : Delegated Situation :=
   { ref := art 31 4, phrase := .asStatuteProvides, matter := "교육의 자주성·전문성·정치적 중립성 및 대학의 자율성 보장",
     constraint := fun s => educationAutonomy.Holds s }
 /-- 제31조 ⑤ 평생교육 진흥 -/
+-- REVIEW: #3
 def lifelongEducation : OpenNorm :=
   { ref := art 31 5, name := "평생교육 진흥", text := "국가는 평생교육을 진흥하여야 한다" }
 def art31_5_allocation : Allocation :=
   { ref := art 31 5, holder := .organ .state, modality := .duty, what := "평생교육 진흥" }
 /-- 제31조 ⑥ 교육제도 법정주의 -/
+-- REVIEW: #15
 def educationSystemLaw : Delegated Situation :=
   { ref := art 31 6, phrase := .byStatute, matter := "교육제도와 그 운영, 교육재정 및 교원의 지위에 관한 기본적인 사항" }
 
@@ -1130,6 +1177,7 @@ inductive EduLevel | primary | middle | high | other (n : Nat)
   deriving DecidableEq, Repr
 
 /-- 제31조 ②: 초등교육 외에 법률이 정하는 의무교육 -/
+-- REVIEW: #15
 def compulsoryEducationLaw : Delegated (List EduLevel) :=
   { ref := art 31 2, phrase := .statuteDefined, matter := "초등교육 외에 받게 할 의무가 있는 교육" }
 
@@ -1140,6 +1188,7 @@ def art31_2_allocation : Allocation :=
   { ref := art 31 2, holder := .holder .allCitizens, modality := .duty, what := "보호하는 자녀에게 의무교육을 받게 할 의무" }
 
 /-- 제31조 ③: 무상이어야 하는 교육. Reading: "무상"의 범위(수업료만인지 등)는 해석 문제로 두고 대상만 정한다. -/
+-- REVIEW: #55
 def MustBeFree (s : Statute compulsoryEducationLaw) (l : EduLevel) : Prop := l ∈ compulsoryLevels s
 
 /-- 제31조 ②: 어떤 법률이 와도 초등교육은 의무교육이다 (법률로 뺄 수 없다) -/
@@ -1168,9 +1217,11 @@ theorem art31_3_statutory_free (s : Statute compulsoryEducationLaw) (l : EduLeve
 /-- 제32조 ① 근로의 권리 -/
 def work : Right :=
   { ref := art 32 1, name := "근로의 권리", holder := .allCitizens, text := "모든 국민은 근로의 권리를 가진다" }
+-- REVIEW: #3
 def employmentPromotion : OpenNorm :=
   { ref := art 32 1, name := "고용 증진과 적정임금 보장 노력", text := "근로자의 고용의 증진과 적정임금의 보장에 노력하여야 하며" }
 /-- 제32조 ①: 최저임금제 (국가의 의무) -/
+-- REVIEW: #15
 def minimumWageLaw : Delegated Situation :=
   { ref := art 32 1, phrase := .asStatuteProvides, matter := "최저임금제의 시행" }
 def art32_1_minimumWage : Allocation :=
@@ -1178,23 +1229,30 @@ def art32_1_minimumWage : Allocation :=
 def art32_1_employment : Allocation :=
   { ref := art 32 1, holder := .organ .state, modality := .effortDuty, what := "고용 증진과 적정임금 보장" }
 /-- 제32조 ② 근로의 의무, 민주주의원칙 -/
+-- REVIEW: #3
 def democraticPrinciple : OpenNorm :=
   { ref := art 32 2, name := "민주주의원칙", text := "민주주의원칙에 따라" }
+-- REVIEW: #15
 def workDutyLaw : Delegated Situation :=
   { ref := art 32 2, phrase := .byStatute, matter := "근로의 의무의 내용과 조건", constraint := fun s => democraticPrinciple.Holds s }
 def art32_2_allocation : Allocation :=
   { ref := art 32 2, holder := .holder .allCitizens, modality := .duty, what := "근로의 의무" }
 /-- 제32조 ③ 근로조건 기준과 인간의 존엄성 -/
+-- REVIEW: #3
 def laborDignity : OpenNorm :=
   { ref := art 32 3, name := "인간의 존엄성을 보장하는 근로조건", text := "근로조건의 기준은 인간의 존엄성을 보장하도록" }
+-- REVIEW: #15
 def laborStandardsLaw : Delegated Situation :=
   { ref := art 32 3, phrase := .byStatute, matter := "근로조건의 기준", constraint := fun s => laborDignity.Holds s }
 /-- 제32조 ④·⑤ -/
+-- REVIEW: #3
 def womenWorkProtection : OpenNorm :=
   { ref := art 32 4, name := "여자 근로의 보호와 차별 금지", text := "여자의 근로는 특별한 보호를 받으며, 고용ㆍ임금 및 근로조건에 있어서 부당한 차별을 받지 아니한다" }
+-- REVIEW: #3
 def minorWorkProtection : OpenNorm :=
   { ref := art 32 5, name := "연소자 근로의 보호", text := "연소자의 근로는 특별한 보호를 받는다" }
 /-- 제32조 ⑥ 국가유공자 등의 우선 근로 기회 -/
+-- REVIEW: #15
 def veteransPriorityLaw : Delegated Situation :=
   { ref := art 32 6, phrase := .asStatuteProvides, matter := "국가유공자·상이군경·전몰군경 유가족의 우선적 근로 기회" }
 def veteransPriority : Right :=
@@ -1224,12 +1282,15 @@ def laborThreeRights : Right :=
     text := "근로자는 근로조건의 향상을 위하여 자주적인 단결권ㆍ단체교섭권 및 단체행동권을 가진다" }
 
 /-- 제33조 ②: 근로3권을 가지는 공무원인 근로자 (식별자 목록). "…에 한하여"이므로 한정적이다. -/
+-- REVIEW: #15
 def officialLaborRightsLaw : Delegated (List Nat) :=
   { ref := art 33 2, phrase := .statuteDefined, matter := "근로3권을 가지는 공무원인 근로자의 범위" }
 /-- 제33조 ③: 주요방위산업체 종사자 단체행동권의 제한 (텍스트 계층 순서상 첫째 자리) -/
+-- REVIEW: #15
 def defenseIndustryRestriction : Delegated Situation :=
   { ref := art 33 3, phrase := .asStatuteProvides, matter := "주요방위산업체 근로자 단체행동권의 제한 또는 불인정" }
 /-- 제33조 ③: 주요방위산업체 (사업체 식별자 목록) -/
+-- REVIEW: #15
 def majorDefenseFirms : Delegated (List Nat) :=
   { ref := art 33 3, phrase := .statuteDefined, matter := "주요방위산업체의 범위" }
 
@@ -1282,15 +1343,20 @@ theorem art33_restriction_needs_statute (p : Option RestrictionPurpose) (s : Sit
 /-- 제34조 ① 인간다운 생활을 할 권리 -/
 def decentLiving : Right :=
   { ref := art 34 1, name := "인간다운 생활을 할 권리", holder := .allCitizens, text := "인간다운 생활을 할 권리를 가진다" }
+-- REVIEW: #3
 def socialSecurity : OpenNorm :=
   { ref := art 34 2, name := "사회보장·사회복지 증진", text := "사회보장ㆍ사회복지의 증진에 노력할 의무를 진다" }
+-- REVIEW: #3
 def womenWelfare : OpenNorm :=
   { ref := art 34 3, name := "여자의 복지와 권익 향상", text := "여자의 복지와 권익의 향상을 위하여 노력하여야 한다" }
+-- REVIEW: #3
 def elderlyYouthWelfare : OpenNorm :=
   { ref := art 34 4, name := "노인과 청소년의 복지향상 정책", text := "노인과 청소년의 복지향상을 위한 정책을 실시할 의무를 진다" }
+-- REVIEW: #3
 def disasterPrevention : OpenNorm :=
   { ref := art 34 6, name := "재해 예방", text := "재해를 예방하고 그 위험으로부터 국민을 보호하기 위하여 노력하여야 한다" }
 /-- 제34조 ⑤ 생활능력 없는 국민의 보호 -/
+-- REVIEW: #15
 def welfareProtectionLaw : Delegated Situation :=
   { ref := art 34 5, phrase := .asStatuteProvides, matter := "생활능력이 없는 국민에 대한 국가의 보호" }
 def welfareProtection : Right :=
@@ -1313,10 +1379,13 @@ def art34_allocations : List Allocation :=
 /-- 제35조 ① 환경권 -/
 def environment : Right :=
   { ref := art 35 1, name := "환경권", holder := .allCitizens, text := "건강하고 쾌적한 환경에서 생활할 권리를 가지며" }
+-- REVIEW: #3
 def environmentalConservation : OpenNorm :=
   { ref := art 35 1, name := "환경보전 노력", text := "국가와 국민은 환경보전을 위하여 노력하여야 한다" }
+-- REVIEW: #15
 def environmentLaw : Delegated Situation :=
   { ref := art 35 2, phrase := .byStatute, matter := "환경권의 내용과 행사" }
+-- REVIEW: #3
 def housing : OpenNorm :=
   { ref := art 35 3, name := "쾌적한 주거생활", text := "모든 국민이 쾌적한 주거생활을 할 수 있도록 노력하여야 한다" }
 /-- 제35조 ①: 환경보전 노력 의무는 국가와 국민 모두에게 있다 -/
@@ -1338,9 +1407,11 @@ theorem art35_1_two_bearers :
 -/
 
 /-- 제36조 ① 혼인과 가족생활 -/
+-- REVIEW: #3
 def marriageFamily : OpenNorm :=
   { ref := art 36 1, name := "개인의 존엄과 양성의 평등에 기초한 혼인과 가족생활",
     text := "혼인과 가족생활은 개인의 존엄과 양성의 평등을 기초로 성립되고 유지되어야 하며" }
+-- REVIEW: #3
 def maternityProtection : OpenNorm :=
   { ref := art 36 2, name := "모성 보호", text := "국가는 모성의 보호를 위하여 노력하여야 한다" }
 def healthProtection : Right :=
@@ -1362,6 +1433,7 @@ def unenumeratedRights : Right :=
   { ref := art 37 1, name := "열거되지 아니한 자유와 권리", holder := .allCitizens,
     text := "국민의 자유와 권리는 헌법에 열거되지 아니한 이유로 경시되지 아니한다" }
 /-- 제37조 ②: 제한은 법률로써 -/
+-- REVIEW: #15
 def restrictionByStatute : Delegated Situation :=
   { ref := art 37 2, phrase := .byStatuteMeans, matter := "기본권 제한의 근거 법률",
     constraint := fun s => OpenNorm.necessity.Holds s ∧ OpenNorm.essenceIntact.Holds s }
@@ -1403,6 +1475,7 @@ theorem art37_1_unenumerated_same_test (p : Option RestrictionPurpose) (s : Situ
 -/
 
 /-- 제38조 납세의 의무 -/
+-- REVIEW: #15
 def taxDutyLaw : Delegated Situation :=
   { ref := art 38, phrase := .asStatuteProvides, matter := "납세의 의무의 내용" }
 def art38_allocation : Allocation :=
@@ -1418,6 +1491,7 @@ def art38_crossRefs : List Ref := [art 59]
 -/
 
 /-- 제39조 ① 국방의 의무 -/
+-- REVIEW: #15
 def defenseDutyLaw : Delegated Situation :=
   { ref := art 39 1, phrase := .asStatuteProvides, matter := "국방의 의무의 내용" }
 def art39_1_allocation : Allocation :=

@@ -34,6 +34,7 @@ structure Ballot where
 abbrev Ballot.WellFormed (b : Ballot) : Prop := b.yes ≤ b.turnout ∧ b.turnout ≤ b.eligible
 
 /-- 찬성 문턱의 분모 -/
+-- REVIEW: #45
 inductive Base
   /-- 재적 기준 ("재적의원 3분의 2 이상의 찬성") -/
   | seated

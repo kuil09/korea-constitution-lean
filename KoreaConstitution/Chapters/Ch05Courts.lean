@@ -91,6 +91,7 @@ structure Composition where
 def judicialPowerBody : Composition := ⟨art 101 1, .courts, [.judge]⟩
 
 /-- 제101조 ③: 법관의 자격은 법률로 정한다. 법률은 직급별로 사람이 자격을 갖추는지 정한다. -/
+-- REVIEW: #18
 def judgeQualification : Delegated (JudgeRank → PersonId → Prop) :=
   { ref := art 101 3, phrase := .byStatute, matter := "법관의 자격" }
 
@@ -115,6 +116,7 @@ def art102Provisions : List Provision := [
   .simple (art 102 2) (.organ .supremeCourt) .power "법률이 정하는 바에 의하여 대법관이 아닌 법관을 둘 수 있다"]
 
 /-- 제102조 ②: 법률이 정하는 바에 의하여 대법원에 두는 대법관 아닌 법관의 수 (0이면 두지 않음) -/
+-- REVIEW: #18
 def nonJusticeJudgesOnSupremeCourt : Delegated Nat :=
   { ref := art 102 2, phrase := .asStatuteProvides, matter := "대법원에 두는 대법관이 아닌 법관" }
 
@@ -123,6 +125,7 @@ structure CourtOrg where
   units : List String
   deriving DecidableEq, Repr
 
+-- REVIEW: #18
 def courtOrganization : Delegated (Actor → CourtOrg) :=
   { ref := art 102 3, phrase := .byStatute, matter := "대법원과 각급법원의 조직" }
 
@@ -135,10 +138,13 @@ theorem art102_chambers_optional : (art102Provisions.head?.map (·.modality)) = 
 
 /-! ## 제103조 [술어] -/
 
+-- REVIEW: #6
 def lawBound : OpenNorm :=
   { ref := art 103, name := "헌법과 법률에 의한 심판", text := "헌법과 법률에 의하여" }
+-- REVIEW: #6
 def conscience : OpenNorm :=
   { ref := art 103, name := "양심에 따른 심판", text := "그 양심에 따라" }
+-- REVIEW: #6
 def independence : OpenNorm :=
   { ref := art 103, name := "독립한 심판", text := "독립하여" }
 
@@ -283,6 +289,7 @@ def chiefJusticeTerm : Term := { length := .years 6, renewal := .none, ref := ar
 
 /-- 제105조 ②: 대법관 임기 6년, 법률이 정하는 바에 따라 연임 가능.
     Reading: 헌법은 연임 횟수의 상한을 정하지 않는다 ('Renewal.unlimited'). 상한과 조건은 아래 위임에서 법률이 채운다. -/
+-- REVIEW: #69
 def justiceTerm : Term := { length := .years 6, renewal := .unlimited, ref := art 105 2 }
 
 /-- 제105조 ③: 그 밖의 법관 임기 10년, 법률이 정하는 바에 따라 연임 가능 -/
@@ -301,18 +308,27 @@ def termOf : JudgeRank → Term
 /-- 연임 조건의 위임. 법률이 채우는 값은 연속으로 맡을 수 있는 임기의 최대 횟수(처음 임기 포함, 'none'은 상한 없음).
     Reading A (strict = true): "연임할 수 있다"이므로 상한이 있더라도 2 이상이어야 한다.
     Reading B (strict = false): 헌법은 상한에 제약을 두지 않는다. -/
+-- REVIEW: #18
+-- REVIEW: #69
 def renewalRule (r : Ref) (strict : Bool) : Delegated (Option Nat) :=
   { ref := r, phrase := .asStatuteProvides, matter := "연임의 조건 (연속 임기 횟수의 상한)",
     constraint := fun c => strict = true → ∀ k, c = some k → 2 ≤ k }
 
 /-- 제105조 ②: 대법관 연임 위임 (읽기 A) -/
+-- REVIEW: #18
+-- REVIEW: #69
 def justiceRenewal : Delegated (Option Nat) := renewalRule (art 105 2) true
 /-- 제105조 ③: 그 밖의 법관 연임 위임 (읽기 A) -/
+-- REVIEW: #18
+-- REVIEW: #69
 def lowerJudgeRenewal : Delegated (Option Nat) := renewalRule (art 105 3) true
 /-- 읽기 B: 같은 자리에 헌법이 제약을 두지 않는 경우 -/
+-- REVIEW: #18
+-- REVIEW: #69
 def justiceRenewalFree : Delegated (Option Nat) := renewalRule (art 105 2) false
 
 /-- 제105조 ④: 법관의 정년 (직급별 나이). 헌법은 값에 제약을 두지 않는다. -/
+-- REVIEW: #18
 def retirementAge : Delegated (JudgeRank → Nat) :=
   { ref := art 105 4, phrase := .byStatute, matter := "법관의 정년" }
 
@@ -350,6 +366,7 @@ instance (cal : Calendar) (s : Date) (r : JudgeRank) (t : Date) : Decidable (InT
 
 /-- 정년 도달 시점이 임기 만료보다 앞서면 정년에, 아니면 임기 만료에 직이 끝난다.
     Reading: 임기와 정년은 각각 상한이고 직은 둘 중 먼저 오는 쪽에서 끝난다. -/
+-- REVIEW: #69
 def tenureEnd (termEnd retireDate : Date) : Date := ⟨min termEnd.day retireDate.day⟩
 
 /-- 나이로 계산한 첫 임기 재직 연수: 임기 연수와 (정년 - 임명 당시 나이) 중 작은 쪽 -/
@@ -479,6 +496,7 @@ theorem art105_term_first (termEnd retireDate : Date) (h : termEnd ≤ retireDat
   rw [this]
 
 -- 예시 (법원조직법 제45조 ④가 대법원장·대법관 70세, 그 밖의 법관 65세라고 알고 있으나 여기서는 예시값일 뿐이다)
+-- REVIEW: #23
 def illustrativeRetirement : Statute retirementAge :=
   ⟨fun | .chiefJustice => 70 | .justice => 70 | .lowerJudge => 65, "법원조직법 제45조 ④ (예시값)"⟩
 
@@ -518,6 +536,7 @@ def Permissible : Measure → Ground → Bool
   | _, _ => false
 
 /-- 제106조 ②: 법률이 정하는 바에 의하여 퇴직하게 하는 요건 (어떤 사람에게 해당하는가) -/
+-- REVIEW: #18
 def disabilityRetirement : Delegated (PersonId → Prop) :=
   { ref := art 106 2, phrase := .asStatuteProvides, matter := "중대한 심신상의 장해로 인한 퇴직 요건" }
 
@@ -584,6 +603,7 @@ structure AdminAppealProcedure where
 
 /-- 제107조 ③: 행정심판 절차의 위임 ("법률로 정하되").
     헌법의 조건: 사법절차 준용. -/
+-- REVIEW: #18
 def adminAppealProcedure : Delegated AdminAppealProcedure :=
   { ref := art 107 3, phrase := .byStatute, matter := "행정심판의 절차",
     constraint := fun p => p.appliesJudicialProcedure = true }
@@ -628,6 +648,7 @@ structure CourtRule where
   deriving DecidableEq, Repr
 
 /-- 제108조: 대법원은 법률에 저촉되지 아니하는 범위 안에서 규칙을 제정할 수 있다. -/
+-- REVIEW: #18
 def supremeCourtRules : Delegated CourtRule :=
   { ref := art 108, phrase := .internalRules, matter := "소송에 관한 절차, 법원의 내부규율과 사무처리에 관한 규칙",
     constraint := fun r => r.contradictsStatute = false }
@@ -659,10 +680,13 @@ inductive ClosureGround
   | publicMorals       -- 선량한 풍속
   deriving DecidableEq, Repr
 
+-- REVIEW: #6
 def nationalSecurityNorm : OpenNorm :=
   { ref := art 109, name := "국가의 안전보장을 방해할 염려", text := "국가의 안전보장" }
+-- REVIEW: #6
 def publicOrderNorm : OpenNorm :=
   { ref := art 109, name := "안녕질서를 방해할 염려", text := "안녕질서를 방해" }
+-- REVIEW: #6
 def publicMoralsNorm : OpenNorm :=
   { ref := art 109, name := "선량한 풍속을 해할 염려", text := "선량한 풍속을 해할 염려" }
 
@@ -726,21 +750,25 @@ structure MilitaryTrial where
   deriving DecidableEq, Repr
 
 /-- 제110조 ③: 군사법원의 조직ㆍ권한 -/
+-- REVIEW: #18
 def militaryCourtOrganization : Delegated CourtOrg :=
   { ref := art 110 3, phrase := .byStatute, matter := "군사법원의 조직ㆍ권한" }
 
 /-- 제110조 ③: 군사재판관의 자격 -/
+-- REVIEW: #18
 def militaryJudgeQualification : Delegated (PersonId → Prop) :=
   { ref := art 110 3, phrase := .byStatute, matter := "군사법원 재판관의 자격" }
 
 /-- 제110조 ④: 법률이 정한 경우 (초병ㆍ초소ㆍ유독음식물공급ㆍ포로에 관한 죄 중 단심으로 할 수 있는 죄).
     헌법의 조건: 열거되지 않은 죄('other')는 지정할 수 없다. -/
+-- REVIEW: #18
 def singleInstanceOffenses : Delegated (Offense → Bool) :=
   { ref := art 110 4, phrase := .statuteDefined, matter := "비상계엄하 단심 군사재판의 대상이 되는 초병ㆍ초소ㆍ유독음식물공급ㆍ포로에 관한 죄",
     constraint := fun f => f .other = false }
 
 /-- 읽기 A: "법률이 정한 경우"는 뒤의 네 종류(초병ㆍ초소ㆍ유독음식물공급ㆍ포로)에만 걸린다.
     군인ㆍ군무원의 범죄와 군사에 관한 간첩죄는 법률 지정 없이 단심이 가능하다. -/
+-- REVIEW: #70
 def singleInstanceA (designated : Offense → Bool) (t : MilitaryTrial) : Bool :=
   t.emergencyMartialLaw && !t.deathSentence &&
     (match t.offense with
@@ -753,6 +781,7 @@ def singleInstanceA (designated : Offense → Bool) (t : MilitaryTrial) : Bool :
      | .other => false)
 
 /-- 읽기 B: "법률이 정한 경우"가 여섯 종류 전체에 걸린다. -/
+-- REVIEW: #70
 def singleInstanceB (designated : Offense → Bool) (t : MilitaryTrial) : Bool :=
   t.emergencyMartialLaw && !t.deathSentence && decide (t.offense ≠ .other) && designated t.offense
 

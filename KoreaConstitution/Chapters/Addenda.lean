@@ -61,6 +61,7 @@ def enforcementDate : Date := enforcementCivil.toDate
 #guard Text.quotes (addendum 1) "1988년 2월 25일부터 시행한다"
 
 /-- 시행 중인가: 시행일부터 (시행일 당일 포함). Reading: "1988년 2월 25일부터"는 그날을 포함한다. -/
+-- REVIEW: #79
 def InForce (t : Date) : Prop := enforcementDate ≤ t
 
 instance (t : Date) : Decidable (InForce t) := inferInstanceAs (Decidable (enforcementDate ≤ t))
@@ -151,6 +152,7 @@ def presidentialElectionLead : Timing := ⟨addendum 2 1, .days 40⟩
 
 /-- 부칙 제2조 ①: 최초의 대통령선거는 시행일 40일 전까지 실시한다.
     Reading A (기본): 'NoLaterThanBefore'. 시행일로부터 정확히 40일 전에 실시한 선거도 적법하다 ("까지"는 그날을 포함). -/
+-- REVIEW: #80
 def ElectionTimely (cal : Calendar) (t : Date) : Prop :=
   NoLaterThanBefore cal t presidentialElectionLead.span enforcementDate
 
@@ -256,6 +258,7 @@ instance (s t : Date) : Decidable (newMemberInOffice s t) := inferInstanceAs (De
 instance (s t : Date) : Decidable (incumbentInOffice s t) := inferInstanceAs (Decidable (BeforeSwitch s t))
 
 /-- 최초 집회일은 선거 뒤다. Reading: "국회의원선거후"는 선거일 당일을 포함하지 않는다. -/
+-- REVIEW: #81
 def SessionAfterElection (election firstSession : Date) : Prop := election < firstSession
 
 theorem addendum3_timely_iff (cal : Calendar) (t : Date) :
@@ -450,6 +453,7 @@ structure Instrument where
   deriving DecidableEq, Repr
 
 /-- 부칙 제5조: 이 헌법에 위배되지 아니함. 충족 여부는 불투명 술어다. -/
+-- REVIEW: #12
 def notContraryToConstitution : OpenNorm :=
   { ref := addendum 5, name := "이 헌법에 위배되지 아니함", text := "이 헌법에 위배되지 아니하는 한" }
 

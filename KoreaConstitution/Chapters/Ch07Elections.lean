@@ -12,7 +12,7 @@ open KoreaConstitution
 
 /-- 이 단위의 조문과 분류. 분류를 바꾸려면 source/classification.csv를 고치고 생성기를 다시 돌린다. -/
 def workList : List (Nat × Text.ArticleClass) := [
-  (114, .provable),
+  (114, .provable),  -- REVIEW: #37
   (115, .structureOnly),
   (116, .structureOnly)]
 
@@ -59,6 +59,7 @@ inductive NecAffair | elections | referenda | partyAffairs
   deriving DecidableEq, Repr
 
 /-- 제114조 ① "공정한 관리" -/
+-- REVIEW: #8
 def fairManagement : OpenNorm :=
   { ref := art 114 1, name := "공정한 관리", text := "선거와 국민투표의 공정한 관리" }
 
@@ -112,6 +113,7 @@ example : (ChairElection.mk true true).Valid ∧ ¬ (ChairElection.mk false true
 theorem art114_chair_is_member (c : ChairElection) (h : c.Valid) : c.chairIsMember = true := h.1
 
 /-- 제114조 ③ 위원 임기 6년. Reading: 연임에 관해 헌법은 말하지 않는다. -/
+-- REVIEW: #73
 def necTerm : Term := { length := .years 6, renewal := .unspecified, ref := art 114 3 }
 
 def InTerm (cal : Calendar) (start t : Date) : Prop := start ≤ t ∧ t < cal.add start necTerm.length
@@ -123,6 +125,7 @@ theorem art114_term_end_not_before_start (cal : Calendar) (s : Date) : s ≤ cal
 example : InTerm Calendar.naive ⟨0⟩ ⟨2189⟩ ∧ ¬ InTerm Calendar.naive ⟨0⟩ ⟨2190⟩ := by decide
 
 /-- 제114조 ④ "정치에 관여" -/
+-- REVIEW: #8
 def politicalInvolvement : OpenNorm :=
   { ref := art 114 4, name := "정치 관여 금지", text := "위원은 정당에 가입하거나 정치에 관여할 수 없다" }
 
@@ -135,6 +138,7 @@ def MemberConduct.Violates (c : MemberConduct) : Prop := c.joinedParty = true �
 theorem art114_party_membership_violates (c : MemberConduct) (h : c.joinedParty = true) : c.Violates := Or.inl h
 
 /-- 제114조 ⑤ 파면 사유. Reading: "금고 이상의 형"의 분류는 형법이 정하므로 입력으로 받는다. -/
+-- REVIEW: #73
 inductive RemovalGround | impeachment | sentenceGeumgoOrHeavier | other
   deriving DecidableEq, Repr
 
@@ -164,14 +168,17 @@ theorem art114_rule_bounds_differ :
     RuleBound.withinLawsAndDecrees.includesDecrees = true ∧ RuleBound.notContraryToStatute.includesDecrees = false :=
   ⟨rfl, rfl⟩
 
+-- REVIEW: #20
 def managementRules : Delegated RuleBound :=
   { ref := art 114 6, phrase := .internalRules, matter := "선거관리ㆍ국민투표관리 또는 정당사무에 관한 규칙",
     constraint := fun b => b = .withinLawsAndDecrees }
+-- REVIEW: #20
 def internalRules : Delegated RuleBound :=
   { ref := art 114 6, phrase := .internalRules, matter := "내부규율에 관한 규칙",
     constraint := fun b => b = .notContraryToStatute }
 
 /-- 제114조 ⑦ -/
+-- REVIEW: #20
 def lowerCommissions : Delegated Unit :=
   { ref := art 114 7, phrase := .byStatute, matter := "각급 선거관리위원회의 조직ㆍ직무범위 기타 필요한 사항" }
 
@@ -211,14 +218,17 @@ def art115 : List Competence :=
 
 /-! ## 제116조 [구조] -/
 
+-- REVIEW: #20
 def campaignRange : Delegated Unit :=
   { ref := art 116 1, phrase := .statuteDefined, matter := "선거운동의 범위" }
 
 /-- 제116조 ① "균등한 기회" -/
+-- REVIEW: #8
 def equalOpportunity : OpenNorm :=
   { ref := art 116 1, name := "선거운동의 균등한 기회", text := "균등한 기회가 보장되어야 한다" }
 
 /-- 제116조 ②: 정당·후보자에게 경비를 부담시킬 수 있는 경우 (법률이 정함) -/
+-- REVIEW: #20
 def costExceptions : Delegated (List String) :=
   { ref := art 116 2, phrase := .statuteDefined, matter := "정당 또는 후보자에게 부담시킬 수 있는 선거 경비" }
 

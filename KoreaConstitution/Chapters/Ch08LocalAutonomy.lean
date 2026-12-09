@@ -48,6 +48,7 @@ def art117 : List Competence :=
      ref := art 117 1 }]
 
 /-- 제117조 ① "주민의 복리에 관한 사무" -/
+-- REVIEW: #9
 def residentWelfare : OpenNorm :=
   { ref := art 117 1, name := "주민의 복리에 관한 사무", text := "주민의 복리에 관한 사무를 처리하고" }
 
@@ -67,6 +68,7 @@ theorem art117_conflicting_regulation_outside (r : LocalRegulation) (h : r.confl
   intro h'; rw [LocalRegulation.WithinScope, h] at h'; exact Bool.noConfusion h'
 
 /-- 제117조 ② -/
+-- REVIEW: #21
 def localKinds : Delegated (List String) :=
   { ref := art 117 2, phrase := .byStatute, matter := "지방자치단체의 종류" }
 
@@ -80,6 +82,7 @@ def localMatters : List LocalMatter :=
   [.councilOrganization, .councilPowers, .councilElection, .headSelection, .otherOrganization]
 
 /-- 제118조 ②: 하나의 위임 문구가 다섯 사항을 맡긴다 -/
+-- REVIEW: #21
 def localOrganization : Delegated (LocalMatter → String) :=
   { ref := art 118 2, phrase := .byStatute,
     matter := "지방의회의 조직ㆍ권한ㆍ의원선거와 지방자치단체의 장의 선임방법 기타 조직과 운영에 관한 사항" }

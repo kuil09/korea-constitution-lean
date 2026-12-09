@@ -49,6 +49,7 @@ def economicFreedom : Right :=
   { ref := art 119 1, name := "경제상의 자유와 창의", holder := .specific "개인과 기업",
     text := "개인과 기업의 경제상의 자유와 창의를 존중함을 기본으로 한다" }
 
+-- REVIEW: #10
 def economicOrderBasis : OpenNorm :=
   { ref := art 119 1, name := "경제상의 자유와 창의 존중", text := "개인과 기업의 경제상의 자유와 창의를 존중함을 기본으로 한다" }
 
@@ -81,6 +82,7 @@ structure EconRegulation where
 
 /-- 제119조 ②가 허용하는 규제·조정: 열거된 목적 가운데 하나를 표방하고 그 목적 규범이 충족된다.
     Reading: 이 항 자체는 법률 근거를 요구하지 않는다 (법률유보는 제37조 ②의 일반 도식이 따로 요구한다). -/
+-- REVIEW: #74
 def EconRegulation.Permitted (r : EconRegulation) : Prop :=
   ∃ p, r.purpose = some p ∧ (purposeNorm p).Holds r.situation
 
@@ -125,18 +127,25 @@ structure ConcessionRule where
 
 /-- 제120조 ①: 특허는 법률이 정하는 바에 의하여 일정한 기간에 한한다. 헌법의 조건: 기간이 정해져 있어야 한다.
     Reading: 'Span'은 모두 유한한 기간이라 'some'이면 "일정한 기간"을 만족한다. -/
+-- REVIEW: #22
+-- REVIEW: #75
 def concessionRule : Delegated ConcessionRule :=
   { ref := art 120 1, phrase := .asStatuteProvides, matter := "자원 이용 특허의 요건과 기간",
     constraint := fun r => r.period.isSome = true }
 
+-- REVIEW: #10
 def importantResource : OpenNorm :=
   { ref := art 120 1, name := "중요한 지하자원", text := "중요한 지하자원" }
+-- REVIEW: #10
 def usableNaturalForce : OpenNorm :=
   { ref := art 120 1, name := "경제상 이용할 수 있는 자연력", text := "경제상 이용할 수 있는 자연력" }
+-- REVIEW: #10
 def protectedByState : OpenNorm :=
   { ref := art 120 2, name := "국가의 보호", text := "국가의 보호를 받으며" }
+-- REVIEW: #10
 def balancedDevelopment : OpenNorm :=
   { ref := art 120 2, name := "균형있는 개발과 이용", text := "균형있는 개발과 이용" }
+-- REVIEW: #10
 def necessaryPlan : OpenNorm :=
   { ref := art 120 2, name := "필요한 계획", text := "필요한 계획을 수립한다" }
 
@@ -187,6 +196,8 @@ inductive FarmlandReason
 
 /-- 제121조 ②: 임대차와 위탁경영을 인정하는 사유의 범위는 법률이 정한다. 헌법의 조건: 소작은 어떤 사유로도 인정할 수 없다.
     Reading: 소작제도(제1항)와 임대차ㆍ위탁경영(제2항)은 다른 범주로 본다. -/
+-- REVIEW: #22
+-- REVIEW: #76
 def farmlandRecognition : Delegated (FarmlandArrangement → FarmlandReason → Bool) :=
   { ref := art 121 2, phrase := .asStatuteProvides, matter := "농지의 임대차와 위탁경영을 인정하는 범위",
     constraint := fun f => ∀ r, f .tenancy r = false }
@@ -197,12 +208,16 @@ def FarmlandAllowed (s : Statute farmlandRecognition) (a : FarmlandArrangement) 
   | .tenancy => false
   | _ => s.value a r
 
+-- REVIEW: #10
 def landToTiller : OpenNorm :=
   { ref := art 121 1, name := "경자유전의 원칙", text := "경자유전의 원칙이 달성될 수 있도록 노력하여야" }
+-- REVIEW: #10
 def productivityGoal : OpenNorm :=
   { ref := art 121 2, name := "농업생산성의 제고", text := "농업생산성의 제고" }
+-- REVIEW: #10
 def rationalFarmlandUse : OpenNorm :=
   { ref := art 121 2, name := "농지의 합리적인 이용", text := "농지의 합리적인 이용" }
+-- REVIEW: #10
 def unavoidableCircumstance : OpenNorm :=
   { ref := art 121 2, name := "불가피한 사정", text := "불가피한 사정" }
 
@@ -246,13 +261,17 @@ inductive LandMeasureKind
   deriving DecidableEq, Repr
 
 /-- 제122조: 국토의 이용ㆍ개발과 보전을 위한 제한과 의무는 법률이 정하는 바에 의하여 과한다. 값은 법률이 정한 종류 -/
+-- REVIEW: #22
 def landUseMeasures : Delegated (LandMeasureKind → Bool) :=
   { ref := art 122, phrase := .asStatuteProvides, matter := "국토의 이용ㆍ개발과 보전을 위한 제한과 의무" }
 
+-- REVIEW: #10
 def landUsePurpose : OpenNorm :=
   { ref := art 122, name := "국토의 효율적이고 균형있는 이용ㆍ개발과 보전", text := "효율적이고 균형있는 이용ㆍ개발과 보전" }
+-- REVIEW: #10
 def landUseNecessity : OpenNorm :=
   { ref := art 122, name := "필요한 제한과 의무", text := "필요한 제한과 의무" }
+-- REVIEW: #10
 def landIsBasis : OpenNorm :=
   { ref := art 122, name := "생산 및 생활의 기반이 되는 국토", text := "생산 및 생활의 기반이 되는 국토" }
 
@@ -292,16 +311,22 @@ def art123Beneficiaries : List (Nat × List Beneficiary) := [
   (4, [.farmers, .fishers]),
   (5, [.farmers, .fishers, .smallBusiness])]
 
+-- REVIEW: #10
 def ruralDevelopmentPlan : OpenNorm :=
   { ref := art 123 1, name := "농ㆍ어촌종합개발과 그 지원등 필요한 계획", text := "농ㆍ어촌종합개발과 그 지원등 필요한 계획을 수립ㆍ시행하여야 한다" }
+-- REVIEW: #10
 def regionalBalance : OpenNorm :=
   { ref := art 123 2, name := "지역간의 균형있는 발전", text := "지역간의 균형있는 발전을 위하여 지역경제를 육성할 의무를 진다" }
+-- REVIEW: #10
 def smeProtection : OpenNorm :=
   { ref := art 123 3, name := "중소기업의 보호ㆍ육성", text := "중소기업을 보호ㆍ육성하여야 한다" }
+-- REVIEW: #10
 def supplyBalance : OpenNorm :=
   { ref := art 123 4, name := "수급균형과 유통구조의 개선", text := "농수산물의 수급균형과 유통구조의 개선에 노력하여" }
+-- REVIEW: #10
 def priceStability : OpenNorm :=
   { ref := art 123 4, name := "가격안정", text := "가격안정을 도모함으로써" }
+-- REVIEW: #10
 def selfHelpOrganizations : OpenNorm :=
   { ref := art 123 5, name := "자조조직의 육성과 자율적 활동 보장", text := "자조조직을 육성하여야 하며, 그 자율적 활동과 발전을 보장한다" }
 
@@ -327,11 +352,14 @@ theorem art123_para5_covers_all_three :
 /-! ## 제124조 [술어] -/
 
 /-- 제124조: 소비자보호운동의 보장 방식은 법률이 정한다 (법률이 정하는 보장 수단의 이름) -/
+-- REVIEW: #22
 def consumerProtectionGuarantee : Delegated (List String) :=
   { ref := art 124, phrase := .asStatuteProvides, matter := "소비자보호운동의 보장" }
 
+-- REVIEW: #10
 def wholesomeConsumption : OpenNorm :=
   { ref := art 124, name := "건전한 소비행위의 계도", text := "건전한 소비행위를 계도" }
+-- REVIEW: #10
 def productQuality : OpenNorm :=
   { ref := art 124, name := "생산품의 품질향상 촉구", text := "생산품의 품질향상을 촉구" }
 
@@ -357,6 +385,7 @@ def tradeModality : TradeAction → Modality
   | .regulate => .power
   | .coordinate => .power
 
+-- REVIEW: #10
 def foreignTradeFostering : OpenNorm :=
   { ref := art 125, name := "대외무역의 육성", text := "대외무역을 육성" }
 
@@ -386,9 +415,11 @@ inductive PressingGround
   deriving DecidableEq, Repr
 
 /-- 제126조: 법률이 정하는 경우 (조치와 사유의 짝 중 법률이 허용한 것) -/
+-- REVIEW: #22
 def privateEnterpriseCases : Delegated (EnterpriseMeasure → PressingGround → Bool) :=
   { ref := art 126, phrase := .statuteDefined, matter := "사영기업의 국유ㆍ공유 이전과 경영 통제ㆍ관리를 할 수 있는 경우" }
 
+-- REVIEW: #10
 def pressingNeed : OpenNorm :=
   { ref := art 126, name := "국방상 또는 국민경제상 긴절한 필요", text := "국방상 또는 국민경제상 긴절한 필요로 인하여" }
 
@@ -423,10 +454,13 @@ theorem art126_two_grounds : ∀ g : PressingGround, g = .defense ∨ g = .natio
 
 /-! ## 제127조 [술어] -/
 
+-- REVIEW: #10
 def scienceTechInnovation : OpenNorm :=
   { ref := art 127 1, name := "과학기술의 혁신과 정보 및 인력의 개발", text := "과학기술의 혁신과 정보 및 인력의 개발을 통하여 국민경제의 발전에 노력하여야 한다" }
+-- REVIEW: #10
 def nationalStandards : OpenNorm :=
   { ref := art 127 2, name := "국가표준제도의 확립", text := "국가표준제도를 확립한다" }
+-- REVIEW: #10
 def necessaryAdvisoryBody : OpenNorm :=
   { ref := art 127 3, name := "필요한 자문기구", text := "필요한 자문기구를 둘 수 있다" }
 

@@ -13,9 +13,11 @@ inductive ReferendumSubject | foreignAffairs | defense | unification | otherNati
   deriving DecidableEq, Repr
 
 /-- 제72조 "필요하다고 인정할 때" (대통령의 재량 판단, 개방적) -/
+-- REVIEW: #5
 def referendumNecessity : OpenNorm :=
   { ref := art 72, name := "필요하다고 인정할 때", text := "필요하다고 인정할 때에는" }
 /-- 제72조 "국가안위에 관한 중요정책" -/
+-- REVIEW: #5
 def nationalSecurityPolicy : OpenNorm :=
   { ref := art 72, name := "국가안위에 관한 중요정책", text := "외교ㆍ국방ㆍ통일 기타 국가안위에 관한 중요정책" }
 
@@ -41,8 +43,10 @@ theorem art73_cross_refs_exist : art73CrossRefs.all Text.refExists = true := by 
 
 /-! ## 제74조 [구조] 국군 통수 -/
 
+-- REVIEW: #17
 def armedForcesCommandLaw : Delegated Unit :=
   { ref := art 74 1, phrase := .asStatuteProvides, matter := "국군 통수의 방법" }
+-- REVIEW: #17
 def armedForcesOrganizationLaw : Delegated Unit :=
   { ref := art 74 2, phrase := .byStatute, matter := "국군의 조직과 편성" }
 
@@ -52,14 +56,17 @@ def art74Powers : List Power := [
 /-! ## 제75조 [술어] 대통령령 -/
 
 /-- 제75조 위임명령의 구체성 (포괄위임금지의 근거 문구) -/
+-- REVIEW: #5
 def specificDelegation : OpenNorm :=
   { ref := art 75, name := "구체적으로 범위를 정하여 위임", text := "법률에서 구체적으로 범위를 정하여 위임받은 사항" }
 /-- 제75조 집행명령의 필요성 -/
+-- REVIEW: #5
 def executionNecessity : OpenNorm :=
   { ref := art 75, name := "법률을 집행하기 위하여 필요한 사항", text := "법률을 집행하기 위하여 필요한 사항" }
 
 #guard [specificDelegation, executionNecessity].all (fun n => Text.quotes n.ref n.text)
 
+-- REVIEW: #17
 def presidentialDecreeSite : Delegated Unit :=
   { ref := art 75, phrase := .presidentialDecree, matter := "대통령령 (위임명령·집행명령)" }
 
@@ -133,17 +140,24 @@ def Crisis.allowsPara1 : Crisis → Bool
   | _ => true
 
 /-- 제76조 ①②의 개방적 요건 -/
+-- REVIEW: #5
 def urgentNeed1 : OpenNorm :=
   { ref := art 76 1, name := "긴급한 조치가 필요", text := "국가의 안전보장 또는 공공의 안녕질서를 유지하기 위하여 긴급한 조치가 필요하고" }
+-- REVIEW: #5
 def noTimeToConvene : OpenNorm :=
   { ref := art 76 1, name := "국회의 집회를 기다릴 여유가 없을 때", text := "국회의 집회를 기다릴 여유가 없을 때에 한하여" }
+-- REVIEW: #5
 def minimalMeasure : OpenNorm :=
   { ref := art 76 1, name := "최소한으로 필요한", text := "최소한으로 필요한 재정ㆍ경제상의 처분" }
+-- REVIEW: #5
 def urgentNeed2 : OpenNorm :=
   { ref := art 76 2, name := "국가를 보위하기 위하여 긴급한 조치가 필요", text := "국가를 보위하기 위하여 긴급한 조치가 필요하고" }
+-- REVIEW: #5
 def assemblyCannotConvene : OpenNorm :=
   { ref := art 76 2, name := "국회의 집회가 불가능한 때", text := "국회의 집회가 불가능한 때에 한하여" }
+-- REVIEW: #13
 def art76Prompt3 : OpenNorm := promptly (art 76 3)
+-- REVIEW: #13
 def art76Prompt5 : OpenNorm := promptly (art 76 5)
 
 def art76Norms : List OpenNorm :=
@@ -188,6 +202,7 @@ theorem art76_para2_only_orders (k : EmergencyKind) (h : k.para = 2) : k.hasStat
 
 /-- 제76조 ③④: 날짜 t 에 조치가 효력이 있는가.
     Reading: 승인을 얻지 못한 때 "그때부터" 효력 상실 (소급하지 않음). 결정 전에는 효력이 있다. -/
+-- REVIEW: #66
 def EmergencyMeasure.EffectiveAt (m : EmergencyMeasure) (t : Date) : Prop :=
   m.issued ≤ t ∧ match m.approval with
     | some (false, r) => t < r
@@ -247,18 +262,22 @@ def MeasureArea.Listed : MeasureArea → Bool
   | .other _ => false
   | _ => true
 
+-- REVIEW: #17
 def martialLawProcedureLaw : Delegated Unit :=
   { ref := art 77 1, phrase := .asStatuteProvides, matter := "계엄 선포의 요건과 절차" }
 
 /-- 제77조 ③: 법률이 정하는 특별조치 영역. 헌법 조건: 열거된 영역만. -/
+-- REVIEW: #17
 def specialMeasuresLaw : Delegated (List MeasureArea) :=
   { ref := art 77 3, phrase := .asStatuteProvides, matter := "비상계엄하 특별한 조치",
     constraint := fun l => l.all MeasureArea.Listed = true }
 
 /-- 제77조 ①의 개방적 요건 -/
+-- REVIEW: #5
 def militaryNecessity : OpenNorm :=
   { ref := art 77 1, name := "병력으로써 군사상의 필요에 응하거나 공공의 안녕질서를 유지할 필요",
     text := "병력으로써 군사상의 필요에 응하거나 공공의 안녕질서를 유지할 필요가 있을 때" }
+-- REVIEW: #13
 def art77Prompt4 : OpenNorm := promptly (art 77 4)
 
 #guard [militaryNecessity, art77Prompt4].all (fun n => Text.quotes n.ref n.text)
@@ -283,6 +302,7 @@ theorem art77_special_measures_listed (s : Statute specialMeasuresLaw) (hs : s.R
   exact hall a h.2
 
 /-- 제77조 ⑤ 계엄 해제 요구: 재적 과반수 찬성, 출석 요건 없음 -/
+-- REVIEW: #67
 def martialLawLiftQuorum : Quorum :=
   { attendance := none, approval := .majority, base := .seated, ref := art 77 5 }
 
@@ -351,6 +371,7 @@ theorem art77_cross_refs_exist : art77CrossRefs.all Text.refExists = true := by 
 
 /-! ## 제78조 [구조] 공무원 임면 -/
 
+-- REVIEW: #17
 def appointmentLaw : Delegated Unit :=
   { ref := art 78, phrase := .asStatuteProvides, matter := "공무원 임면" }
 
@@ -363,8 +384,10 @@ def art78Powers : List Power := [
 inductive ClemencyKind | generalAmnesty | specialPardon | commutation | restoration
   deriving DecidableEq, Repr
 
+-- REVIEW: #17
 def clemencyGrantLaw : Delegated Unit :=
   { ref := art 79 1, phrase := .asStatuteProvides, matter := "사면ㆍ감형 또는 복권을 명하는 방법" }
+-- REVIEW: #17
 def clemencyMattersLaw : Delegated Unit :=
   { ref := art 79 3, phrase := .byStatute, matter := "사면ㆍ감형 및 복권에 관한 사항" }
 
@@ -395,6 +418,7 @@ theorem art79_cross_refs_exist : art79CrossRefs.all Text.refExists = true := by 
 
 /-! ## 제80조 [구조] 영전 수여 -/
 
+-- REVIEW: #17
 def honorsLaw : Delegated Unit :=
   { ref := art 80, phrase := .asStatuteProvides, matter := "훈장 기타의 영전 수여" }
 
@@ -459,6 +483,7 @@ inductive Post
   deriving DecidableEq, Repr
 
 /-- 제83조: 법률이 겸직 금지 대상으로 정하는 공사의 직 -/
+-- REVIEW: #17
 def incompatiblePostsLaw : Delegated (List String) :=
   { ref := art 83, phrase := .statuteDefined, matter := "대통령이 겸할 수 없는 공사의 직" }
 
@@ -491,6 +516,7 @@ def Offense.excepted : Offense → Bool
 
 /-- 제84조: 대통령을 소추할 수 있는가 (이 조가 막는지만 본다).
     Reading: "재직 중"만 막는다. 퇴임 후 소추와 공소시효는 이 조가 정하지 않는다. -/
+-- REVIEW: #68
 def ProsecutionPermitted (inOffice : Bool) (o : Offense) : Prop := inOffice = false ∨ o.excepted = true
 
 instance (b : Bool) (o : Offense) : Decidable (ProsecutionPermitted b o) := inferInstanceAs (Decidable (_ ∨ _))
@@ -511,6 +537,7 @@ theorem art84_in_office_iff (o : Offense) : ProsecutionPermitted true o ↔ o.ex
 
 /-! ## 제85조 [구조] 전직대통령 -/
 
+-- REVIEW: #17
 def formerPresidentLaw : Delegated Unit :=
   { ref := art 85, phrase := .byStatute, matter := "전직대통령의 신분과 예우" }
 

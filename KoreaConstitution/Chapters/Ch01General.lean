@@ -47,12 +47,15 @@ def unitSites : List SiteKey := Text.sitesIn 1 9
 -/
 
 /-- 제1조 ① 민주공화국 -/
+-- REVIEW: #2
 def democraticRepublic : OpenNorm :=
   { ref := art 1 1, name := "민주공화국", text := "대한민국은 민주공화국이다" }
 /-- 제1조 ② 국민주권 -/
+-- REVIEW: #2
 def popularSovereignty : OpenNorm :=
   { ref := art 1 2, name := "국민주권", text := "대한민국의 주권은 국민에게 있고" }
 /-- 제1조 ② 모든 권력은 국민으로부터 -/
+-- REVIEW: #2
 def powerFromPeople : OpenNorm :=
   { ref := art 1 2, name := "모든 권력은 국민으로부터", text := "모든 권력은 국민으로부터 나온다" }
 
@@ -67,10 +70,12 @@ def sovereign : Organ := .people
 -/
 
 /-- 제2조 ①: 국민이 되는 요건. 법률이 줄 것은 "어떤 사람(사실관계)이 국민인가"라는 판정이다. -/
+-- REVIEW: #14
 def nationalityRequirements : Delegated (Situation → Prop) :=
   { ref := art 2 1, phrase := .byStatute, matter := "대한민국의 국민이 되는 요건" }
 
 /-- 제2조 ②: 재외국민 보호의 내용과 방법 -/
+-- REVIEW: #14
 def overseasNationalsProtection : Delegated Situation :=
   { ref := art 2 2, phrase := .asStatuteProvides, matter := "재외국민 보호의 내용과 방법" }
 
@@ -88,6 +93,7 @@ theorem art2_1_any_statute_respects (s : Statute nationalityRequirements) : s.Re
 -/
 
 /-- 제3조 영토 조항. "한반도와 그 부속도서"의 범위는 헌법 문언만으로 정해지지 않는다. -/
+-- REVIEW: #2
 def territory : OpenNorm :=
   { ref := art 3, name := "영토", text := "대한민국의 영토는 한반도와 그 부속도서로 한다" }
 
@@ -98,12 +104,15 @@ def territory : OpenNorm :=
 -/
 
 /-- 제4조 통일 지향 -/
+-- REVIEW: #2
 def unification : OpenNorm :=
   { ref := art 4, name := "통일 지향", text := "대한민국은 통일을 지향하며" }
 /-- 제4조 자유민주적 기본질서 -/
+-- REVIEW: #2
 def liberalDemocraticOrder : OpenNorm :=
   { ref := art 4, name := "자유민주적 기본질서", text := "자유민주적 기본질서" }
 /-- 제4조 평화적 통일정책 -/
+-- REVIEW: #2
 def peacefulUnificationPolicy : OpenNorm :=
   { ref := art 4, name := "평화적 통일정책", text := "평화적 통일정책을 수립하고 이를 추진한다" }
 
@@ -115,15 +124,19 @@ def peacefulUnificationPolicy : OpenNorm :=
 -/
 
 /-- 제5조 ① 국제평화 유지 노력 -/
+-- REVIEW: #2
 def internationalPeace : OpenNorm :=
   { ref := art 5 1, name := "국제평화 유지 노력", text := "국제평화의 유지에 노력하고" }
 /-- 제5조 ① 침략적 전쟁 부인 -/
+-- REVIEW: #2
 def aggressiveWarRenounced : OpenNorm :=
   { ref := art 5 1, name := "침략적 전쟁 부인", text := "침략적 전쟁을 부인한다" }
 /-- 제5조 ② 국군의 사명 -/
+-- REVIEW: #2
 def armedForcesMission : OpenNorm :=
   { ref := art 5 2, name := "국군의 사명", text := "국가의 안전보장과 국토방위의 신성한 의무를 수행함을 사명으로 하며" }
 /-- 제5조 ② 국군의 정치적 중립성 -/
+-- REVIEW: #2
 def armedForcesNeutrality : OpenNorm :=
   { ref := art 5 2, name := "국군의 정치적 중립성", text := "그 정치적 중립성은 준수된다" }
 
@@ -148,6 +161,7 @@ structure Treaty where
 
 /-- 제6조 ① 조약 부분이 적용되는가: 헌법에 의하여 체결되고 공포된 조약.
     Reading: "체결ㆍ공포"를 두 요건의 연언으로 읽는다. -/
+-- REVIEW: #48
 def art6_1_treatyClause (t : Treaty) : Prop :=
   t.concludedPerConstitution = true ∧ t.promulgated = true
 
@@ -158,6 +172,7 @@ inductive DomesticEffect | sameAsDomesticLaw
   deriving DecidableEq, Repr
 
 /-- 제6조 ①: 일반적으로 승인된 국제법규. 어떤 규범이 여기에 해당하는지는 개방적이다. -/
+-- REVIEW: #2
 def generallyRecognizedIntlLaw : OpenNorm :=
   { ref := art 6 1, name := "일반적으로 승인된 국제법규", text := "일반적으로 승인된 국제법규" }
 
@@ -175,6 +190,7 @@ example : art6_1_treatyClause ⟨true, true⟩ := by decide
 example : ¬ art6_1_treatyClause ⟨true, false⟩ := by decide
 
 /-- 제6조 ② "국제법과 조약이 정하는 바에 의하여": 법률이 아니라 국제법에 맡긴 사항 (core `DelegationPhrase.internationalLaw`). -/
+-- REVIEW: #14
 def foreignersStatus : Delegated Situation :=
   { ref := art 6 2, phrase := .internationalLaw, matter := "외국인의 지위 보장의 내용" }
 
@@ -193,17 +209,21 @@ def art6_crossRefs : List Ref := [art 73, art 60 1]
 -/
 
 /-- 제7조 ① 국민전체에 대한 봉사자 -/
+-- REVIEW: #2
 def servantOfWholePeople : OpenNorm :=
   { ref := art 7 1, name := "국민전체에 대한 봉사자", text := "공무원은 국민전체에 대한 봉사자이며" }
 /-- 제7조 ① 국민에 대한 책임 -/
+-- REVIEW: #2
 def accountableToPeople : OpenNorm :=
   { ref := art 7 1, name := "국민에 대한 책임", text := "국민에 대하여 책임을 진다" }
 /-- 제7조 ② 공무원의 정치적 중립성 -/
+-- REVIEW: #2
 def officialNeutrality : OpenNorm :=
   { ref := art 7 2, name := "공무원의 정치적 중립성", text := "공무원의 신분과 정치적 중립성은" }
 
 /-- 제7조 ②: 공무원의 신분과 정치적 중립성 보장의 내용. 법률 내용이 중립성을 보장해야 한다는 조건을 단다
     (법률 내용 자체를 사실관계로 보고 개방 술어로 판정). -/
+-- REVIEW: #14
 def civilServiceGuarantee : Delegated Situation :=
   { ref := art 7 2, phrase := .asStatuteProvides, matter := "공무원의 신분과 정치적 중립성 보장",
     constraint := fun s => officialNeutrality.Holds s }
@@ -236,6 +256,7 @@ structure PartyLaw where
 
 /-- 제8조 ① "복수정당제는 보장된다". Reading: 정당 수를 1 이하로 묶는 법률 상한은 복수정당제와 양립할 수 없다.
     상한이 2 이상이면 이 조항 문언만으로는 위반이 아니다(설립의 자유와의 관계는 제37조 ② 심사의 몫). -/
+-- REVIEW: #49
 def MultiPartyCompatible (l : PartyLaw) : Prop :=
   match l.maxParties with
   | none => True
@@ -256,16 +277,20 @@ example : ¬ MultiPartyCompatible ⟨some 1⟩ := by decide
 example : MultiPartyCompatible ⟨none⟩ := by decide
 
 /-- 제8조 ② 정당의 목적·조직·활동의 민주성 -/
+-- REVIEW: #2
 def partyInternalDemocracy : OpenNorm :=
   { ref := art 8 2, name := "정당의 민주성", text := "정당은 그 목적ㆍ조직과 활동이 민주적이어야 하며" }
 /-- 제8조 ② 필요한 조직 -/
+-- REVIEW: #2
 def partyNecessaryOrganization : OpenNorm :=
   { ref := art 8 2, name := "정당의 필요한 조직", text := "국민의 정치적 의사형성에 참여하는데 필요한 조직을 가져야 한다" }
 
 /-- 제8조 ③ 첫째 자리: 정당이 받는 국가 보호의 내용 -/
+-- REVIEW: #14
 def partyProtection : Delegated Situation :=
   { ref := art 8 3, phrase := .asStatuteProvides, matter := "정당에 대한 국가의 보호" }
 /-- 제8조 ③ 둘째 자리: 정당운영자금 보조 -/
+-- REVIEW: #14
 def partySubsidy : Delegated Situation :=
   { ref := art 8 3, phrase := .asStatuteProvides, matter := "정당운영에 필요한 자금의 보조" }
 
@@ -277,6 +302,7 @@ def art8_3_protection : Allocation :=
   { ref := art 8 3, holder := .organ .politicalParty, modality := .entitlement, what := "법률이 정하는 국가의 보호" }
 
 /-- 제8조 ④ 해산 사유. 제4조의 "자유민주적 기본질서"와 문구가 다르므로 다른 규범으로 둔다. -/
+-- REVIEW: #2
 def democraticBasicOrder : OpenNorm :=
   { ref := art 8 4, name := "민주적 기본질서", text := "정당의 목적이나 활동이 민주적 기본질서에 위배될 때에는" }
 
@@ -299,11 +325,13 @@ structure DissolutionCase where
 
 /-- 제8조 ④ 제소 요건: 제소 주체는 정부이고 해산 사유가 있을 때.
     Reading: "정부는 … 제소할 수 있고"를 제소권자를 정부로 한정하는 규정으로 읽는다. -/
+-- REVIEW: #49
 def PetitionValid (c : DissolutionCase) : Prop :=
   c.petitioner = some (.organ .government) ∧ democraticBasicOrder.Holds c.situation
 
 /-- 제8조 ④ 해산: 적법한 제소와 헌법재판소의 해산 결정. Reading: 해산의 유일한 경로로 읽는다
     ("정당은 헌법재판소의 심판에 의하여 해산된다"). 정족수(제113조 ①)는 제6장이 다룬다. -/
+-- REVIEW: #49
 def Dissolved (c : DissolutionCase) : Prop :=
   PetitionValid c ∧ c.ccDecision = true
 
@@ -336,6 +364,7 @@ theorem art4_art8_orders_distinct : liberalDemocraticOrder ≠ democraticBasicOr
 -/
 
 /-- 제9조 문화국가 -/
+-- REVIEW: #2
 def culturalHeritage : OpenNorm :=
   { ref := art 9, name := "전통문화의 계승·발전과 민족문화의 창달", text := "국가는 전통문화의 계승ㆍ발전과 민족문화의 창달에 노력하여야 한다" }
 

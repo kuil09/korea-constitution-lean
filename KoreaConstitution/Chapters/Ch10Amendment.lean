@@ -168,6 +168,7 @@ theorem art128_incumbent_excluded (k : AmendKind) (h : k ≠ .other) : effective
   simp [effectiveFor, incumbent_no_benefit k h]
 
 /-- 제128조 ② "위한": 개정의 목적 판단은 개방적이다 -/
+-- REVIEW: #11
 def forTermChange : OpenNorm :=
   { ref := art 128 2, name := "임기연장·중임변경을 위한 개정", text := "대통령의 임기연장 또는 중임변경을 위한 헌법개정" }
 
@@ -205,8 +206,10 @@ def assemblyVoteWindow : Span := .days 60
 def referendumWindow : Span := .days 30
 
 /-- 제130조 ①: 공고된 날부터 60일 이내 의결. Reading: 공고 첫날이 기산점, 경계 포함. -/
+-- REVIEW: #78
 def VoteInTime (cal : Calendar) (noticed vote : Date) : Prop := Within cal noticed assemblyVoteWindow vote
 /-- 제130조 ②: 국회 의결 후 30일 이내 국민투표 -/
+-- REVIEW: #78
 def ReferendumInTime (cal : Calendar) (vote ref : Date) : Prop := Within cal vote referendumWindow ref
 
 instance (cal : Calendar) (a b : Date) : Decidable (VoteInTime cal a b) := inferInstanceAs (Decidable (_ ∧ _))
@@ -236,6 +239,7 @@ example : ReferendumPasses ⟨100, 51, 26⟩ ∧ ¬ ReferendumPasses ⟨100, 50,
 /-- 제129조·제130조 ①을 함께 읽는 두 방법.
     Reading A: 국회는 20일 공고 기간이 끝난 뒤에야 의결한다 (noticeDays ≤ voteAfterNotice).
     Reading B: 두 기간의 선후를 헌법이 정하지 않는다 (`Amendment.Confirmed` 그대로). -/
+-- REVIEW: #77
 def Amendment.ConfirmedA (a : Amendment) : Prop := a.Confirmed ∧ a.noticeDays ≤ a.voteAfterNotice
 
 instance (a : Amendment) : Decidable a.ConfirmedA := inferInstanceAs (Decidable (_ ∧ _))
@@ -266,6 +270,7 @@ theorem art130_65_64_same_threshold (v : Vote) :
   simp [Ch03Assembly.impeachRule, Ch03Assembly.impeachPresidentRule, Quorum.Passes, Base.of]
 
 /-- 제130조 ③ "즉시" -/
+-- REVIEW: #11
 def promptPromulgation : OpenNorm :=
   { ref := art 130 3, name := "즉시 공포", text := "대통령은 즉시 이를 공포하여야 한다" }
 

@@ -22,6 +22,7 @@ def siteKey (s : Text.DelegationSite) : SiteKey := Text.textSiteKey s
 def delegatedKey {α : Type} (d : Delegated α) : SiteKey := Text.siteKey d
 
 /-- 조문 r 의 "지체없이" (core `OpenNorm.promptly`) -/
+-- REVIEW: #13
 abbrev promptly (r : Ref) : OpenNorm := OpenNorm.promptly r
 
 end KoreaConstitution.Ch04Executive
