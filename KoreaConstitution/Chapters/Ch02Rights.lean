@@ -3,7 +3,7 @@ import KoreaConstitution.Text.Checks
 /-!
 # 제2장 국민의 권리와 의무
 
-작업 단위: 30개조 (증명 4, 구조 10, 술어 16). 재분류 근거는 source/reclassification.csv.
+작업 단위: 30개조 (증명 11, 구조 3, 술어 16). 재분류 근거는 source/reclassification.csv.
 규칙은 CONTRIBUTING.md. 조문 원문은 `KoreaConstitution.Text`에 있고 아래 주석은 읽기 편하게 옮긴 사본이다.
 
 설계 메모
@@ -18,6 +18,7 @@ namespace KoreaConstitution.Ch02Rights
 open KoreaConstitution
 
 /-- 이 단위의 조문과 분류. 분류를 바꾸려면 source/classification.csv를 고치고 생성기를 다시 돌린다. -/
+-- REVIEW: #103
 def workList : List (Nat × Text.ArticleClass) := [
   (10, .predicateOnly),
   (11, .predicateOnly),  -- REVIEW: #38
@@ -25,7 +26,7 @@ def workList : List (Nat × Text.ArticleClass) := [
   (13, .provable),  -- REVIEW: #27
   (14, .predicateOnly),
   (15, .predicateOnly),
-  (16, .structureOnly),  -- REVIEW: #39
+  (16, .provable),  -- REVIEW: #39
   (17, .predicateOnly),
   (18, .predicateOnly),
   (19, .predicateOnly),
@@ -35,20 +36,20 @@ def workList : List (Nat × Text.ArticleClass) := [
   (23, .predicateOnly),
   (24, .structureOnly),
   (25, .structureOnly),
-  (26, .structureOnly),
+  (26, .provable),
   (27, .provable),  -- REVIEW: #28
   (28, .provable),  -- REVIEW: #29
-  (29, .structureOnly),
-  (30, .structureOnly),
-  (31, .structureOnly),  -- REVIEW: #40
+  (29, .provable),
+  (30, .provable),
+  (31, .provable),  -- REVIEW: #40
   (32, .predicateOnly),
-  (33, .structureOnly),
+  (33, .provable),
   (34, .predicateOnly),
   (35, .predicateOnly),
   (36, .predicateOnly),
   (37, .predicateOnly),  -- REVIEW: #41
   (38, .structureOnly),
-  (39, .structureOnly)]
+  (39, .provable)]
 
 theorem workList_matches : workList = Text.classesOfChapter 2 := by decide +kernel
 
@@ -559,7 +560,7 @@ theorem art15_restriction_needs_purpose (s : Situation) :
   Restriction.not_permitted_without_purpose _ rfl
 
 /-!
-## 제16조 [구조]
+## 제16조 [증명]
 
 모든 국민은 주거의 자유를 침해받지 아니한다. 주거에 대한 압수나 수색을 할 때에는 검사의 신청에 의하여 법관이 발부한 영장을 제시하여야 한다.
 -/
@@ -581,6 +582,25 @@ theorem art16_measures_subset_art12 : art16_warrant.measures.all (· ∈ art12_3
 
 /-- 제16조 문언 자체에는 사후 영장 예외가 없다 (예외 인정 여부는 해석 문제로 남는다) -/
 theorem art16_no_textual_exception : art16_warrant.hasExPostException = false := rfl
+
+/-- 제16조 둘째 문장: 주거 압수·수색은 검사의 신청, 법관의 영장, 제시가 모두 있어야 적법하다. -/
+structure HomeSearch where
+  prosecutorRequest : Bool
+  judgeWarrant : Bool
+  presented : Bool
+  deriving DecidableEq, Repr
+
+def HomeSearch.Lawful (s : HomeSearch) : Prop :=
+  s.prosecutorRequest = true ∧ s.judgeWarrant = true ∧ s.presented = true
+
+theorem homeSearch_needs_request (s : HomeSearch) (h : s.prosecutorRequest = false) : ¬ s.Lawful := by
+  intro hl; simp only [HomeSearch.Lawful] at hl; rw [h] at hl; exact Bool.noConfusion hl.1
+
+theorem homeSearch_needs_warrant (s : HomeSearch) (h : s.judgeWarrant = false) : ¬ s.Lawful := by
+  intro hl; simp only [HomeSearch.Lawful] at hl; rw [h] at hl; exact Bool.noConfusion hl.2.1
+
+theorem homeSearch_needs_presentation (s : HomeSearch) (h : s.presented = false) : ¬ s.Lawful := by
+  intro hl; simp only [HomeSearch.Lawful] at hl; rw [h] at hl; exact Bool.noConfusion hl.2.2
 
 /-!
 ## 제17조 [술어]
@@ -815,7 +835,7 @@ def art25_allocation : Allocation :=
 def art25_crossRefs : List Ref := [art 67 4]
 
 /-!
-## 제26조 [구조]
+## 제26조 [증명]
 
 ①모든 국민은 법률이 정하는 바에 의하여 국가기관에 문서로 청원할 권리를 가진다.
 ②국가는 청원에 대하여 심사할 의무를 진다.
@@ -1036,7 +1056,7 @@ theorem art28_acquittal_claims (s : Statute compensableNonProsecution) (c : Dete
   refine ⟨h1, ?_⟩; rw [h2]; trivial
 
 /-!
-## 제29조 [구조]
+## 제29조 [증명]
 
 ①공무원의 직무상 불법행위로 손해를 받은 국민은 법률이 정하는 바에 의하여 국가 또는 공공단체에 정당한 배상을 청구할 수 있다. 이 경우 공무원 자신의 책임은 면제되지 아니한다.
 ②군인ㆍ군무원ㆍ경찰공무원 기타 법률이 정하는 자가 전투ㆍ훈련등 직무집행과 관련하여 받은 손해에 대하여는 법률이 정하는 보상 외에 국가 또는 공공단체에 공무원의 직무상 불법행위로 인한 배상은 청구할 수 없다.
@@ -1104,7 +1124,7 @@ theorem art29_2_unlisted_ok (s : Statute otherExcludedClaimants) (i : Nat) (h : 
     TortClaimAvailable s (.other i) d := fun ⟨hx, _⟩ => h hx
 
 /-!
-## 제30조 [구조]
+## 제30조 [증명]
 
 타인의 범죄행위로 인하여 생명ㆍ신체에 대한 피해를 받은 국민은 법률이 정하는 바에 의하여 국가로부터 구조를 받을 수 있다.
 -/
@@ -1137,7 +1157,7 @@ theorem art30_needs_crime (k : HarmKind) : ¬ Art30Covered k .accident := by
 example : Art30Covered .lifeOrBody .othersCrime := by decide
 
 /-!
-## 제31조 [구조]
+## 제31조 [증명]
 
 ①모든 국민은 능력에 따라 균등하게 교육을 받을 권리를 가진다.
 ②모든 국민은 그 보호하는 자녀에게 적어도 초등교육과 법률이 정하는 교육을 받게 할 의무를 진다.
@@ -1269,7 +1289,7 @@ theorem art32_1_modalities_differ : art32_1_minimumWage.modality ≠ art32_1_emp
 theorem art32_2_3_norms_distinct : democraticPrinciple ≠ laborDignity := by decide
 
 /-!
-## 제33조 [구조]
+## 제33조 [증명]
 
 ①근로자는 근로조건의 향상을 위하여 자주적인 단결권ㆍ단체교섭권 및 단체행동권을 가진다.
 ②공무원인 근로자는 법률이 정하는 자에 한하여 단결권ㆍ단체교섭권 및 단체행동권을 가진다.
@@ -1484,7 +1504,7 @@ def art38_allocation : Allocation :=
 def art38_crossRefs : List Ref := [art 59]
 
 /-!
-## 제39조 [구조]
+## 제39조 [증명]
 
 ①모든 국민은 법률이 정하는 바에 의하여 국방의 의무를 진다.
 ②누구든지 병역의무의 이행으로 인하여 불이익한 처우를 받지 아니한다.
