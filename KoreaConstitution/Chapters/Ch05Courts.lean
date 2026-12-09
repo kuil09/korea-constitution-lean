@@ -3,12 +3,12 @@ import KoreaConstitution.Text.Checks
 /-!
 # 제5장 법원
 
-작업 단위: 10개조 (증명 1, 구조 8, 술어 1).
+작업 단위: 10개조 (증명 9, 구조 0, 술어 1).
 규칙은 CONTRIBUTING.md. 조문 원문은 'KoreaConstitution.Text'에 있고 아래 주석은 읽기 편하게 옮긴 사본이다.
 
 구성
 * 공통 어휘: core 의 'Actor', 'Modality', 'Competence'('Provision'은 그 별칭). 'JudgeRank'는 세 직급을 core 'Office'에 대응시킨다.
-* 제101~103조: 사법권의 귀속, 조직, 심판의 독립 (구조와 술어)
+* 제101조·제102조: 사법권의 귀속과 조직 (증명). 제103조: 심판의 독립 (술어)
 * 제104조: 임명 연쇄 (제청 → 동의 → 임명), 순서와 행위자를 정리로 증명
 * 제105조: 임기와 정년 (증명 조): 임기, 연임 한도, 정년 위임, 달력에 대한 임기 창
 * 제106조: 신분 보장 (파면·불리한 처분의 사유 표)
@@ -22,17 +22,18 @@ namespace KoreaConstitution.Ch05Courts
 open KoreaConstitution
 
 /-- 이 단위의 조문과 분류. 분류를 바꾸려면 source/classification.csv를 고치고 생성기를 다시 돌린다. -/
+-- REVIEW: #106
 def workList : List (Nat × Text.ArticleClass) := [
-  (101, .structureOnly),
-  (102, .structureOnly),
+  (101, .provable),
+  (102, .provable),
   (103, .predicateOnly),
-  (104, .structureOnly),
+  (104, .provable),
   (105, .provable),
-  (106, .structureOnly),
-  (107, .structureOnly),
-  (108, .structureOnly),
-  (109, .structureOnly),
-  (110, .structureOnly)]
+  (106, .provable),
+  (107, .provable),
+  (108, .provable),
+  (109, .provable),
+  (110, .provable)]
 
 theorem workList_matches : workList = Text.classesOfChapter 5 := by decide +kernel
 
@@ -71,7 +72,7 @@ theorem JudgeRank.office_organ_is_court (r : JudgeRank) :
 /-- 위임 자리 점검용: 이 조에 대해 생성된 위임 자리의 (항, 호) 목록 (본문만, Text.sitesOf 를 줄인 것) -/
 def sitesOf (n : Nat) : List (Nat × Nat) := (Text.sitesOf .main n).map (fun k => (k.para, k.item))
 
-/-! ## 제101조 [구조] -/
+/-! ## 제101조 [증명] -/
 
 /-- 제101조 ① 사법권의 귀속과 ② 조직 -/
 def art101Provisions : List Provision := [
@@ -108,7 +109,7 @@ theorem art101_supreme_court_is_top : courtTiers.head? = some (Actor.organ .supr
 /-- 제101조 ③: 어떤 법률이 와도 헌법은 자격의 내용을 정하지 않는다 (제약이 없으므로 항상 'Respects'). -/
 theorem art101_qualification_left_to_statute (s : Statute judgeQualification) : s.Respects := trivial
 
-/-! ## 제102조 [구조] -/
+/-! ## 제102조 [증명] -/
 
 def art102Provisions : List Provision := [
   .simple (art 102 1) (.organ .supremeCourt) .power "부를 둘 수 있다",
@@ -174,7 +175,7 @@ theorem art103_requires_each_norm (s : Situation) (h : AdjudicatesProperly s) :
 theorem art103_fails_if_independence_fails (s : Situation) (h : ¬ independence.Holds s) :
     ¬ AdjudicatesProperly s := fun hp => h hp.2.2
 
-/-! ## 제104조 [구조] 임명 연쇄 -/
+/-! ## 제104조 [증명] 임명 연쇄 -/
 
 inductive Act
   | propose
@@ -508,7 +509,7 @@ example : firstTermTenure 65 .lowerJudge illustrativeRetirement.value = 0 := by 
 example : firstTermTenure 62 .chiefJustice illustrativeRetirement.value = 6 := by decide
 example : firstTermTenure 65 .chiefJustice illustrativeRetirement.value = 5 := by decide
 
-/-! ## 제106조 [구조] 신분 보장 -/
+/-! ## 제106조 [증명] 신분 보장 -/
 
 inductive Measure
   | dismissal              -- 파면
@@ -577,7 +578,7 @@ theorem art106_no_disability_retirement_by_discipline (s : Statute disabilityRet
     ¬ DisabilityRetirementAllowed s p .disciplinary := fun hp => by
   have := hp.1; revert this; decide
 
-/-! ## 제107조 [구조] -/
+/-! ## 제107조 [증명] -/
 
 inductive ReviewTarget
   | statute          -- 법률
@@ -634,7 +635,7 @@ theorem art107_referred_matters_leave_supreme_court (t : ReviewTarget) (h : must
 theorem art107_admin_appeal_uses_judicial_procedure (s : Statute adminAppealProcedure) (h : s.Respects) :
     s.value.appliesJudicialProcedure = true := h
 
-/-! ## 제108조 [구조] -/
+/-! ## 제108조 [증명] -/
 
 inductive RuleTopic
   | litigationProcedure   -- 소송에 관한 절차
@@ -667,7 +668,7 @@ theorem art108_topics_exhaustive :
     ∀ t : RuleTopic, t = .litigationProcedure ∨ t = .internalDiscipline ∨ t = .administration := by
   intro t; cases t <;> simp
 
-/-! ## 제109조 [구조] -/
+/-! ## 제109조 [증명] -/
 
 inductive Stage
   | hearing   -- 심리
@@ -731,7 +732,7 @@ theorem art109_permitted_implies_some_ground_norm (c : ClosureDecision) (h : c.P
   · exact Or.inr (Or.inl hh)
   · exact Or.inr (Or.inr hh)
 
-/-! ## 제110조 [구조] -/
+/-! ## 제110조 [증명] -/
 
 inductive Offense
   | militaryPersonnelCrime   -- 군인ㆍ군무원의 범죄
