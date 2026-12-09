@@ -37,8 +37,10 @@ def main() -> None:
                 continue
             number = match.group(2)
             decl = ""
-            for later in lines[index + 1 : index + 8]:
+            for later_index, later in enumerate(lines[index : index + 8]):
                 stripped = later.strip()
+                if later_index == 0:
+                    stripped = stripped.split("--", 1)[0].strip()
                 if not stripped or stripped.startswith("--") or stripped.startswith("/-") or stripped.startswith("-/"):
                     continue
                 found = DECL_RE.match(stripped)
