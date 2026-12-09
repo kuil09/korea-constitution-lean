@@ -3,7 +3,7 @@ import KoreaConstitution.Text.Checks
 /-!
 # 제7장 선거관리
 
-작업 단위: 3개조 (증명 1, 구조 2, 술어 0).
+작업 단위: 3개조 (증명 3, 구조 0, 술어 0).
 규칙은 CONTRIBUTING.md. 조문 원문은 `KoreaConstitution.Text`에 있고 아래 주석은 읽기 편하게 옮긴 사본이다.
 -/
 namespace KoreaConstitution.Ch07Elections
@@ -11,10 +11,11 @@ namespace KoreaConstitution.Ch07Elections
 open KoreaConstitution
 
 /-- 이 단위의 조문과 분류. 분류를 바꾸려면 source/classification.csv를 고치고 생성기를 다시 돌린다. -/
+-- REVIEW: #107
 def workList : List (Nat × Text.ArticleClass) := [
   (114, .provable),  -- REVIEW: #37
-  (115, .structureOnly),
-  (116, .structureOnly)]
+  (115, .provable),
+  (116, .provable)]
 
 theorem workList_matches : workList = Text.classesOfChapter 7 := by decide +kernel
 
@@ -34,14 +35,14 @@ def done : List Nat := [114, 115, 116]
 -/
 
 /-!
-## 제115조 [구조]
+## 제115조 [증명]
 
 ①각급 선거관리위원회는 선거인명부의 작성 등 선거사무와 국민투표사무에 관하여 관계 행정기관에 필요한 지시를 할 수 있다.
 ②제1항의 지시를 받은 당해 행정기관은 이에 응하여야 한다.
 -/
 
 /-!
-## 제116조 [구조]
+## 제116조 [증명]
 
 ①선거운동은 각급 선거관리위원회의 관리하에 법률이 정하는 범위 안에서 하되, 균등한 기회가 보장되어야 한다.
 ②선거에 관한 경비는 법률이 정하는 경우를 제외하고는 정당 또는 후보자에게 부담시킬 수 없다.
@@ -191,7 +192,7 @@ def art114 : List Competence :=
    { holder := .office .necMember, modality := .prohibition, what := "정당 가입, 정치 관여", ref := art 114 4 },
    { holder := .organ .necCentral, modality := .power, what := "규칙 제정", ref := art 114 6 }]
 
-/-! ## 제115조 [구조] -/
+/-! ## 제115조 [증명] -/
 
 /-- 제115조 ① 지시의 대상 사무 -/
 inductive InstructionScope
@@ -216,7 +217,7 @@ def art115 : List Competence :=
    { holder := .organ .relevantAgency, modality := .duty, what := "지시에 응함",
      onProposalOf := some (.organ .necLower), ref := art 115 2 }]
 
-/-! ## 제116조 [구조] -/
+/-! ## 제116조 [증명] -/
 
 -- REVIEW: #20
 def campaignRange : Delegated Unit :=
