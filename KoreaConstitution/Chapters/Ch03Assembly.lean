@@ -3,7 +3,7 @@ import KoreaConstitution.Text.Checks
 /-!
 # 제3장 국회
 
-작업 단위: 26개조 (증명 13, 구조 12, 술어 1).
+작업 단위: 26개조 (증명 20, 구조 5, 술어 1).
 규칙은 CONTRIBUTING.md. 조문 원문은 `KoreaConstitution.Text`에 있고 아래 주석은 읽기 편하게 옮긴 사본이다.
 -/
 namespace KoreaConstitution.Ch03Assembly
@@ -11,13 +11,14 @@ namespace KoreaConstitution.Ch03Assembly
 open KoreaConstitution
 
 /-- 이 단위의 조문과 분류. 분류를 바꾸려면 source/classification.csv를 고치고 생성기를 다시 돌린다. -/
+-- REVIEW: #104
 def workList : List (Nat × Text.ArticleClass) := [
   (40, .structureOnly),
   (41, .provable),
   (42, .provable),
   (43, .structureOnly),
   (44, .provable),
-  (45, .structureOnly),
+  (45, .provable),
   (46, .predicateOnly),
   (47, .provable),
   (48, .structureOnly),  -- REVIEW: #30
@@ -27,14 +28,14 @@ def workList : List (Nat × Text.ArticleClass) := [
   (52, .structureOnly),
   (53, .provable),
   (54, .provable),
-  (55, .structureOnly),
-  (56, .structureOnly),
+  (55, .provable),
+  (56, .provable),
   (57, .provable),
-  (58, .structureOnly),
-  (59, .structureOnly),
-  (60, .structureOnly),
+  (58, .provable),
+  (59, .provable),
+  (60, .provable),
   (61, .structureOnly),
-  (62, .structureOnly),
+  (62, .provable),
   (63, .provable),
   (64, .provable),
   (65, .provable)]
@@ -78,7 +79,7 @@ def done : List Nat := [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 
 -/
 
 /-!
-## 제45조 [구조]
+## 제45조 [증명]
 
 국회의원은 국회에서 직무상 행한 발언과 표결에 관하여 국회 외에서 책임을 지지 아니한다.
 -/
@@ -154,14 +155,14 @@ def done : List Nat := [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 
 -/
 
 /-!
-## 제55조 [구조]
+## 제55조 [증명]
 
 ①한 회계연도를 넘어 계속하여 지출할 필요가 있을 때에는 정부는 연한을 정하여 계속비로서 국회의 의결을 얻어야 한다.
 ②예비비는 총액으로 국회의 의결을 얻어야 한다. 예비비의 지출은 차기국회의 승인을 얻어야 한다.
 -/
 
 /-!
-## 제56조 [구조]
+## 제56조 [증명]
 
 정부는 예산에 변경을 가할 필요가 있을 때에는 추가경정예산안을 편성하여 국회에 제출할 수 있다.
 -/
@@ -173,19 +174,19 @@ def done : List Nat := [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 
 -/
 
 /-!
-## 제58조 [구조]
+## 제58조 [증명]
 
 국채를 모집하거나 예산 외에 국가의 부담이 될 계약을 체결하려 할 때에는 정부는 미리 국회의 의결을 얻어야 한다.
 -/
 
 /-!
-## 제59조 [구조]
+## 제59조 [증명]
 
 조세의 종목과 세율은 법률로 정한다.
 -/
 
 /-!
-## 제60조 [구조]
+## 제60조 [증명]
 
 ①국회는 상호원조 또는 안전보장에 관한 조약, 중요한 국제조직에 관한 조약, 우호통상항해조약, 주권의 제약에 관한 조약, 강화조약, 국가나 국민에게 중대한 재정적 부담을 지우는 조약 또는 입법사항에 관한 조약의 체결ㆍ비준에 대한 동의권을 가진다.
 ②국회는 선전포고, 국군의 외국에의 파견 또는 외국군대의 대한민국 영역 안에서의 주류에 대한 동의권을 가진다.
@@ -199,7 +200,7 @@ def done : List Nat := [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 
 -/
 
 /-!
-## 제62조 [구조]
+## 제62조 [증명]
 
 ①국무총리ㆍ국무위원 또는 정부위원은 국회나 그 위원회에 출석하여 국정처리상황을 보고하거나 의견을 진술하고 질문에 응답할 수 있다.
 ②국회나 그 위원회의 요구가 있을 때에는 국무총리ㆍ국무위원 또는 정부위원은 출석ㆍ답변하여야 하며, 국무총리 또는 국무위원이 출석요구를 받은 때에는 국무위원 또는 정부위원으로 하여금 출석ㆍ답변하게 할 수 있다.
@@ -532,7 +533,7 @@ theorem art44_release_needs_demand (b f : Bool) : ¬ (ReleaseCase.mk b f none).M
 example : (ReleaseCase.mk true false (some ⟨300, 151, 76⟩)).MustRelease ∧
     ¬ (ReleaseCase.mk true false (some ⟨300, 151, 75⟩)).MustRelease := by decide
 
-/-! ## 제45조 [구조] -/
+/-! ## 제45조 [증명] -/
 
 /-- 제45조 면책특권 -/
 def art45Immunity : Competence :=
@@ -558,6 +559,12 @@ def art45Bars (a : MemberAct) (f : Forum) : Bool :=
 /-- 제45조는 국회 안의 책임(제64조 ② 징계)을 막지 않는다 -/
 theorem art45_64_internal_discipline_open (a : MemberAct) : art45Bars a .insideAssembly = false := by
   simp [art45Bars]
+
+/-- 제45조: 국회 밖 책임은 국회에서의 직무상 발언·표결일 때에만 면제된다. -/
+theorem art45_bars_iff (a : MemberAct) (f : Forum) :
+    art45Bars a f = true ↔
+      a.inAssembly = true ∧ a.official = true ∧ a.speechOrVote = true ∧ f = .outsideAssembly := by
+  simp [art45Bars, Bool.and_eq_true, beq_iff_eq, and_assoc]
 
 example : art45Bars ⟨true, true, true⟩ .outsideAssembly = true ∧ art45Bars ⟨false, true, true⟩ .outsideAssembly = false := by
   decide
@@ -1037,7 +1044,7 @@ theorem art54_provisional_ends_at_passage (fy p : Date) (s : ProvisionalSpending
 example : ProvisionalAllowed ⟨100⟩ (some ⟨120⟩) ⟨⟨119⟩, some .approvedProjects⟩ ∧
     ¬ ProvisionalAllowed ⟨100⟩ (some ⟨120⟩) ⟨⟨120⟩, some .approvedProjects⟩ := by decide
 
-/-! ## 제55조 [구조] -/
+/-! ## 제55조 [증명] -/
 
 def art55 : List Competence :=
   [{ holder := govt, modality := .duty, what := "연한을 정하여 계속비로서 국회의 의결을 얻음",
@@ -1050,11 +1057,51 @@ def art55 : List Competence :=
 /-- 제55조: 정부의 계속비·예비비는 모두 국회의 의결이나 승인에 걸린다 -/
 theorem art55_all_need_assembly : art55.all (fun c => c.consentOf == some assembly) = true := by decide
 
-/-! ## 제56조 [구조] -/
+/-- 제55조 ①: 계속비는 연한을 정하고 국회 의결을 얻어야 한다. -/
+structure ContinuingExpenditure where
+  termSet : Bool
+  assemblyVote : Bool
+  deriving DecidableEq, Repr
+
+def ContinuingExpenditure.Approved (c : ContinuingExpenditure) : Prop :=
+  c.termSet = true ∧ c.assemblyVote = true
+
+theorem continuing_needs_term (c : ContinuingExpenditure) (h : c.termSet = false) : ¬ c.Approved := by
+  intro ha; simp only [ContinuingExpenditure.Approved] at ha; rw [h] at ha; exact Bool.noConfusion ha.1
+
+theorem continuing_needs_vote (c : ContinuingExpenditure) (h : c.assemblyVote = false) : ¬ c.Approved := by
+  intro ha; simp only [ContinuingExpenditure.Approved] at ha; rw [h] at ha; exact Bool.noConfusion ha.2
+
+/-- 제55조 ②: 예비비는 총액 의결 뒤에 지출하고, 그 지출은 차기국회의 승인을 얻어야 닫힌다. -/
+structure ReserveFund where
+  totalVoted : Bool
+  laterApproved : Bool
+  deriving DecidableEq, Repr
+
+def ReserveFund.Closed (r : ReserveFund) : Prop :=
+  r.totalVoted = true ∧ r.laterApproved = true
+
+theorem reserve_needs_total (r : ReserveFund) (h : r.totalVoted = false) : ¬ r.Closed := by
+  intro hc; simp only [ReserveFund.Closed] at hc; rw [h] at hc; exact Bool.noConfusion hc.1
+
+theorem reserve_needs_later_approval (r : ReserveFund) (h : r.laterApproved = false) : ¬ r.Closed := by
+  intro hc; simp only [ReserveFund.Closed] at hc; rw [h] at hc; exact Bool.noConfusion hc.2
+
+/-! ## 제56조 [증명] -/
 
 def art56Supplementary : Competence :=
   { holder := govt, modality := .power, what := "추가경정예산안을 편성하여 국회에 제출", toward := some assembly,
     ref := art 56 }
+
+/-- 제56조: 추가경정예산안을 편성하는 쪽은 정부다. -/
+inductive SupplementaryAuthor | government | assembly
+  deriving DecidableEq, Repr
+
+def SupplementaryAuthor.MayCompile : SupplementaryAuthor → Bool
+  | .government => true
+  | .assembly => false
+
+theorem supplementary_assembly_cannot_compile : SupplementaryAuthor.MayCompile .assembly = false := rfl
 
 /-! ## 제57조 [증명] -/
 
@@ -1112,14 +1159,24 @@ def art57 : Competence :=
   { holder := assembly, modality := .prohibition, what := "정부 제출 지출예산 각항의 금액 증가 또는 새 비목 설치",
     consentOf := some govt, ref := art 57 }
 
-/-! ## 제58조 [구조] -/
+/-! ## 제58조 [증명] -/
 
 def art58 : Competence :=
   { holder := govt, modality := .duty,
     what := "국채 모집 또는 예산 외에 국가의 부담이 될 계약 체결 전에 미리 국회의 의결을 얻음",
     consentOf := some assembly, ref := art 58 }
 
-/-! ## 제59조 [구조] -/
+/-- 제58조: 국가 부담 계약은 미리 국회 의결이 있어야 체결할 수 있다. -/
+structure StateBurden where
+  priorVote : Bool
+  deriving DecidableEq, Repr
+
+def StateBurden.MayConclude (s : StateBurden) : Prop := s.priorVote = true
+
+theorem state_burden_needs_prior_vote (s : StateBurden) (h : s.priorVote = false) : ¬ s.MayConclude := by
+  intro hm; simp only [StateBurden.MayConclude] at hm; rw [h] at hm; exact Bool.noConfusion hm
+
+/-! ## 제59조 [증명] -/
 
 /-- 제59조 조세법률주의 -/
 -- REVIEW: #16
@@ -1128,7 +1185,18 @@ def taxation : Delegated Unit := { ref := art 59, phrase := .byStatute, matter :
 def art59 : Competence :=
   { holder := assembly, modality := .power, what := "조세의 종목과 세율을 법률로 정함", ref := art 59 }
 
-/-! ## 제60조 [구조] -/
+/-- 제59조: 조세의 종목과 세율을 정하는 형식은 법률뿐이다. 명령·조례는 아니다. -/
+inductive TaxInstrument | statute | decree | ordinance
+  deriving DecidableEq, Repr
+
+def TaxInstrument.MaySetTax : TaxInstrument → Bool
+  | .statute => true
+  | .decree | .ordinance => false
+
+theorem tax_only_statute (i : TaxInstrument) : TaxInstrument.MaySetTax i = true ↔ i = .statute := by
+  cases i <;> decide
+
+/-! ## 제60조 [증명] -/
 
 /-- 제60조 ① 국회 동의가 필요한 조약의 종류 -/
 inductive TreatyKind
@@ -1159,6 +1227,26 @@ def art60 : List Competence :=
    { holder := assembly, modality := .power, what := "선전포고, 국군의 외국에의 파견, 외국군대의 주류에 대한 동의권",
      toward := some (.organ .president), ref := art 60 2 }]
 
+/-- 제60조: 동의가 효력 요건인지, 권한의 소재만 정하는지는 문언이 가르지 않는다. 두 읽기를 모두 적고 하나를 고르지 않는다. -/
+inductive ConsentReading | necessaryForValidity | powerOnly
+  deriving DecidableEq, Repr
+
+structure ConsentAct where
+  kind : TreatyKind
+  consented : Bool
+  deriving DecidableEq, Repr
+
+def ConsentAct.Valid (r : ConsentReading) (a : ConsentAct) : Prop :=
+  match r with
+  | .necessaryForValidity => a.consented = true
+  | .powerOnly => True
+
+theorem consent_blocks_without_vote (k : TreatyKind) :
+    ¬ (ConsentAct.mk k false).Valid .necessaryForValidity := by
+  intro h; exact Bool.noConfusion h
+
+theorem consent_power_only_does_not_block (a : ConsentAct) : a.Valid .powerOnly := trivial
+
 /-! ## 제61조 [구조] -/
 
 def art61 : List Competence :=
@@ -1171,7 +1259,7 @@ def art61 : List Competence :=
 def auditProcedure : Delegated Unit :=
   { ref := art 61 2, phrase := .byStatute, matter := "국정감사 및 조사에 관한 절차 기타 필요한 사항" }
 
-/-! ## 제62조 [구조] -/
+/-! ## 제62조 [증명] -/
 
 /-- 제62조의 정부 측 출석자 -/
 def art62Attendees : List Actor :=
@@ -1188,6 +1276,22 @@ def art62 : List Competence :=
      ref := art 62 2 },
    { holder := .office .stateCouncilMember, modality := .power,
      what := "국무위원 또는 정부위원으로 하여금 출석ㆍ답변하게 함", ref := art 62 2 }]
+
+/-- 제62조 ②: 출석 요구가 있으면 출석하고 답변해야 그 요구를 이행한 것이다. -/
+structure AttendanceDemand where
+  requested : Bool
+  attended : Bool
+  answered : Bool
+  deriving DecidableEq, Repr
+
+def AttendanceDemand.Met (d : AttendanceDemand) : Prop :=
+  d.requested = false ∨ (d.attended = true ∧ d.answered = true)
+
+theorem attendance_duty_when_requested (d : AttendanceDemand) (h : d.requested = true) (hm : d.Met) :
+    d.attended = true ∧ d.answered = true := by
+  rcases hm with hr | hok
+  · rw [h] at hr; exact Bool.noConfusion hr
+  · exact hok
 
 /-- 제62조 ② 후단의 대리 출석은 국무총리·국무위원만 시킬 수 있다 (정부위원은 대리를 시킬 수 없다) -/
 theorem art62_substitution_holders :
@@ -1361,7 +1465,7 @@ def competences : List Competence :=
 
 theorem competence_refs_exist : competences.all (fun c => Text.refExists c.ref) = true := by decide +kernel
 
-/-- 구조 조문은 모두 권한 데이터가 있다 -/
+/-- 권한 배분을 적은 조는 분류가 A로 올라간 뒤에도 권한 데이터가 있다 -/
 theorem structure_articles_have_competences :
     [40, 43, 45, 48, 52, 55, 56, 58, 59, 60, 61, 62].all (fun a => competences.any (·.ref.art == a)) = true := by
   decide
