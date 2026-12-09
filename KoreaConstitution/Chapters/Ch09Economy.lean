@@ -3,7 +3,7 @@ import KoreaConstitution.Text.Checks
 /-!
 # 제9장 경제
 
-작업 단위: 9개조 (증명 0, 구조 1, 술어 8).
+작업 단위: 9개조 (증명 1, 구조 0, 술어 8).
 규칙은 CONTRIBUTING.md. 조문 원문은 'KoreaConstitution.Text'에 있고 아래 주석은 읽기 편하게 옮긴 사본이다.
 
 방침
@@ -16,6 +16,7 @@ namespace KoreaConstitution.Ch09Economy
 open KoreaConstitution
 
 /-- 이 단위의 조문과 분류. 분류를 바꾸려면 source/classification.csv를 고치고 생성기를 다시 돌린다. -/
+-- REVIEW: #109
 def workList : List (Nat × Text.ArticleClass) := [
   (119, .predicateOnly),
   (120, .predicateOnly),
@@ -24,7 +25,7 @@ def workList : List (Nat × Text.ArticleClass) := [
   (123, .predicateOnly),
   (124, .predicateOnly),
   (125, .predicateOnly),
-  (126, .structureOnly),
+  (126, .provable),
   (127, .predicateOnly)]
 
 theorem workList_matches : workList = Text.classesOfChapter 9 := by decide +kernel
@@ -400,7 +401,7 @@ theorem art125_fostering_is_duty_regulation_is_option :
 theorem art125_duties_match_table :
     art125Duties.map (·.modality) = [tradeModality .foster, tradeModality .regulate] := by decide
 
-/-! ## 제126조 [구조] -/
+/-! ## 제126조 [증명] -/
 
 inductive EnterpriseMeasure
   | transferToState   -- 국유로 이전

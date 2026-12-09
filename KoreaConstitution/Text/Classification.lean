@@ -130,7 +130,7 @@ def mainClasses : List (Nat × Nat × ArticleClass) := [
   (123, 9, .predicateOnly),
   (124, 9, .predicateOnly),
   (125, 9, .predicateOnly),
-  (126, 9, .structureOnly),
+  (126, 9, .provable),
   (127, 9, .predicateOnly),
   (128, 10, .provable),
   (129, 10, .provable),
