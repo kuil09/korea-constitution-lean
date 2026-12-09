@@ -3,7 +3,7 @@ import KoreaConstitution.Text.Checks
 /-!
 # 제1장 총강
 
-작업 단위: 9개조 (증명 0, 구조 3, 술어 6).
+작업 단위: 9개조 (증명 2, 구조 1, 술어 6).
 규칙은 CONTRIBUTING.md. 조문 원문은 `KoreaConstitution.Text`에 있고 아래 주석은 읽기 편하게 옮긴 사본이다.
 -/
 namespace KoreaConstitution.Ch01General
@@ -11,15 +11,16 @@ namespace KoreaConstitution.Ch01General
 open KoreaConstitution
 
 /-- 이 단위의 조문과 분류. 분류를 바꾸려면 source/classification.csv를 고치고 생성기를 다시 돌린다. -/
+-- REVIEW: #102
 def workList : List (Nat × Text.ArticleClass) := [
   (1, .predicateOnly),
   (2, .structureOnly),
   (3, .predicateOnly),
   (4, .predicateOnly),
   (5, .predicateOnly),
-  (6, .structureOnly),
+  (6, .provable),
   (7, .predicateOnly),
-  (8, .structureOnly),
+  (8, .provable),
   (9, .predicateOnly)]
 
 theorem workList_matches : workList = Text.classesOfChapter 1 := by decide +kernel
@@ -145,7 +146,7 @@ def art5_duty : Allocation :=
   { ref := art 5 2, holder := .organ .armedForces, modality := .duty, what := "안전보장과 국토방위의 의무 수행, 정치적 중립성 준수" }
 
 /-!
-## 제6조 [구조]
+## 제6조 [증명]
 
 ①헌법에 의하여 체결ㆍ공포된 조약과 일반적으로 승인된 국제법규는 국내법과 같은 효력을 가진다.
 ②외국인은 국제법과 조약이 정하는 바에 의하여 그 지위가 보장된다.
@@ -237,7 +238,7 @@ def art7_duty : Allocation :=
   { ref := art 7 1, holder := .office .publicOfficial, modality := .duty, what := "국민전체에 대한 봉사, 국민에 대한 책임" }
 
 /-!
-## 제8조 [구조]
+## 제8조 [증명]
 
 ①정당의 설립은 자유이며, 복수정당제는 보장된다.
 ②정당은 그 목적ㆍ조직과 활동이 민주적이어야 하며, 국민의 정치적 의사형성에 참여하는데 필요한 조직을 가져야 한다.
