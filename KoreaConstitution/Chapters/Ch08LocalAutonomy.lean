@@ -3,7 +3,7 @@ import KoreaConstitution.Text.Checks
 /-!
 # 제8장 지방자치
 
-작업 단위: 2개조 (증명 0, 구조 2, 술어 0).
+작업 단위: 2개조 (증명 2, 구조 0, 술어 0).
 규칙은 CONTRIBUTING.md. 조문 원문은 `KoreaConstitution.Text`에 있고 아래 주석은 읽기 편하게 옮긴 사본이다.
 -/
 namespace KoreaConstitution.Ch08LocalAutonomy
@@ -11,9 +11,10 @@ namespace KoreaConstitution.Ch08LocalAutonomy
 open KoreaConstitution
 
 /-- 이 단위의 조문과 분류. 분류를 바꾸려면 source/classification.csv를 고치고 생성기를 다시 돌린다. -/
+-- REVIEW: #108
 def workList : List (Nat × Text.ArticleClass) := [
-  (117, .structureOnly),
-  (118, .structureOnly)]
+  (117, .provable),
+  (118, .provable)]
 
 theorem workList_matches : workList = Text.classesOfChapter 8 := by decide +kernel
 
@@ -21,14 +22,14 @@ theorem workList_matches : workList = Text.classesOfChapter 8 := by decide +kern
 def done : List Nat := [117, 118]
 
 /-!
-## 제117조 [구조]
+## 제117조 [증명]
 
 ①지방자치단체는 주민의 복리에 관한 사무를 처리하고 재산을 관리하며, 법령의 범위 안에서 자치에 관한 규정을 제정할 수 있다.
 ②지방자치단체의 종류는 법률로 정한다.
 -/
 
 /-!
-## 제118조 [구조]
+## 제118조 [증명]
 
 ①지방자치단체에 의회를 둔다.
 ②지방의회의 조직ㆍ권한ㆍ의원선거와 지방자치단체의 장의 선임방법 기타 지방자치단체의 조직과 운영에 관한 사항은 법률로 정한다.
@@ -39,7 +40,7 @@ def done : List Nat := [117, 118]
 -- 권한·의무 데이터는 core 의 공통 타입 Actor, Modality, Competence (Core/Allocation.lean)를 쓴다.
 
 
-/-! ## 제117조 [구조] -/
+/-! ## 제117조 [증명] -/
 
 def art117 : List Competence :=
   [{ holder := .organ .localGovernment, modality := .power, what := "주민의 복리에 관한 사무 처리", ref := art 117 1 },
@@ -72,7 +73,7 @@ theorem art117_conflicting_regulation_outside (r : LocalRegulation) (h : r.confl
 def localKinds : Delegated (List String) :=
   { ref := art 117 2, phrase := .byStatute, matter := "지방자치단체의 종류" }
 
-/-! ## 제118조 [구조] -/
+/-! ## 제118조 [증명] -/
 
 /-- 제118조 ②가 법률에 맡긴 사항 -/
 inductive LocalMatter | councilOrganization | councilPowers | councilElection | headSelection | otherOrganization
