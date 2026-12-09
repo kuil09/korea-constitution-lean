@@ -11,6 +11,8 @@ import KoreaConstitution.Chapters.Ch08LocalAutonomy
 import KoreaConstitution.Chapters.Ch09Economy
 import KoreaConstitution.Chapters.Ch10Amendment
 import KoreaConstitution.Chapters.Addenda
+import KoreaConstitution.Consistency
+import KoreaConstitution.Conditional
 import Lean
 /-!
 # 공리 감사

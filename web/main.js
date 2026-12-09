@@ -106,7 +106,7 @@
     const decl = stats.declarations;
     const declBox = document.getElementById("decl-figures");
     declBox.append(
-      figure("정리", number.format(decl.theorems), "Core " + number.format(decl.theoremsByArea.Core) + " · Text " + number.format(decl.theoremsByArea.Text) + " · 장 " + number.format(decl.theoremsByArea.Chapters)),
+      figure("정리", number.format(decl.theorems), "Core " + number.format(decl.theoremsByArea.Core) + " · Text " + number.format(decl.theoremsByArea.Text) + " · 장 " + number.format(decl.theoremsByArea.Chapters) + " · 정합 " + number.format(decl.theoremsByArea.Consistency) + " · 조건 " + number.format(decl.conditionalTheorems)),
       figure("example", number.format(decl.examples), "선언 줄의 decide " + number.format(decl.examplesDecideOnDeclaration)),
       figure("example 안의 decide", number.format(decl.examplesUsingDecide), "증명 본문에 decide가 있는 example"),
       figure("#guard", number.format(decl.guards)),

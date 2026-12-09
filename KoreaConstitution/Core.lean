@@ -7,3 +7,4 @@ import KoreaConstitution.Core.Delegation
 import KoreaConstitution.Core.OpenTexture
 import KoreaConstitution.Core.Rights
 import KoreaConstitution.Core.Allocation
+import KoreaConstitution.Core.Hypotheses

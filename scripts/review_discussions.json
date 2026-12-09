@@ -133,6 +133,15 @@
       "title": "개방적 문구를 opaque로 두는 설계",
       "issues": [],
       "body": "## 질문\n\n판정할 수 없는 문구를 코드에서 어떻게 막을 것인가. 문구의 뜻은 Q&A가 고르고, 여기서는 그 뜻을 아직 넣지 않은 동안의 설계만 고른다.\n\n## 후보\n\n1. `Situation`과 `OpenNorm.Holds`를 `opaque`로 둔다. 정의를 펼칠 수 없어서, 해석 없이 `Holds`에 대한 결론이 나오지 않는다. `opaque`는 공리 목록에 나타나지 않는다. 해석은 그 선언을 고치지 않고 `Interpretation` 값으로 받는다. 지금 코드가 이 읽기다. `KoreaConstitution/Core/OpenTexture.lean` 머리 주석이 이 선택을 적는다.\n2. 모든 개방적 술어를 필드로 가진 큰 매개변수 하나를 둔다. 장을 추가할 때마다 그 구조를 고치게 되어, 병렬로 장을 나누기 어렵다. 주석이 이 대안을 버리고 1을 택한 이유를 그렇게 적는다.\n3. `sorry`나 추가 `axiom`으로 문구의 참·거짓을 비워 둔다. 검사는 둘 다 거부한다.\n\n## 판례\n\n이 토론은 모델의 모양이다. 사건번호를 붙이지 않는다.\n\n## 각 읽기에서 바뀌는 선언\n\n1이면 `Situation`, `OpenNorm.Holds`, `Interpretation`을 유지한다. 2이면 core의 불투명 상수를 없애고, 모든 `OpenNorm` 정의와 그것을 받는 정리가 큰 매개변수를 받게 된다. 3이면 `Audit`와 `scripts/check.sh`가 바뀐다.\n\n연결된 확인 이슈는 아직 없다. 1이 아닌 읽기를 택하면, 그때 바꿀 선언을 적은 이슈를 열고 이 토론과 서로 가리키게 한다.\n"
+    },
+    {
+      "key": "q-tax-emergency",
+      "category": "Q&A",
+      "title": "긴급명령이 조세를 정할 수 있는가",
+      "issues": [
+        "cls-r2-ch03"
+      ],
+      "body": "\n## 조문\n\n제59조, 제76조\n\n## 원문\n\n제59조는 조세의 종목과 세율을 법률로 정한다고 한다. 제76조는 대통령이 긴급한 재정·경제상의 처분이나 이에 관하여 법률의 효력을 가지는 명령을 발할 수 있다고 하고, 그 명령이 국회의 승인을 얻지 못하면 효력을 잃는다고 한다.\n\n## 후보\n\n1. 긴급명령은 제59조가 말하는 법률이 아니다. 조세의 종목과 세율은 법률로만 정한다. `TaxSetter.Allowed .orderIsNotStatute .emergencyOrder = false`.\n2. \"법률의 효력을 가지는 명령\"이므로 그 명령도 조세를 정할 수 있다. `TaxSetter.Allowed .orderCountsAsStatute .emergencyOrder = true`.\n3. 승인을 얻은 긴급명령만 법률과 같이 본다. 이 후보는 코드에 생성자를 두지 않았다. 채택하면 `EmergencyTaxReading`에 생성자를 더한다.\n\n두 읽기를 모두 적어 두었고, 동시에 참이라고 증명하지는 않는다. 어느 쪽도 헌법의 뜻으로 고르지 않는다.\n\n## 판례\n\n긴급명령으로 조세 사항을 정할 수 있는지를 다룬 결정의 사건번호는 여기에 적지 않는다. 판례 확인 필요.\n\n## 각 읽기에서 바뀌는 선언\n\n1이면 `TaxInstrument.MaySetTax`와 `TaxSetter.Allowed .orderIsNotStatute`를 유지한다. 2이면 긴급명령을 허용하는 쪽의 정의가 기본이 된다. 3이면 `EmergencyTaxReading`에 승인 여부를 받는 생성자를 더한다. `Consistency.lean`의 두 정리는 1과 2가 함께 성립할 수 있음을 보일 뿐, 충돌 정리로 읽어서는 안 된다.\n\n## 결정이 나면\n\n댓글로 어느 읽기를 택했는지 적는다. 그 다음, 그 읽기를 코드에 반영할지를 예 또는 아니오로 묻는 이슈를 연다. 이슈 본문은 이 토론을 가리키고, 이 토론은 그 이슈를 가리킨다. Lean의 `-- REVIEW:` 태그는 토론 번호가 아니라 그 이슈 번호다.\n\n## 관련 이슈\n\n{{issues}}\n"
     }
   ]
 }

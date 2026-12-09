@@ -244,6 +244,10 @@ def body_until_next_decl(lines: list[str], index: int) -> str:
 
 
 def area_of(relative: str) -> str:
+    if relative.endswith("Consistency.lean"):
+        return "Consistency"
+    if relative.endswith("Conditional.lean"):
+        return "Conditional"
     if "/Core/" in relative:
         return "Core"
     if "/Text/" in relative:
@@ -266,6 +270,7 @@ def count_declarations() -> dict:
     theorems = Counter()
     by_chapter: Counter = Counter()
     examples = examples_line = examples_body = guards = open_norms = delegated = 0
+    consistency = conditional = 0
     for path in sorted(LEAN.rglob("*.lean")):
         text = read(path)
         relative = str(path.relative_to(ROOT))
@@ -274,6 +279,10 @@ def count_declarations() -> dict:
         for kind, _name, raw, index, _lines in iter_decl_lines(text):
             if kind == "theorem":
                 theorems[area_of(relative)] += 1
+                if path.name == "Consistency.lean":
+                    consistency += 1
+                if path.name in ("Hypotheses.lean", "Conditional.lean"):
+                    conditional += 1
                 key = chapter_key(relative)
                 if key is not None:
                     by_chapter[key] += 1
@@ -289,15 +298,21 @@ def count_declarations() -> dict:
                     open_norms += 1
                 elif returned == "Delegated" or returned.startswith("Delegated ") or returned.startswith("Delegated("):
                     delegated += 1
-    areas = {name: theorems.get(name, 0) for name in ("Core", "Text", "Chapters", "Other")}
+    area_names = ("Core", "Text", "Chapters", "Consistency", "Conditional", "Other")
+    areas = {name: theorems.get(name, 0) for name in area_names}
     total = sum(areas.values())
     if areas["Other"]:
-        die(f"theorems outside Core/Text/Chapters: {areas['Other']}")
-    if total != areas["Core"] + areas["Text"] + areas["Chapters"]:
+        die(f"theorems outside Core/Text/Chapters/Consistency/Conditional: {areas['Other']}")
+    counted = sum(areas[name] for name in area_names if name != "Other")
+    if total != counted:
         die("theorem area counts do not add up")
+    if consistency != areas["Consistency"]:
+        die("consistency theorem count does not match the file")
     return {
         "theorems": total,
-        "theoremsByArea": {name: areas[name] for name in ("Core", "Text", "Chapters")},
+        "theoremsByArea": {name: areas[name] for name in area_names if name != "Other"},
+        "consistencyTheorems": consistency,
+        "conditionalTheorems": conditional,
         "theoremsByChapter": {str(key): by_chapter[key] for key in sorted(by_chapter, key=lambda item: (isinstance(item, str), item))},
         "examples": examples,
         "examplesDecideOnDeclaration": examples_line,

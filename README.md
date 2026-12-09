@@ -33,12 +33,14 @@ scripts/check.sh      # 아래 다섯 단계
 |---|---|
 | `source/constitution.txt` | 정리한 원문 |
 | `source/classification.csv` | 조별 분류 (A 증명, B 구조, C 술어) |
-| `source/reclassification.csv` | 재분류 제안 16건과 각 결정·이유 |
+| `source/reclassification.csv` | 재분류 제안과 각 결정·이유. 건수는 요약 페이지가 센다 |
 | `scripts/gen_text.py` | 원문에서 `Text/Data.lean`, `Text/Classification.lean`, `Text/Delegations.lean` 생성 |
 | `scripts/apply_reclass.py` | 채택된 재분류를 분류표에 반영 |
-| `KoreaConstitution/Core/` | 공유 타입: 조문 참조, 분수·정족수, 표결, 날짜·기간, 기관·직위, 위임, 개방적 규범, 기본권, 권한·의무 배분 |
+| `KoreaConstitution/Core/` | 공유 타입: 조문 참조, 분수·정족수, 표결, 날짜·기간, 기관·직위, 위임, 개방적 규범, 기본권, 권한·의무 배분, 조건 증명의 가설 |
 | `KoreaConstitution/Text/` | 조·항·호 원문 데이터(생성)와 점검 정리 |
 | `KoreaConstitution/Chapters/` | 장별 작업 단위 11개 (제4장은 하위 파일 4개) |
+| `KoreaConstitution/Consistency.lean` | 조문 사이 정합: 정족수 위계, 기한, 임명 그래프, 승계, 양립하지 않는 결과 |
+| `KoreaConstitution/Conditional.lean` | 토론 #88–#101의 가설을 장의 개방 규범에 연결한 조건 정리 |
 | `KoreaConstitution/Audit.lean` | 공리 감사 명령 `#audit_axioms` |
 
 공유 어휘(Core)
@@ -48,33 +50,21 @@ scripts/check.sh      # 아래 다섯 단계
 - `Date`, `Span`, `Calendar`, `Within`, `AtLeastAfter`, `NoLaterThanBefore`, `CivilDate`, `Handover`, `Renewal.MayServeAgain`
 - `Delegated α`, `Statute d`: 헌법이 법률에 맡긴 자리와, 그 자리를 채우는 법률 값
 - `OpenNorm`, `Interpretation`: 판정할 수 없는 개방적 문구 (`opaque`)
+- `ProportionalityTest`, `HumanDignityHyp` 등: 토론의 한 읽기를 매개변수로 받는 가설. `Restriction.Permitted`의 기본 정의는 바꾸지 않는다
 
-## 수치 (이 커밋 기준)
+## 수치
 
-| 항목 | 수 |
-|---|---:|
-| 정리(theorem) | 586 (Core 24, Text 16, 장 546) |
-| example (그중 decide 사용) | 130 (109) |
-| `#guard` 문자열 점검 | 25 |
-| 이름 붙은 `OpenNorm` 정의 | 118 |
-| 이름 붙은 `Delegated` 정의 | 104 |
-| 원문 위임 자리 (생성기) | 101 |
-| 위임이 아닌 '법률' 언급 (생성기) | 39 |
-| 공리 감사를 통과한 상수 | 6,495 |
-
-정리·example·정의 수는 소스에서 선언 머리를 센 값입니다(`grep`). 공리 감사 수는 `Audit.lean`이 출력한 값입니다.
-
-장별 정리 수: 제1장 16, 제2장 77, 제3장 88, 제4장 118, 제5장 82, 제6장 24, 제7장 15, 제8장 8, 제9장 38, 제10장 26, 부칙 54.
+정리 수, 영역별 정리 수(Core, Text, 장, 정합, 조건), example, `#guard`, `OpenNorm`, `Delegated`, 위임 자리, 공리 감사를 통과한 상수, 장별 정리 수, A/B/C 조 수는 [요약 페이지](https://kuil09.github.io/korea-constitution-lean/)에 있다. `scripts/stats.py`가 `site/stats.json`에 다시 세고, 페이지는 그 파일만 읽는다. 이 문서에는 그 수를 적지 않는다.
 
 ## 분류
 
-| 분류 | 뜻 | 이전 | 현재 |
-|---|---|---:|---:|
-| A 증명 | 사실관계에 적용하면 판정되는 규칙(수, 기간, 순서, 조건)이 조의 중심이고 그 귀결을 증명 | 29 (22.3%) | 34 (26.2%) |
-| B 구조 | 권한 배분·목록이 중심. 데이터로 적고 대조 정리만 | 65 (50.0%) | 62 (47.7%) |
-| C 술어 | 개방적 문구가 중심. 판정 가능한 부분은 부수적 | 36 (27.7%) | 34 (26.2%) |
+| 분류 | 뜻 |
+|---|---|
+| A 증명 | 사실관계에 적용하면 판정되는 규칙(수, 기간, 순서, 조건)이 조의 중심이고 그 귀결을 증명 |
+| B 구조 | 권한 배분·목록이 중심. 데이터로 적고 대조 정리만 |
+| C 술어 | 개방적 문구가 중심. 판정 가능한 부분은 부수적 |
 
-재분류 제안 16건 가운데 9건을 채택했습니다 (12·13·27·28·71·76 → A, 89 → B, 16·31 → B). 48·84·111·112·114·11·37은 기각했습니다. 조별 이유는 `source/reclassification.csv`에 있습니다.
+이전 분류와 현재 분류의 조 수, 재분류 제안·채택·기각 건수는 요약 페이지가 `source/reclassification.csv`에서 센다. 조별 이유 전문은 그 파일에 있다.
 
 ## 증명된 것 (예)
 
@@ -90,7 +80,7 @@ scripts/check.sh      # 아래 다섯 단계
 
 ## 증명하지 않은 것
 
-- 개방적 문구: '인간으로서의 존엄과 가치', '필요한 경우', '본질적인 내용', '지체없이', '중대한 … 위기' 같은 문구는 `OpenNorm`으로 이름만 붙이고 `opaque`인 `Holds`로 둡니다. 정리는 이 문구가 성립한다는 가정 아래에서만 말합니다. 해석은 `Interpretation` 매개변수로 바깥에서 받아야 합니다.
+- 개방적 문구: '인간으로서의 존엄과 가치', '필요한 경우', '본질적인 내용', '지체없이', '중대한 … 위기' 같은 문구는 `OpenNorm`으로 이름만 붙이고 `opaque`인 `Holds`로 둡니다. 정리는 이 문구가 성립한다는 가정 아래에서만 말합니다. 해석은 `Interpretation` 매개변수로 바깥에서 받아야 합니다. 토론 #88–#101의 후보 읽기는 `Core/Hypotheses.lean`의 구조로 받을 수 있고, 그 구조는 공리가 아닙니다. 어느 후보를 헌법의 뜻으로 고르지는 않습니다.
 - 법률 값: 헌법이 법률에 맡긴 값(의원 정수, 법관 정년, 피선거권 거주 요건 등)은 `Statute` 매개변수입니다. 정리는 "헌법이 건 조건을 지키는 어떤 법률에 대해서도"라는 형태입니다. 실제 법률 조문 값은 예시용 정의와 `example`에서만 쓰고 어떤 정리의 가정도 아닙니다.
   - 예시값: 법원조직법 제45조 ④ 정년 (대법원장·대법관 70세, 그 밖의 법관 65세), 공직선거법 제16조 ① 대통령 피선거권 5년 이상 국내 거주. 둘 다 예시이며 이 프로젝트에서 현행 조문과 대조해 검증한 값이 아닙니다.
 - 기간 계산: 월·년 단위 기간은 `Calendar` 매개변수로 두었고, 민법의 기간 계산(초일 불산입, 말일이 공휴일인 경우 등)은 모델에 없습니다. `Calendar.naive`는 예시에만 씁니다. 일 단위 기간과 경계 포함 여부는 조마다 'Reading'으로 적었습니다.
@@ -115,5 +105,6 @@ scripts/check.sh      # 아래 다섯 단계
 | 제110조 ④ (비상계엄 단심) | "법률이 정한 경우"가 초병·초소·유독음식물공급·포로에만 걸린다 | 여섯 종류 전체에 걸린다 | B가 허용하면 A도 허용 (`art110_B_implies_A`), 갈리는 사례 (`art110_readings_differ`) |
 | 제129조·제130조 (공고와 의결) | 국회는 20일 공고 기간이 끝난 뒤에야 의결한다 | 두 기간의 선후를 헌법이 정하지 않는다 | A에서 의결은 공고일부터 20~60일 (`art129_130_readingA_window`) |
 | 부칙 제2조 ① (시행일 40일 전까지) | 정확히 40일 전 당일도 적법 ("까지"는 그날 포함) | 40일을 넘어야 한다 | B면 A (`addendum2_strict_implies_timely`), 두 읽기가 갈리는 날은 정확히 40일 전 하루뿐 |
+| 제59조와 제76조 (긴급명령과 조세) | 긴급명령을 제59조의 법률로 본다 | 긴급명령은 법률이 아니므로 조세를 정하지 못한다 | 둘 다 적고 모순이라고 증명하지 않는다 (`TaxSetter.Allowed`). 토론 키 `q-tax-emergency` |
 
 그 밖에 한 가지 읽기만 택하고 주석에 'Reading'으로 밝힌 곳이 40곳 남짓 있습니다(경계 포함 여부, 상대다수, 열거의 예시성 등). `grep -rn Reading KoreaConstitution`으로 볼 수 있습니다.
