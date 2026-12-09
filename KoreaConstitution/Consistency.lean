@@ -120,6 +120,7 @@ def rank : AppointNode → Nat
   | .ccJustice | .necMember => 4
   | .ministryHead | .lowerJudge | .ccPresident | .necChair => 5
 
+-- REVIEW: #112
 structure AppointmentEdge where
   src : AppointNode
   dst : AppointNode
@@ -201,6 +202,7 @@ theorem appointment_no_two_cycle (a b : AppointNode) (h : Precedes a b = true)
 
 /-- 재판관 9인 가운데 직무가 정지된 인원과, 남은 재판관의 찬성 수.
     이 구조는 "정지는 재판 의결에도 미친다"는 읽기다. 정지된 재판관도 의결할 수 있다는 읽기는 여기 없다. -/
+-- REVIEW: #111
 structure ImpeachmentBench where
   suspended : Nat
   yes : Nat
@@ -215,6 +217,7 @@ instance (b : ImpeachmentBench) : Decidable b.Reading := by
   unfold ImpeachmentBench.Reading ImpeachmentBench.seated
   infer_instance
 
+-- REVIEW: #111
 theorem four_suspended_justices_cannot_be_removed (b : ImpeachmentBench) (h : b.Reading)
     (hs : 4 ≤ b.suspended) :
     ¬ upholdQuorum.Passes ⟨b.seated, b.seated, b.yes⟩ := by
@@ -241,7 +244,7 @@ theorem impeachment_stages_diverge :
 /-! ## 제59조와 제76조 -/
 
 /-- 긴급명령이 제59조의 "법률"에 들어가는지는 문언이 정하지 않는다. 두 읽기를 적고, 모순이라고 증명하지는 않는다.
-    토론 키는 q-tax-emergency. -/
+    토론 #113. -/
 inductive EmergencyTaxReading | orderCountsAsStatute | orderIsNotStatute
   deriving DecidableEq, Repr
 
