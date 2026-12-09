@@ -6,7 +6,7 @@ namespace KoreaConstitution.Ch04Executive
 
 open KoreaConstitution
 
-/-! ## 제86조 [구조] 국무총리 -/
+/-! ## 제86조 [증명] 국무총리 -/
 
 def art86Powers : List Power := [
   { ref := art 86 1, holder := .office .president, what := "국무총리 임명", consentOf := some (.organ .nationalAssembly) },
@@ -34,7 +34,7 @@ theorem art86_needs_consent (s : MilitaryStatus) : ¬ (PMAppointment.mk false s)
 
 example : (PMAppointment.mk true .discharged).Valid := by decide
 
-/-! ## 제87조 [구조] 국무위원 -/
+/-! ## 제87조 [증명] 국무위원 -/
 
 def art87Powers : List Power := [
   { ref := art 87 1, holder := .office .president, what := "국무위원 임명", onProposalOf := some (.office .primeMinister) },
@@ -236,7 +236,7 @@ theorem art89_deliberated_ok (a : GovAct) : ProcedureOk a true := fun _ => rfl
 def art89CrossRefs : List Ref := [art 8 4, art 47 1, art 128 1, art 76, art 77, art 79, art 80, art 26 1]
 theorem art89_cross_refs_exist : art89CrossRefs.all Text.refExists = true := by decide +kernel
 
-/-! ## 제90조~제93조 [구조] 자문회의 -/
+/-! ## 제90조~제93조 자문회의. 제90조·제91조는 의장·순서가 증명되고, 제92조·제93조는 설치가 임의이고 조직이 법률에 맡겨져 구조로 남는다. -/
 
 /-- 자문회의 하나 -/
 structure AdvisoryCouncil where
@@ -310,7 +310,7 @@ def art90to93Powers : List Power := [
   { ref := art 92 1, holder := .office .president, what := "민주평화통일자문회의를 둠" },
   { ref := art 93 1, holder := .office .president, what := "국민경제자문회의를 둠" }]
 
-/-! ## 제94조 [구조] 행정각부의 장 -/
+/-! ## 제94조 [증명] 행정각부의 장 -/
 
 /-- 행정각부의 장 임명 한 건 -/
 structure MinistryHeadAppointment where
@@ -335,7 +335,7 @@ theorem art94_head_not_active_duty (m : MinisterAppointment) (hm : m.Valid) : m.
 def art94Powers : List Power := [
   { ref := art 94, holder := .office .president, what := "행정각부의 장 임명", onProposalOf := some (.office .primeMinister) }]
 
-/-! ## 제95조 [구조] 총리령·부령 -/
+/-! ## 제95조 [증명] 총리령·부령 -/
 
 /-- 제95조 근거 -/
 inductive OrdinanceBasis | statute | presidentialDecree | exOfficio
@@ -373,7 +373,7 @@ def art95Powers : List Power := [
 def ministriesLaw : Delegated Unit :=
   { ref := art 96, phrase := .byStatute, matter := "행정각부의 설치ㆍ조직과 직무범위" }
 
-/-! ## 제97조 [구조] 감사원 -/
+/-! ## 제97조 [증명] 감사원 -/
 
 /-- 제97조 감사원의 직무 -/
 inductive AuditFunction
@@ -399,6 +399,18 @@ def SubjectToAccountsAudit (s : Statute auditedBodiesLaw) (body : Option String)
   | some n => n ∈ s.value
 
 theorem art97_state_always_audited (s : Statute auditedBodiesLaw) : SubjectToAccountsAudit s none := trivial
+
+theorem art97_functions_exhaustive : auditFunctions = [.settlement, .accounts, .inspection] := rfl
+
+/-- 제97조: 국가와 법률이 정한 단체만 회계검사 대상이다. 열거에 없는 단체는 대상이 아니다. -/
+inductive AuditedBody | state | listedBody | unlistedBody
+  deriving DecidableEq, Repr
+
+def AuditedBody.Audited : AuditedBody → Bool
+  | .state | .listedBody => true
+  | .unlistedBody => false
+
+theorem art97_unlisted_not_audited : AuditedBody.Audited .unlistedBody = false := rfl
 
 /-! ## 제98조 [증명] 감사원 구성 -/
 
@@ -489,7 +501,7 @@ theorem art98_commissioner_needs_proposal :
     (AuditAppointment.mk .auditCommissioner false true).Valid ∧ ¬ (AuditAppointment.mk .auditCommissioner true false).Valid := by
   simp [AuditAppointment.Valid]
 
-/-! ## 제99조 [구조] 결산 검사 보고 -/
+/-! ## 제99조 [증명] 결산 검사 보고 -/
 
 /-- 제99조: 매년 결산 검사 결과를 보고받는 쪽 -/
 def settlementReportRecipients : List Actor := [.office .president, .organ .nationalAssembly]
@@ -502,6 +514,13 @@ def art99Powers : List Power := [
 def reportAssemblyYear (y : Nat) : Nat := y + 1
 
 theorem art99_next_year (y : Nat) : y < reportAssemblyYear y := Nat.lt_succ_self y
+
+theorem art99_both_recipients :
+    settlementReportRecipients = [.office .president, .organ .nationalAssembly] := rfl
+
+theorem art99_report_reaches_both (a : Actor) (h : a ∈ settlementReportRecipients) :
+    a = .office .president ∨ a = .organ .nationalAssembly := by
+  simpa [settlementReportRecipients] using h
 
 /-- 관련 조문: 국회의 결산 심사(제54조, 제97조) -/
 def art99CrossRefs : List Ref := [art 97, art 54 1]

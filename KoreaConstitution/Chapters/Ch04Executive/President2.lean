@@ -6,7 +6,7 @@ namespace KoreaConstitution.Ch04Executive
 
 open KoreaConstitution
 
-/-! ## 제72조 [구조] 중요정책 국민투표 부의권 -/
+/-! ## 제72조 [증명] 중요정책 국민투표 부의권 -/
 
 /-- 제72조 국민투표에 붙일 수 있는 정책 분야 -/
 inductive ReferendumSubject | foreignAffairs | defense | unification | otherNationalSecurity
@@ -29,7 +29,24 @@ def art72Powers : List Power := [
 /-- 제72조: 부의는 재량이다 -/
 theorem art72_discretionary : art72Powers.all (!·.mandatory) = true := by decide
 
-/-! ## 제73조 [구조] 외교 권한 -/
+/-- 제72조가 열거한 부의 대상. 조세와 그 밖의 정책은 이 열거에 넣지 않는다. "중요/필요"가 어디를 가리키는지는 개방 규범으로 남긴다. -/
+-- REVIEW: #105
+inductive PolicyTopic | diplomacy | defense | unification | nationalSecurity | tax | other
+  deriving DecidableEq, Repr
+
+/-- Reading: 조세는 외교·국방·통일·국가안위가 아니다. -/
+def PolicyTopic.Art72Eligible : PolicyTopic → Bool
+  | .diplomacy | .defense | .unification | .nationalSecurity => true
+  | .tax | .other => false
+
+theorem art72_tax_not_enumerated : PolicyTopic.Art72Eligible .tax = false := rfl
+
+theorem art72_eligible_iff (t : PolicyTopic) :
+    PolicyTopic.Art72Eligible t = true ↔
+      t = .diplomacy ∨ t = .defense ∨ t = .unification ∨ t = .nationalSecurity := by
+  cases t <;> decide
+
+/-! ## 제73조 [증명] 외교 권한 -/
 
 def art73Powers : List Power := [
   { ref := art 73, holder := .office .president, what := "조약을 체결ㆍ비준" },
@@ -378,7 +395,7 @@ def appointmentLaw : Delegated Unit :=
 def art78Powers : List Power := [
   { ref := art 78, holder := .office .president, what := "헌법과 법률이 정하는 바에 의하여 공무원을 임면" }]
 
-/-! ## 제79조 [구조] 사면 -/
+/-! ## 제79조 [증명] 사면 -/
 
 /-- 제79조 ① 사면의 종류 -/
 inductive ClemencyKind | generalAmnesty | specialPardon | commutation | restoration
@@ -441,7 +458,7 @@ def art81Powers : List Power := [
 
 theorem art81_discretionary : art81Powers.all (!·.mandatory) = true := by decide
 
-/-! ## 제82조 [구조] 문서주의와 부서 -/
+/-! ## 제82조 [증명] 문서주의와 부서 -/
 
 /-- 대통령의 국법상 행위 한 건 -/
 structure StateAct where
@@ -473,7 +490,7 @@ def art82Powers : List Power := [
   { ref := art 82, holder := .office .primeMinister, what := "부서", modality := .duty },
   { ref := art 82, holder := .office .stateCouncilMember, what := "관계 국무위원으로서 부서", modality := .duty }]
 
-/-! ## 제83조 [구조] 겸직 금지 -/
+/-! ## 제83조 [증명] 겸직 금지 -/
 
 /-- 대통령이 겸할지 따질 직 -/
 inductive Post

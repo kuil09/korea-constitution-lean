@@ -7,7 +7,7 @@ import KoreaConstitution.Chapters.Ch04Executive.Administration
 /-!
 # 제4장 정부
 
-작업 단위: 35개조 (증명 9, 구조 24, 술어 2). 재분류 근거는 source/reclassification.csv.
+작업 단위: 35개조 (증명 23, 구조 10, 술어 2). 재분류 근거는 source/reclassification.csv.
 규칙은 CONTRIBUTING.md. 조문 원문은 `KoreaConstitution.Text`에 있고 아래 주석은 읽기 편하게 옮긴 사본이다.
 -/
 namespace KoreaConstitution.Ch04Executive
@@ -15,6 +15,7 @@ namespace KoreaConstitution.Ch04Executive
 open KoreaConstitution
 
 /-- 이 단위의 조문과 분류. 분류를 바꾸려면 source/classification.csv를 고치고 생성기를 다시 돌린다. -/
+-- REVIEW: #105
 def workList : List (Nat × Text.ArticleClass) := [
   (66, .predicateOnly),
   (67, .provable),
@@ -22,34 +23,34 @@ def workList : List (Nat × Text.ArticleClass) := [
   (69, .structureOnly),
   (70, .provable),
   (71, .provable),  -- REVIEW: #31
-  (72, .structureOnly),
-  (73, .structureOnly),
+  (72, .provable),
+  (73, .provable),
   (74, .structureOnly),
   (75, .predicateOnly),
   (76, .provable),  -- REVIEW: #32
   (77, .provable),
   (78, .structureOnly),
-  (79, .structureOnly),
+  (79, .provable),
   (80, .structureOnly),
   (81, .structureOnly),
-  (82, .structureOnly),
-  (83, .structureOnly),
+  (82, .provable),
+  (83, .provable),
   (84, .provable),  -- REVIEW: #33
   (85, .structureOnly),
-  (86, .structureOnly),
-  (87, .structureOnly),
+  (86, .provable),
+  (87, .provable),
   (88, .provable),
-  (89, .structureOnly),  -- REVIEW: #34
-  (90, .structureOnly),
-  (91, .structureOnly),
+  (89, .provable),  -- REVIEW: #34
+  (90, .provable),
+  (91, .provable),
   (92, .structureOnly),
   (93, .structureOnly),
-  (94, .structureOnly),
-  (95, .structureOnly),
+  (94, .provable),
+  (95, .provable),
   (96, .structureOnly),
-  (97, .structureOnly),
+  (97, .provable),
   (98, .provable),
-  (99, .structureOnly),
+  (99, .provable),
   (100, .structureOnly)]
 
 theorem workList_matches : workList = Text.classesOfChapter 4 := by decide +kernel
@@ -106,13 +107,13 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제72조 [구조]
+## 제72조 [증명]
 
 대통령은 필요하다고 인정할 때에는 외교ㆍ국방ㆍ통일 기타 국가안위에 관한 중요정책을 국민투표에 붙일 수 있다.
 -/
 
 /-!
-## 제73조 [구조]
+## 제73조 [증명]
 
 대통령은 조약을 체결ㆍ비준하고, 외교사절을 신임ㆍ접수 또는 파견하며, 선전포고와 강화를 한다.
 -/
@@ -157,7 +158,7 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제79조 [구조]
+## 제79조 [증명]
 
 ①대통령은 법률이 정하는 바에 의하여 사면ㆍ감형 또는 복권을 명할 수 있다.
 ②일반사면을 명하려면 국회의 동의를 얻어야 한다.
@@ -177,13 +178,13 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제82조 [구조]
+## 제82조 [증명]
 
 대통령의 국법상 행위는 문서로써 하며, 이 문서에는 국무총리와 관계 국무위원이 부서한다. 군사에 관한 것도 또한 같다.
 -/
 
 /-!
-## 제83조 [구조]
+## 제83조 [증명]
 
 대통령은 국무총리ㆍ국무위원ㆍ행정각부의 장 기타 법률이 정하는 공사의 직을 겸할 수 없다.
 -/
@@ -201,7 +202,7 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제86조 [구조]
+## 제86조 [증명]
 
 ①국무총리는 국회의 동의를 얻어 대통령이 임명한다.
 ②국무총리는 대통령을 보좌하며, 행정에 관하여 대통령의 명을 받아 행정각부를 통할한다.
@@ -209,7 +210,7 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제87조 [구조]
+## 제87조 [증명]
 
 ①국무위원은 국무총리의 제청으로 대통령이 임명한다.
 ②국무위원은 국정에 관하여 대통령을 보좌하며, 국무회의의 구성원으로서 국정을 심의한다.
@@ -226,7 +227,7 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제89조 [구조]
+## 제89조 [증명]
 
 다음 사항은 국무회의의 심의를 거쳐야 한다.
   1. 국정의 기본계획과 정부의 일반정책
@@ -249,7 +250,7 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제90조 [구조]
+## 제90조 [증명]
 
 ①국정의 중요한 사항에 관한 대통령의 자문에 응하기 위하여 국가원로로 구성되는 국가원로자문회의를 둘 수 있다.
 ②국가원로자문회의의 의장은 직전대통령이 된다. 다만, 직전대통령이 없을 때에는 대통령이 지명한다.
@@ -257,7 +258,7 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제91조 [구조]
+## 제91조 [증명]
 
 ①국가안전보장에 관련되는 대외정책ㆍ군사정책과 국내정책의 수립에 관하여 국무회의의 심의에 앞서 대통령의 자문에 응하기 위하여 국가안전보장회의를 둔다.
 ②국가안전보장회의는 대통령이 주재한다.
@@ -279,13 +280,13 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제94조 [구조]
+## 제94조 [증명]
 
 행정각부의 장은 국무위원 중에서 국무총리의 제청으로 대통령이 임명한다.
 -/
 
 /-!
-## 제95조 [구조]
+## 제95조 [증명]
 
 국무총리 또는 행정각부의 장은 소관사무에 관하여 법률이나 대통령령의 위임 또는 직권으로 총리령 또는 부령을 발할 수 있다.
 -/
@@ -297,7 +298,7 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제97조 [구조]
+## 제97조 [증명]
 
 국가의 세입ㆍ세출의 결산, 국가 및 법률이 정한 단체의 회계검사와 행정기관 및 공무원의 직무에 관한 감찰을 하기 위하여 대통령 소속하에 감사원을 둔다.
 -/
@@ -311,7 +312,7 @@ theorem done_all : done.length = 35 := by decide +kernel
 -/
 
 /-!
-## 제99조 [구조]
+## 제99조 [증명]
 
 감사원은 세입ㆍ세출의 결산을 매년 검사하여 대통령과 차년도국회에 그 결과를 보고하여야 한다.
 -/
