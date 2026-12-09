@@ -114,6 +114,19 @@
       figure("Delegated", number.format(decl.delegated), "이름이 붙은 정의")
     );
     text("decl-note", "작업 단위 파일 " + number.format(stats.units) + "개. 하위 파일이 있는 장의 정리는 그 파일들을 합친 값이다.");
+    const review = stats.review;
+    const reviewNote = document.getElementById("review-note");
+    if (review && review.openUnreviewed != null) {
+      reviewNote.textContent = "미검토로 열린 검토 이슈 " + number.format(review.openUnreviewed) + "건.";
+      if (review.queryUrl) {
+        const link = document.createElement("a");
+        link.href = review.queryUrl;
+        link.textContent = " 목록";
+        reviewNote.append(link);
+      }
+    } else if (review && review.unavailable) {
+      reviewNote.textContent = "검토 이슈 수는 이 빌드에서 세지 못했다.";
+    }
 
     const gen = stats.generated;
     const genBox = document.getElementById("gen-figures");

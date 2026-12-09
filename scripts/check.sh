@@ -33,6 +33,9 @@ if ! grep -q "Build completed successfully" .lake/check.log; then echo "FAIL: bu
 if ! grep -q "axiom audit ok" .lake/check.log; then echo "FAIL: axiom audit did not report ok"; fail=1; fi
 if grep -q "declaration uses" .lake/check.log; then echo "FAIL: a declaration uses sorry"; fail=1; fi
 
+echo "== 6. REVIEW tags (list only; a tag without an issue number fails)"
+python3 scripts/list_reviews.py || fail=1
+
 if [ "$fail" -ne 0 ]; then echo "CHECK FAILED"; exit 1; fi
 grep "axiom audit ok" .lake/check.log | tail -1
 echo "CHECK OK"

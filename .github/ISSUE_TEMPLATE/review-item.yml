@@ -1,0 +1,65 @@
+name: 검토 항목
+description: 법적 판단이 필요한 해석, 분류, 법률값을 기록합니다.
+title: "[검토] "
+labels:
+  - "상태:미검토"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        헌법 문언을 Lean으로 옮길 때 사람이 판단해야 하는 선택을 적습니다.
+        이 저장소의 증명은 유권해석이 아닙니다. 절차는 `docs/REVIEW.md`에 있습니다.
+        종류 라벨(`검토:…`)과 장 라벨(`장:…`)은 만든 뒤에 붙입니다. 상태 라벨은 한 개만 둡니다.
+  - type: input
+    id: article
+    attributes:
+      label: 조문
+      description: 예. 제49조, 제113조 ①, 부칙 제2조. 여러 조이면 쉼표로 적습니다.
+      placeholder: 제49조
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: 원문 인용
+      description: 판단의 대상이 되는 헌법 문언을 그대로 붙입니다.
+      placeholder: |
+        국회는 헌법 또는 법률에 특별한 규정이 없는 한 재적의원 과반수의 출석과 출석의원 과반수의 찬성으로 의결한다.
+    validations:
+      required: true
+  - type: input
+    id: lean
+    attributes:
+      label: Lean 위치
+      description: 파일 경로와 선언 이름. 줄 번호는 바뀌므로 선언 이름을 적습니다. 코드에는 `-- REVIEW: #이슈번호`를 붙입니다.
+      placeholder: KoreaConstitution/Chapters/Ch03Assembly.lean generalQuorum
+    validations:
+      required: true
+  - type: textarea
+    id: choice
+    attributes:
+      label: 현재 선택/가정
+      description: 코드가 지금 택한 읽기 또는 가정.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: 대안 해석
+      description: 코드가 택하지 않은 읽기. 없으면 "기록된 대안 없음"이라고 적습니다.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 영향
+      description: 이 선택에 기대는 정리 이름.
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: 검토자 질문
+      description: 예 또는 아니오로 답할 수 있는 질문 하나. 어느 조가 문제인지는 댓글에 적습니다.
+    validations:
+      required: true

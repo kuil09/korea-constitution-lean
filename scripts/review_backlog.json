@@ -1,0 +1,2263 @@
+{
+  "issues": [
+    {
+      "key": "on-ch01",
+      "title": "[해석] 제1장 총강 개방적 규범",
+      "labels": [
+        "검토:해석가정",
+        "장:01",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제1장 총강\n\n## 원문 인용\n\n- 제1조 ① 대한민국은 민주공화국이다\n- 제1조 ② 대한민국의 주권은 국민에게 있고\n- 제1조 ② 모든 권력은 국민으로부터 나온다\n- 제3조 대한민국의 영토는 한반도와 그 부속도서로 한다\n- 제4조 대한민국은 통일을 지향하며\n- 제4조 자유민주적 기본질서\n- 제4조 평화적 통일정책을 수립하고 이를 추진한다\n- 제5조 ① 국제평화의 유지에 노력하고\n- 제5조 ① 침략적 전쟁을 부인한다\n- 제5조 ② 국가의 안전보장과 국토방위의 신성한 의무를 수행함을 사명으로 하며\n- 제5조 ② 그 정치적 중립성은 준수된다\n- 제6조 ① 일반적으로 승인된 국제법규\n- 제7조 ① 공무원은 국민전체에 대한 봉사자이며\n- 제7조 ① 국민에 대하여 책임을 진다\n- 제7조 ② 공무원의 신분과 정치적 중립성은\n- 제8조 ② 정당은 그 목적ㆍ조직과 활동이 민주적이어야 하며\n- 제8조 ② 국민의 정치적 의사형성에 참여하는데 필요한 조직을 가져야 한다\n- 제8조 ④ 정당의 목적이나 활동이 민주적 기본질서에 위배될 때에는\n- 제9조 국가는 전통문화의 계승ㆍ발전과 민족문화의 창달에 노력하여야 한다\n\n## Lean 위치\n\n제1장 총강의 선언. 각 선언 위에 `-- REVIEW:` 태그를 붙인다.\n\n| 조 | 선언 | 파일 | 이름 | 원문 조각 |\n|---|---|---|---|---|\n| 제1조 ① | `democraticRepublic` | `KoreaConstitution/Chapters/Ch01General.lean` | 민주공화국 | 대한민국은 민주공화국이다 |\n| 제1조 ② | `popularSovereignty` | `KoreaConstitution/Chapters/Ch01General.lean` | 국민주권 | 대한민국의 주권은 국민에게 있고 |\n| 제1조 ② | `powerFromPeople` | `KoreaConstitution/Chapters/Ch01General.lean` | 모든 권력은 국민으로부터 | 모든 권력은 국민으로부터 나온다 |\n| 제3조 | `territory` | `KoreaConstitution/Chapters/Ch01General.lean` | 영토 | 대한민국의 영토는 한반도와 그 부속도서로 한다 |\n| 제4조 | `unification` | `KoreaConstitution/Chapters/Ch01General.lean` | 통일 지향 | 대한민국은 통일을 지향하며 |\n| 제4조 | `liberalDemocraticOrder` | `KoreaConstitution/Chapters/Ch01General.lean` | 자유민주적 기본질서 | 자유민주적 기본질서 |\n| 제4조 | `peacefulUnificationPolicy` | `KoreaConstitution/Chapters/Ch01General.lean` | 평화적 통일정책 | 평화적 통일정책을 수립하고 이를 추진한다 |\n| 제5조 ① | `internationalPeace` | `KoreaConstitution/Chapters/Ch01General.lean` | 국제평화 유지 노력 | 국제평화의 유지에 노력하고 |\n| 제5조 ① | `aggressiveWarRenounced` | `KoreaConstitution/Chapters/Ch01General.lean` | 침략적 전쟁 부인 | 침략적 전쟁을 부인한다 |\n| 제5조 ② | `armedForcesMission` | `KoreaConstitution/Chapters/Ch01General.lean` | 국군의 사명 | 국가의 안전보장과 국토방위의 신성한 의무를 수행함을 사명으로 하며 |\n| 제5조 ② | `armedForcesNeutrality` | `KoreaConstitution/Chapters/Ch01General.lean` | 국군의 정치적 중립성 | 그 정치적 중립성은 준수된다 |\n| 제6조 ① | `generallyRecognizedIntlLaw` | `KoreaConstitution/Chapters/Ch01General.lean` | 일반적으로 승인된 국제법규 | 일반적으로 승인된 국제법규 |\n| 제7조 ① | `servantOfWholePeople` | `KoreaConstitution/Chapters/Ch01General.lean` | 국민전체에 대한 봉사자 | 공무원은 국민전체에 대한 봉사자이며 |\n| 제7조 ① | `accountableToPeople` | `KoreaConstitution/Chapters/Ch01General.lean` | 국민에 대한 책임 | 국민에 대하여 책임을 진다 |\n| 제7조 ② | `officialNeutrality` | `KoreaConstitution/Chapters/Ch01General.lean` | 공무원의 정치적 중립성 | 공무원의 신분과 정치적 중립성은 |\n| 제8조 ② | `partyInternalDemocracy` | `KoreaConstitution/Chapters/Ch01General.lean` | 정당의 민주성 | 정당은 그 목적ㆍ조직과 활동이 민주적이어야 하며 |\n| 제8조 ② | `partyNecessaryOrganization` | `KoreaConstitution/Chapters/Ch01General.lean` | 정당의 필요한 조직 | 국민의 정치적 의사형성에 참여하는데 필요한 조직을 가져야 한다 |\n| 제8조 ④ | `democraticBasicOrder` | `KoreaConstitution/Chapters/Ch01General.lean` | 민주적 기본질서 | 정당의 목적이나 활동이 민주적 기본질서에 위배될 때에는 |\n| 제9조 | `culturalHeritage` | `KoreaConstitution/Chapters/Ch01General.lean` | 전통문화의 계승·발전과 민족문화의 창달 | 국가는 전통문화의 계승ㆍ발전과 민족문화의 창달에 노력하여야 한다 |\n\n## 현재 선택/가정\n\n아래 문구는 참·거짓을 헌법 문언만으로 정할 수 없다고 보고 `OpenNorm`으로만 이름을 붙였다. `Holds`는 불투명하다.\n\n## 대안 해석\n\n그중 일부를 사실이나 법률 값이 정해지면 판정되는 규칙으로 옮기는 읽기.\n\n## 영향\n\n이 문구의 `Holds`를 가정으로 받는 정리. 성립 자체를 증명하지는 않는다.\n\n## 검토자 질문\n\n아래 표의 문구를 모두 판정할 수 없는 개방적 규범으로 둔 것이 맞습니까? 하나라도 아니면 아니오로 답하고 댓글에 조문과 문구를 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "democraticRepublic"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "popularSovereignty"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "powerFromPeople"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "territory"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "unification"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "liberalDemocraticOrder"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "peacefulUnificationPolicy"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "internationalPeace"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "aggressiveWarRenounced"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "armedForcesMission"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "armedForcesNeutrality"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "generallyRecognizedIntlLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "servantOfWholePeople"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "accountableToPeople"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "officialNeutrality"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "partyInternalDemocracy"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "partyNecessaryOrganization"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "democraticBasicOrder"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "culturalHeritage"
+        }
+      ]
+    },
+    {
+      "key": "on-ch02",
+      "title": "[해석] 제2장 국민의 권리와 의무 개방적 규범",
+      "labels": [
+        "검토:해석가정",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제2장 국민의 권리와 의무\n\n## 원문 인용\n\n- 제10조 개인이 가지는 불가침의 기본적 인권을 확인하고 이를 보장할 의무를 진다\n- 제11조 ① 차별을 받지 아니한다\n- 제11조 ② 사회적 특수계급의 제도는 인정되지 아니하며\n- 제12조 ① 법률과 적법한 절차에 의하지 아니하고는\n- 제12조 ③ 도피 또는 증거인멸의 염려가 있을 때에는\n- 제12조 ⑦ 고문ㆍ폭행ㆍ협박ㆍ구속의 부당한 장기화 또는 기망 기타의 방법에 의하여 자의로 진술된 것이 아니라고 인정될 때\n- 제20조 ② 종교와 정치는 분리된다\n- 제21조 ④ 타인의 명예나 권리 또는 공중도덕이나 사회윤리를 침해하여서는 아니된다\n- 제23조 ② 재산권의 행사는 공공복리에 적합하도록 하여야 한다\n- 제23조 ③ 공공필요에 의한 재산권의 수용ㆍ사용 또는 제한\n- 제23조 ③ 정당한 보상을 지급하여야 한다\n- 제27조 ③ 상당한 이유가 없는 한\n- 제28조 국가에 정당한 보상을 청구할 수 있다\n- 제31조 ① 능력에 따라 균등하게\n- 제31조 ④ 교육의 자주성ㆍ전문성ㆍ정치적 중립성 및 대학의 자율성은\n- 제31조 ⑤ 국가는 평생교육을 진흥하여야 한다\n- 제32조 ① 근로자의 고용의 증진과 적정임금의 보장에 노력하여야 하며\n- 제32조 ② 민주주의원칙에 따라\n- 제32조 ③ 근로조건의 기준은 인간의 존엄성을 보장하도록\n- 제32조 ④ 여자의 근로는 특별한 보호를 받으며, 고용ㆍ임금 및 근로조건에 있어서 부당한 차별을 받지 아니한다\n- 제32조 ⑤ 연소자의 근로는 특별한 보호를 받는다\n- 제34조 ② 사회보장ㆍ사회복지의 증진에 노력할 의무를 진다\n- 제34조 ③ 여자의 복지와 권익의 향상을 위하여 노력하여야 한다\n- 제34조 ④ 노인과 청소년의 복지향상을 위한 정책을 실시할 의무를 진다\n- 제34조 ⑥ 재해를 예방하고 그 위험으로부터 국민을 보호하기 위하여 노력하여야 한다\n- 제35조 ① 국가와 국민은 환경보전을 위하여 노력하여야 한다\n- 제35조 ③ 모든 국민이 쾌적한 주거생활을 할 수 있도록 노력하여야 한다\n- 제36조 ① 혼인과 가족생활은 개인의 존엄과 양성의 평등을 기초로 성립되고 유지되어야 하며\n- 제36조 ② 국가는 모성의 보호를 위하여 노력하여야 한다\n- 제10조 모든 국민은 인간으로서의 존엄과 가치를 가지며\n- 제37조 ② 국가안전보장ㆍ질서유지 또는 공공복리를 위하여 필요한 경우에 한하여\n- 제37조 ② 제한하는 경우에도 자유와 권리의 본질적인 내용을 침해할 수 없다\n\n## Lean 위치\n\n제2장 국민의 권리와 의무의 선언. 각 선언 위에 `-- REVIEW:` 태그를 붙인다.\n\n| 조 | 선언 | 파일 | 이름 | 원문 조각 |\n|---|---|---|---|---|\n| 제10조 | `inviolableHumanRights` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 불가침의 기본적 인권 | 개인이 가지는 불가침의 기본적 인권을 확인하고 이를 보장할 의무를 진다 |\n| 제11조 ① | `discrimination` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 차별 | 차별을 받지 아니한다 |\n| 제11조 ② | `specialSocialClass` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 사회적 특수계급 | 사회적 특수계급의 제도는 인정되지 아니하며 |\n| 제12조 ① | `dueProcess` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 적법한 절차 | 법률과 적법한 절차에 의하지 아니하고는 |\n| 제12조 ③ | `fleeOrDestroyRisk` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 도피 또는 증거인멸의 염려 | 도피 또는 증거인멸의 염려가 있을 때에는 |\n| 제12조 ⑦ | `involuntaryConfession` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 자의로 진술된 것이 아님 | 고문ㆍ폭행ㆍ협박ㆍ구속의 부당한 장기화 또는 기망 기타의 방법에 의하여 자의로 진술된 것이 아니라고 인정될 때 |\n| 제20조 ② | `churchStateSeparation` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 정교분리 | 종교와 정치는 분리된다 |\n| 제21조 ④ | `speechLimits` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 언론·출판의 한계 | 타인의 명예나 권리 또는 공중도덕이나 사회윤리를 침해하여서는 아니된다 |\n| 제23조 ② | `propertySocialBond` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 재산권 행사의 공공복리 적합성 | 재산권의 행사는 공공복리에 적합하도록 하여야 한다 |\n| 제23조 ③ | `publicNecessity` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 공공필요 | 공공필요에 의한 재산권의 수용ㆍ사용 또는 제한 |\n| 제23조 ③ | `justCompensation` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 정당한 보상 | 정당한 보상을 지급하여야 한다 |\n| 제27조 ③ | `publicTrialException` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 상당한 이유 | 상당한 이유가 없는 한 |\n| 제28조 | `criminalJustCompensation` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 형사보상의 정당한 보상 | 국가에 정당한 보상을 청구할 수 있다 |\n| 제31조 ① | `equalEducation` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 능력에 따른 균등한 교육 | 능력에 따라 균등하게 |\n| 제31조 ④ | `educationAutonomy` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 교육의 자주성·전문성·정치적 중립성 및 대학의 자율성 | 교육의 자주성ㆍ전문성ㆍ정치적 중립성 및 대학의 자율성은 |\n| 제31조 ⑤ | `lifelongEducation` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 평생교육 진흥 | 국가는 평생교육을 진흥하여야 한다 |\n| 제32조 ① | `employmentPromotion` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 고용 증진과 적정임금 보장 노력 | 근로자의 고용의 증진과 적정임금의 보장에 노력하여야 하며 |\n| 제32조 ② | `democraticPrinciple` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 민주주의원칙 | 민주주의원칙에 따라 |\n| 제32조 ③ | `laborDignity` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 인간의 존엄성을 보장하는 근로조건 | 근로조건의 기준은 인간의 존엄성을 보장하도록 |\n| 제32조 ④ | `womenWorkProtection` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 여자 근로의 보호와 차별 금지 | 여자의 근로는 특별한 보호를 받으며, 고용ㆍ임금 및 근로조건에 있어서 부당한 차별을 받지 아니한다 |\n| 제32조 ⑤ | `minorWorkProtection` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 연소자 근로의 보호 | 연소자의 근로는 특별한 보호를 받는다 |\n| 제34조 ② | `socialSecurity` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 사회보장·사회복지 증진 | 사회보장ㆍ사회복지의 증진에 노력할 의무를 진다 |\n| 제34조 ③ | `womenWelfare` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 여자의 복지와 권익 향상 | 여자의 복지와 권익의 향상을 위하여 노력하여야 한다 |\n| 제34조 ④ | `elderlyYouthWelfare` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 노인과 청소년의 복지향상 정책 | 노인과 청소년의 복지향상을 위한 정책을 실시할 의무를 진다 |\n| 제34조 ⑥ | `disasterPrevention` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 재해 예방 | 재해를 예방하고 그 위험으로부터 국민을 보호하기 위하여 노력하여야 한다 |\n| 제35조 ① | `environmentalConservation` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 환경보전 노력 | 국가와 국민은 환경보전을 위하여 노력하여야 한다 |\n| 제35조 ③ | `housing` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 쾌적한 주거생활 | 모든 국민이 쾌적한 주거생활을 할 수 있도록 노력하여야 한다 |\n| 제36조 ① | `marriageFamily` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 개인의 존엄과 양성의 평등에 기초한 혼인과 가족생활 | 혼인과 가족생활은 개인의 존엄과 양성의 평등을 기초로 성립되고 유지되어야 하며 |\n| 제36조 ② | `maternityProtection` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 모성 보호 | 국가는 모성의 보호를 위하여 노력하여야 한다 |\n| 제10조 | `dignity` | `KoreaConstitution/Core/OpenTexture.lean` | 인간의 존엄과 가치 | 모든 국민은 인간으로서의 존엄과 가치를 가지며 |\n| 제37조 ② | `necessity` | `KoreaConstitution/Core/OpenTexture.lean` | 필요한 경우에 한하여 | 국가안전보장ㆍ질서유지 또는 공공복리를 위하여 필요한 경우에 한하여 |\n| 제37조 ② | `essenceIntact` | `KoreaConstitution/Core/OpenTexture.lean` | 본질적인 내용을 침해하지 아니함 | 제한하는 경우에도 자유와 권리의 본질적인 내용을 침해할 수 없다 |\n\n## 현재 선택/가정\n\n아래 문구는 참·거짓을 헌법 문언만으로 정할 수 없다고 보고 `OpenNorm`으로만 이름을 붙였다. `Holds`는 불투명하다.\n\n## 대안 해석\n\n그중 일부를 사실이나 법률 값이 정해지면 판정되는 규칙으로 옮기는 읽기.\n\n## 영향\n\n이 문구의 `Holds`를 가정으로 받는 정리. 성립 자체를 증명하지는 않는다.\n\n## 검토자 질문\n\n아래 표의 문구를 모두 판정할 수 없는 개방적 규범으로 둔 것이 맞습니까? 하나라도 아니면 아니오로 답하고 댓글에 조문과 문구를 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "inviolableHumanRights"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "discrimination"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "specialSocialClass"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "dueProcess"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "fleeOrDestroyRisk"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "involuntaryConfession"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "churchStateSeparation"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "speechLimits"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "propertySocialBond"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "publicNecessity"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "justCompensation"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "publicTrialException"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "criminalJustCompensation"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "equalEducation"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "educationAutonomy"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "lifelongEducation"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "employmentPromotion"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "democraticPrinciple"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "laborDignity"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "womenWorkProtection"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "minorWorkProtection"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "socialSecurity"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "womenWelfare"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "elderlyYouthWelfare"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "disasterPrevention"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "environmentalConservation"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "housing"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "marriageFamily"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "maternityProtection"
+        },
+        {
+          "file": "KoreaConstitution/Core/OpenTexture.lean",
+          "decl": "dignity"
+        },
+        {
+          "file": "KoreaConstitution/Core/OpenTexture.lean",
+          "decl": "necessity"
+        },
+        {
+          "file": "KoreaConstitution/Core/OpenTexture.lean",
+          "decl": "essenceIntact"
+        }
+      ]
+    },
+    {
+      "key": "on-ch03",
+      "title": "[해석] 제3장 국회 개방적 규범",
+      "labels": [
+        "검토:해석가정",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제3장 국회\n\n## 원문 인용\n\n- 제46조 ① 국회의원은 청렴의 의무가 있다\n- 제46조 ② 국가이익을 우선하여 양심에 따라 직무를 행한다\n- 제46조 ③ 그 지위를 남용하여\n- 제50조 ① 의장이 국가의 안전보장을 위하여 필요하다고 인정할 때\n- 제60조 ① 중요한 국제조직에 관한 조약\n- 제60조 ① 국가나 국민에게 중대한 재정적 부담을 지우는 조약\n- 제65조 ① 그 직무집행에 있어서 헌법이나 법률을 위배한 때\n\n## Lean 위치\n\n제3장 국회의 선언. 각 선언 위에 `-- REVIEW:` 태그를 붙인다.\n\n| 조 | 선언 | 파일 | 이름 | 원문 조각 |\n|---|---|---|---|---|\n| 제46조 ① | `integrity` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 청렴의 의무 | 국회의원은 청렴의 의무가 있다 |\n| 제46조 ② | `nationalInterest` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 국가이익 우선과 양심 | 국가이익을 우선하여 양심에 따라 직무를 행한다 |\n| 제46조 ③ | `positionAbuse` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 지위 남용 | 그 지위를 남용하여 |\n| 제50조 ① | `securityFinding` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 의장의 안전보장상 필요 인정 | 의장이 국가의 안전보장을 위하여 필요하다고 인정할 때 |\n| 제60조 ① | `importantOrg` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 중요한 국제조직 | 중요한 국제조직에 관한 조약 |\n| 제60조 ① | `majorBurden` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 중대한 재정적 부담 | 국가나 국민에게 중대한 재정적 부담을 지우는 조약 |\n| 제65조 ① | `dutyViolation` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 직무집행상 헌법·법률 위배 | 그 직무집행에 있어서 헌법이나 법률을 위배한 때 |\n\n## 현재 선택/가정\n\n아래 문구는 참·거짓을 헌법 문언만으로 정할 수 없다고 보고 `OpenNorm`으로만 이름을 붙였다. `Holds`는 불투명하다.\n\n## 대안 해석\n\n그중 일부를 사실이나 법률 값이 정해지면 판정되는 규칙으로 옮기는 읽기.\n\n## 영향\n\n이 문구의 `Holds`를 가정으로 받는 정리. 성립 자체를 증명하지는 않는다.\n\n## 검토자 질문\n\n아래 표의 문구를 모두 판정할 수 없는 개방적 규범으로 둔 것이 맞습니까? 하나라도 아니면 아니오로 답하고 댓글에 조문과 문구를 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "integrity"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "nationalInterest"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "positionAbuse"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "securityFinding"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "importantOrg"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "majorBurden"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "dutyViolation"
+        }
+      ]
+    },
+    {
+      "key": "on-ch04",
+      "title": "[해석] 제4장 정부 개방적 규범",
+      "labels": [
+        "검토:해석가정",
+        "장:04",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제4장 정부\n\n## 원문 인용\n\n- 제66조 ① 대통령은 국가의 원수이며\n- 제66조 ① 외국에 대하여 국가를 대표한다\n- 제66조 ② 국가의 독립ㆍ영토의 보전ㆍ국가의 계속성과 헌법을 수호할 책무를 진다\n- 제66조 ③ 조국의 평화적 통일을 위한 성실한 의무를 진다\n- 제66조 ④ 행정권은 대통령을 수반으로 하는 정부에 속한다\n- 제72조 필요하다고 인정할 때에는\n- 제72조 외교ㆍ국방ㆍ통일 기타 국가안위에 관한 중요정책\n- 제75조 법률에서 구체적으로 범위를 정하여 위임받은 사항\n- 제75조 법률을 집행하기 위하여 필요한 사항\n- 제76조 ① 국가의 안전보장 또는 공공의 안녕질서를 유지하기 위하여 긴급한 조치가 필요하고\n- 제76조 ① 국회의 집회를 기다릴 여유가 없을 때에 한하여\n- 제76조 ① 최소한으로 필요한 재정ㆍ경제상의 처분\n- 제76조 ② 국가를 보위하기 위하여 긴급한 조치가 필요하고\n- 제76조 ② 국회의 집회가 불가능한 때에 한하여\n- 제77조 ① 병력으로써 군사상의 필요에 응하거나 공공의 안녕질서를 유지할 필요가 있을 때\n\n## Lean 위치\n\n제4장 정부의 선언. 각 선언 위에 `-- REVIEW:` 태그를 붙인다.\n\n| 조 | 선언 | 파일 | 이름 | 원문 조각 |\n|---|---|---|---|---|\n| 제66조 ① | `headOfState` | `KoreaConstitution/Chapters/Ch04Executive/President1.lean` | 국가의 원수 | 대통령은 국가의 원수이며 |\n| 제66조 ① | `representsState` | `KoreaConstitution/Chapters/Ch04Executive/President1.lean` | 외국에 대하여 국가를 대표 | 외국에 대하여 국가를 대표한다 |\n| 제66조 ② | `guardianDuty` | `KoreaConstitution/Chapters/Ch04Executive/President1.lean` | 국가의 독립ㆍ영토의 보전ㆍ국가의 계속성과 헌법을 수호할 책무 | 국가의 독립ㆍ영토의 보전ㆍ국가의 계속성과 헌법을 수호할 책무를 진다 |\n| 제66조 ③ | `unificationDuty` | `KoreaConstitution/Chapters/Ch04Executive/President1.lean` | 평화적 통일을 위한 성실한 의무 | 조국의 평화적 통일을 위한 성실한 의무를 진다 |\n| 제66조 ④ | `executivePowerNorm` | `KoreaConstitution/Chapters/Ch04Executive/President1.lean` | 행정권 | 행정권은 대통령을 수반으로 하는 정부에 속한다 |\n| 제72조 | `referendumNecessity` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 필요하다고 인정할 때 | 필요하다고 인정할 때에는 |\n| 제72조 | `nationalSecurityPolicy` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 국가안위에 관한 중요정책 | 외교ㆍ국방ㆍ통일 기타 국가안위에 관한 중요정책 |\n| 제75조 | `specificDelegation` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 구체적으로 범위를 정하여 위임 | 법률에서 구체적으로 범위를 정하여 위임받은 사항 |\n| 제75조 | `executionNecessity` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 법률을 집행하기 위하여 필요한 사항 | 법률을 집행하기 위하여 필요한 사항 |\n| 제76조 ① | `urgentNeed1` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 긴급한 조치가 필요 | 국가의 안전보장 또는 공공의 안녕질서를 유지하기 위하여 긴급한 조치가 필요하고 |\n| 제76조 ① | `noTimeToConvene` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 국회의 집회를 기다릴 여유가 없을 때 | 국회의 집회를 기다릴 여유가 없을 때에 한하여 |\n| 제76조 ① | `minimalMeasure` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 최소한으로 필요한 | 최소한으로 필요한 재정ㆍ경제상의 처분 |\n| 제76조 ② | `urgentNeed2` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 국가를 보위하기 위하여 긴급한 조치가 필요 | 국가를 보위하기 위하여 긴급한 조치가 필요하고 |\n| 제76조 ② | `assemblyCannotConvene` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 국회의 집회가 불가능한 때 | 국회의 집회가 불가능한 때에 한하여 |\n| 제77조 ① | `militaryNecessity` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 병력으로써 군사상의 필요에 응하거나 공공의 안녕질서를 유지할 필요 | 병력으로써 군사상의 필요에 응하거나 공공의 안녕질서를 유지할 필요가 있을 때 |\n\n## 현재 선택/가정\n\n아래 문구는 참·거짓을 헌법 문언만으로 정할 수 없다고 보고 `OpenNorm`으로만 이름을 붙였다. `Holds`는 불투명하다.\n\n## 대안 해석\n\n그중 일부를 사실이나 법률 값이 정해지면 판정되는 규칙으로 옮기는 읽기.\n\n## 영향\n\n이 문구의 `Holds`를 가정으로 받는 정리. 성립 자체를 증명하지는 않는다.\n\n## 검토자 질문\n\n아래 표의 문구를 모두 판정할 수 없는 개방적 규범으로 둔 것이 맞습니까? 하나라도 아니면 아니오로 답하고 댓글에 조문과 문구를 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President1.lean",
+          "decl": "headOfState"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President1.lean",
+          "decl": "representsState"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President1.lean",
+          "decl": "guardianDuty"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President1.lean",
+          "decl": "unificationDuty"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President1.lean",
+          "decl": "executivePowerNorm"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "referendumNecessity"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "nationalSecurityPolicy"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "specificDelegation"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "executionNecessity"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "urgentNeed1"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "noTimeToConvene"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "minimalMeasure"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "urgentNeed2"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "assemblyCannotConvene"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "militaryNecessity"
+        }
+      ]
+    },
+    {
+      "key": "on-ch05",
+      "title": "[해석] 제5장 법원 개방적 규범",
+      "labels": [
+        "검토:해석가정",
+        "장:05",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제5장 법원\n\n## 원문 인용\n\n- 제103조 헌법과 법률에 의하여\n- 제103조 그 양심에 따라\n- 제103조 독립하여\n- 제109조 국가의 안전보장\n- 제109조 안녕질서를 방해\n- 제109조 선량한 풍속을 해할 염려\n\n## Lean 위치\n\n제5장 법원의 선언. 각 선언 위에 `-- REVIEW:` 태그를 붙인다.\n\n| 조 | 선언 | 파일 | 이름 | 원문 조각 |\n|---|---|---|---|---|\n| 제103조 | `lawBound` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 헌법과 법률에 의한 심판 | 헌법과 법률에 의하여 |\n| 제103조 | `conscience` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 양심에 따른 심판 | 그 양심에 따라 |\n| 제103조 | `independence` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 독립한 심판 | 독립하여 |\n| 제109조 | `nationalSecurityNorm` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 국가의 안전보장을 방해할 염려 | 국가의 안전보장 |\n| 제109조 | `publicOrderNorm` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 안녕질서를 방해할 염려 | 안녕질서를 방해 |\n| 제109조 | `publicMoralsNorm` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 선량한 풍속을 해할 염려 | 선량한 풍속을 해할 염려 |\n\n## 현재 선택/가정\n\n아래 문구는 참·거짓을 헌법 문언만으로 정할 수 없다고 보고 `OpenNorm`으로만 이름을 붙였다. `Holds`는 불투명하다.\n\n## 대안 해석\n\n그중 일부를 사실이나 법률 값이 정해지면 판정되는 규칙으로 옮기는 읽기.\n\n## 영향\n\n이 문구의 `Holds`를 가정으로 받는 정리. 성립 자체를 증명하지는 않는다.\n\n## 검토자 질문\n\n아래 표의 문구를 모두 판정할 수 없는 개방적 규범으로 둔 것이 맞습니까? 하나라도 아니면 아니오로 답하고 댓글에 조문과 문구를 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "lawBound"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "conscience"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "independence"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "nationalSecurityNorm"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "publicOrderNorm"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "publicMoralsNorm"
+        }
+      ]
+    },
+    {
+      "key": "on-ch06",
+      "title": "[해석] 제6장 헌법재판소 개방적 규범",
+      "labels": [
+        "검토:해석가정",
+        "장:06",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제6장 헌법재판소\n\n## 원문 인용\n\n- 제112조 ② 정당에 가입하거나 정치에 관여할 수 없다\n\n## Lean 위치\n\n제6장 헌법재판소의 선언. 각 선언 위에 `-- REVIEW:` 태그를 붙인다.\n\n| 조 | 선언 | 파일 | 이름 | 원문 조각 |\n|---|---|---|---|---|\n| 제112조 ② | `politicalInvolvement` | `KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean` | 정치 관여 금지 | 정당에 가입하거나 정치에 관여할 수 없다 |\n\n## 현재 선택/가정\n\n아래 문구는 참·거짓을 헌법 문언만으로 정할 수 없다고 보고 `OpenNorm`으로만 이름을 붙였다. `Holds`는 불투명하다.\n\n## 대안 해석\n\n그중 일부를 사실이나 법률 값이 정해지면 판정되는 규칙으로 옮기는 읽기.\n\n## 영향\n\n이 문구의 `Holds`를 가정으로 받는 정리. 성립 자체를 증명하지는 않는다.\n\n## 검토자 질문\n\n아래 표의 문구를 모두 판정할 수 없는 개방적 규범으로 둔 것이 맞습니까? 하나라도 아니면 아니오로 답하고 댓글에 조문과 문구를 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "decl": "politicalInvolvement"
+        }
+      ]
+    },
+    {
+      "key": "on-ch07",
+      "title": "[해석] 제7장 선거관리 개방적 규범",
+      "labels": [
+        "검토:해석가정",
+        "장:07",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제7장 선거관리\n\n## 원문 인용\n\n- 제114조 ① 선거와 국민투표의 공정한 관리\n- 제114조 ④ 위원은 정당에 가입하거나 정치에 관여할 수 없다\n- 제116조 ① 균등한 기회가 보장되어야 한다\n\n## Lean 위치\n\n제7장 선거관리의 선언. 각 선언 위에 `-- REVIEW:` 태그를 붙인다.\n\n| 조 | 선언 | 파일 | 이름 | 원문 조각 |\n|---|---|---|---|---|\n| 제114조 ① | `fairManagement` | `KoreaConstitution/Chapters/Ch07Elections.lean` | 공정한 관리 | 선거와 국민투표의 공정한 관리 |\n| 제114조 ④ | `politicalInvolvement` | `KoreaConstitution/Chapters/Ch07Elections.lean` | 정치 관여 금지 | 위원은 정당에 가입하거나 정치에 관여할 수 없다 |\n| 제116조 ① | `equalOpportunity` | `KoreaConstitution/Chapters/Ch07Elections.lean` | 선거운동의 균등한 기회 | 균등한 기회가 보장되어야 한다 |\n\n## 현재 선택/가정\n\n아래 문구는 참·거짓을 헌법 문언만으로 정할 수 없다고 보고 `OpenNorm`으로만 이름을 붙였다. `Holds`는 불투명하다.\n\n## 대안 해석\n\n그중 일부를 사실이나 법률 값이 정해지면 판정되는 규칙으로 옮기는 읽기.\n\n## 영향\n\n이 문구의 `Holds`를 가정으로 받는 정리. 성립 자체를 증명하지는 않는다.\n\n## 검토자 질문\n\n아래 표의 문구를 모두 판정할 수 없는 개방적 규범으로 둔 것이 맞습니까? 하나라도 아니면 아니오로 답하고 댓글에 조문과 문구를 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch07Elections.lean",
+          "decl": "fairManagement"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch07Elections.lean",
+          "decl": "politicalInvolvement"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch07Elections.lean",
+          "decl": "equalOpportunity"
+        }
+      ]
+    },
+    {
+      "key": "on-ch08",
+      "title": "[해석] 제8장 지방자치 개방적 규범",
+      "labels": [
+        "검토:해석가정",
+        "장:08",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제8장 지방자치\n\n## 원문 인용\n\n- 제117조 ① 주민의 복리에 관한 사무를 처리하고\n\n## Lean 위치\n\n제8장 지방자치의 선언. 각 선언 위에 `-- REVIEW:` 태그를 붙인다.\n\n| 조 | 선언 | 파일 | 이름 | 원문 조각 |\n|---|---|---|---|---|\n| 제117조 ① | `residentWelfare` | `KoreaConstitution/Chapters/Ch08LocalAutonomy.lean` | 주민의 복리에 관한 사무 | 주민의 복리에 관한 사무를 처리하고 |\n\n## 현재 선택/가정\n\n아래 문구는 참·거짓을 헌법 문언만으로 정할 수 없다고 보고 `OpenNorm`으로만 이름을 붙였다. `Holds`는 불투명하다.\n\n## 대안 해석\n\n그중 일부를 사실이나 법률 값이 정해지면 판정되는 규칙으로 옮기는 읽기.\n\n## 영향\n\n이 문구의 `Holds`를 가정으로 받는 정리. 성립 자체를 증명하지는 않는다.\n\n## 검토자 질문\n\n아래 표의 문구를 모두 판정할 수 없는 개방적 규범으로 둔 것이 맞습니까? 하나라도 아니면 아니오로 답하고 댓글에 조문과 문구를 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch08LocalAutonomy.lean",
+          "decl": "residentWelfare"
+        }
+      ]
+    },
+    {
+      "key": "on-ch09",
+      "title": "[해석] 제9장 경제 개방적 규범",
+      "labels": [
+        "검토:해석가정",
+        "장:09",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제9장 경제\n\n## 원문 인용\n\n- 제119조 ① 개인과 기업의 경제상의 자유와 창의를 존중함을 기본으로 한다\n- 제120조 ① 중요한 지하자원\n- 제120조 ① 경제상 이용할 수 있는 자연력\n- 제120조 ② 국가의 보호를 받으며\n- 제120조 ② 균형있는 개발과 이용\n- 제120조 ② 필요한 계획을 수립한다\n- 제121조 ① 경자유전의 원칙이 달성될 수 있도록 노력하여야\n- 제121조 ② 농업생산성의 제고\n- 제121조 ② 농지의 합리적인 이용\n- 제121조 ② 불가피한 사정\n- 제122조 효율적이고 균형있는 이용ㆍ개발과 보전\n- 제122조 필요한 제한과 의무\n- 제122조 생산 및 생활의 기반이 되는 국토\n- 제123조 ① 농ㆍ어촌종합개발과 그 지원등 필요한 계획을 수립ㆍ시행하여야 한다\n- 제123조 ② 지역간의 균형있는 발전을 위하여 지역경제를 육성할 의무를 진다\n- 제123조 ③ 중소기업을 보호ㆍ육성하여야 한다\n- 제123조 ④ 농수산물의 수급균형과 유통구조의 개선에 노력하여\n- 제123조 ④ 가격안정을 도모함으로써\n- 제123조 ⑤ 자조조직을 육성하여야 하며, 그 자율적 활동과 발전을 보장한다\n- 제124조 건전한 소비행위를 계도\n- 제124조 생산품의 품질향상을 촉구\n- 제125조 대외무역을 육성\n- 제126조 국방상 또는 국민경제상 긴절한 필요로 인하여\n- 제127조 ① 과학기술의 혁신과 정보 및 인력의 개발을 통하여 국민경제의 발전에 노력하여야 한다\n- 제127조 ② 국가표준제도를 확립한다\n- 제127조 ③ 필요한 자문기구를 둘 수 있다\n\n## Lean 위치\n\n제9장 경제의 선언. 각 선언 위에 `-- REVIEW:` 태그를 붙인다.\n\n| 조 | 선언 | 파일 | 이름 | 원문 조각 |\n|---|---|---|---|---|\n| 제119조 ① | `economicOrderBasis` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 경제상의 자유와 창의 존중 | 개인과 기업의 경제상의 자유와 창의를 존중함을 기본으로 한다 |\n| 제120조 ① | `importantResource` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 중요한 지하자원 | 중요한 지하자원 |\n| 제120조 ① | `usableNaturalForce` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 경제상 이용할 수 있는 자연력 | 경제상 이용할 수 있는 자연력 |\n| 제120조 ② | `protectedByState` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 국가의 보호 | 국가의 보호를 받으며 |\n| 제120조 ② | `balancedDevelopment` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 균형있는 개발과 이용 | 균형있는 개발과 이용 |\n| 제120조 ② | `necessaryPlan` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 필요한 계획 | 필요한 계획을 수립한다 |\n| 제121조 ① | `landToTiller` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 경자유전의 원칙 | 경자유전의 원칙이 달성될 수 있도록 노력하여야 |\n| 제121조 ② | `productivityGoal` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 농업생산성의 제고 | 농업생산성의 제고 |\n| 제121조 ② | `rationalFarmlandUse` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 농지의 합리적인 이용 | 농지의 합리적인 이용 |\n| 제121조 ② | `unavoidableCircumstance` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 불가피한 사정 | 불가피한 사정 |\n| 제122조 | `landUsePurpose` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 국토의 효율적이고 균형있는 이용ㆍ개발과 보전 | 효율적이고 균형있는 이용ㆍ개발과 보전 |\n| 제122조 | `landUseNecessity` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 필요한 제한과 의무 | 필요한 제한과 의무 |\n| 제122조 | `landIsBasis` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 생산 및 생활의 기반이 되는 국토 | 생산 및 생활의 기반이 되는 국토 |\n| 제123조 ① | `ruralDevelopmentPlan` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 농ㆍ어촌종합개발과 그 지원등 필요한 계획 | 농ㆍ어촌종합개발과 그 지원등 필요한 계획을 수립ㆍ시행하여야 한다 |\n| 제123조 ② | `regionalBalance` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 지역간의 균형있는 발전 | 지역간의 균형있는 발전을 위하여 지역경제를 육성할 의무를 진다 |\n| 제123조 ③ | `smeProtection` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 중소기업의 보호ㆍ육성 | 중소기업을 보호ㆍ육성하여야 한다 |\n| 제123조 ④ | `supplyBalance` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 수급균형과 유통구조의 개선 | 농수산물의 수급균형과 유통구조의 개선에 노력하여 |\n| 제123조 ④ | `priceStability` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 가격안정 | 가격안정을 도모함으로써 |\n| 제123조 ⑤ | `selfHelpOrganizations` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 자조조직의 육성과 자율적 활동 보장 | 자조조직을 육성하여야 하며, 그 자율적 활동과 발전을 보장한다 |\n| 제124조 | `wholesomeConsumption` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 건전한 소비행위의 계도 | 건전한 소비행위를 계도 |\n| 제124조 | `productQuality` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 생산품의 품질향상 촉구 | 생산품의 품질향상을 촉구 |\n| 제125조 | `foreignTradeFostering` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 대외무역의 육성 | 대외무역을 육성 |\n| 제126조 | `pressingNeed` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 국방상 또는 국민경제상 긴절한 필요 | 국방상 또는 국민경제상 긴절한 필요로 인하여 |\n| 제127조 ① | `scienceTechInnovation` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 과학기술의 혁신과 정보 및 인력의 개발 | 과학기술의 혁신과 정보 및 인력의 개발을 통하여 국민경제의 발전에 노력하여야 한다 |\n| 제127조 ② | `nationalStandards` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 국가표준제도의 확립 | 국가표준제도를 확립한다 |\n| 제127조 ③ | `necessaryAdvisoryBody` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 필요한 자문기구 | 필요한 자문기구를 둘 수 있다 |\n\n## 현재 선택/가정\n\n아래 문구는 참·거짓을 헌법 문언만으로 정할 수 없다고 보고 `OpenNorm`으로만 이름을 붙였다. `Holds`는 불투명하다.\n\n## 대안 해석\n\n그중 일부를 사실이나 법률 값이 정해지면 판정되는 규칙으로 옮기는 읽기.\n\n## 영향\n\n이 문구의 `Holds`를 가정으로 받는 정리. 성립 자체를 증명하지는 않는다.\n\n## 검토자 질문\n\n아래 표의 문구를 모두 판정할 수 없는 개방적 규범으로 둔 것이 맞습니까? 하나라도 아니면 아니오로 답하고 댓글에 조문과 문구를 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "economicOrderBasis"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "importantResource"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "usableNaturalForce"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "protectedByState"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "balancedDevelopment"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "necessaryPlan"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "landToTiller"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "productivityGoal"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "rationalFarmlandUse"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "unavoidableCircumstance"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "landUsePurpose"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "landUseNecessity"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "landIsBasis"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "ruralDevelopmentPlan"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "regionalBalance"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "smeProtection"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "supplyBalance"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "priceStability"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "selfHelpOrganizations"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "wholesomeConsumption"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "productQuality"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "foreignTradeFostering"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "pressingNeed"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "scienceTechInnovation"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "nationalStandards"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "necessaryAdvisoryBody"
+        }
+      ]
+    },
+    {
+      "key": "on-ch10",
+      "title": "[해석] 제10장 헌법개정 개방적 규범",
+      "labels": [
+        "검토:해석가정",
+        "장:10",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제10장 헌법개정\n\n## 원문 인용\n\n- 제128조 ② 대통령의 임기연장 또는 중임변경을 위한 헌법개정\n- 제130조 ③ 대통령은 즉시 이를 공포하여야 한다\n\n## Lean 위치\n\n제10장 헌법개정의 선언. 각 선언 위에 `-- REVIEW:` 태그를 붙인다.\n\n| 조 | 선언 | 파일 | 이름 | 원문 조각 |\n|---|---|---|---|---|\n| 제128조 ② | `forTermChange` | `KoreaConstitution/Chapters/Ch10Amendment.lean` | 임기연장·중임변경을 위한 개정 | 대통령의 임기연장 또는 중임변경을 위한 헌법개정 |\n| 제130조 ③ | `promptPromulgation` | `KoreaConstitution/Chapters/Ch10Amendment.lean` | 즉시 공포 | 대통령은 즉시 이를 공포하여야 한다 |\n\n## 현재 선택/가정\n\n아래 문구는 참·거짓을 헌법 문언만으로 정할 수 없다고 보고 `OpenNorm`으로만 이름을 붙였다. `Holds`는 불투명하다.\n\n## 대안 해석\n\n그중 일부를 사실이나 법률 값이 정해지면 판정되는 규칙으로 옮기는 읽기.\n\n## 영향\n\n이 문구의 `Holds`를 가정으로 받는 정리. 성립 자체를 증명하지는 않는다.\n\n## 검토자 질문\n\n아래 표의 문구를 모두 판정할 수 없는 개방적 규범으로 둔 것이 맞습니까? 하나라도 아니면 아니오로 답하고 댓글에 조문과 문구를 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch10Amendment.lean",
+          "decl": "forTermChange"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch10Amendment.lean",
+          "decl": "promptPromulgation"
+        }
+      ]
+    },
+    {
+      "key": "on-addenda",
+      "title": "[해석] 부칙 개방적 규범",
+      "labels": [
+        "검토:해석가정",
+        "장:부칙",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n부칙\n\n## 원문 인용\n\n- 부칙 제5조 이 헌법에 위배되지 아니하는 한\n\n## Lean 위치\n\n부칙의 선언. 각 선언 위에 `-- REVIEW:` 태그를 붙인다.\n\n| 조 | 선언 | 파일 | 이름 | 원문 조각 |\n|---|---|---|---|---|\n| 부칙 제5조 | `notContraryToConstitution` | `KoreaConstitution/Chapters/Addenda.lean` | 이 헌법에 위배되지 아니함 | 이 헌법에 위배되지 아니하는 한 |\n\n## 현재 선택/가정\n\n아래 문구는 참·거짓을 헌법 문언만으로 정할 수 없다고 보고 `OpenNorm`으로만 이름을 붙였다. `Holds`는 불투명하다.\n\n## 대안 해석\n\n그중 일부를 사실이나 법률 값이 정해지면 판정되는 규칙으로 옮기는 읽기.\n\n## 영향\n\n이 문구의 `Holds`를 가정으로 받는 정리. 성립 자체를 증명하지는 않는다.\n\n## 검토자 질문\n\n아래 표의 문구를 모두 판정할 수 없는 개방적 규범으로 둔 것이 맞습니까? 하나라도 아니면 아니오로 답하고 댓글에 조문과 문구를 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Addenda.lean",
+          "decl": "notContraryToConstitution"
+        }
+      ]
+    },
+    {
+      "key": "on-promptly",
+      "title": "[해석] 지체없이",
+      "labels": [
+        "검토:해석가정",
+        "장:02",
+        "장:03",
+        "장:04",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제12조 ⑤, 제27조 ③, 제53조 ⑥, 제76조 ③·⑤, 제77조 ④\n\n## 원문 인용\n\n제12조\n①모든 국민은 신체의 자유를 가진다. 누구든지 법률에 의하지 아니하고는 체포ㆍ구속ㆍ압수ㆍ수색 또는 심문을 받지 아니하며, 법률과 적법한 절차에 의하지 아니하고는 처벌ㆍ보안처분 또는 강제노역을 받지 아니한다.\n②모든 국민은 고문을 받지 아니하며, 형사상 자기에게 불리한 진술을 강요당하지 아니한다.\n③체포ㆍ구속ㆍ압수 또는 수색을 할 때에는 적법한 절차에 따라 검사의 신청에 의하여 법관이 발부한 영장을 제시하여야 한다. 다만, 현행범인인 경우와 장기 3년 이상의 형에 해당하는 죄를 범하고 도피 또는 증거인멸의 염려가 있을 때에는 사후에 영장을 청구할 수 있다.\n④누구든지 체포 또는 구속을 당한 때에는 즉시 변호인의 조력을 받을 권리를 가진다. 다만, 형사피고인이 스스로 변호인을 구할 수 없을 때에는 법률이 정하는 바에 의하여 국가가 변호인을 붙인다.\n⑤누구든지 체포 또는 구속의 이유와 변호인의 조력을 받을 권리가 있음을 고지받지 아니하고는 체포 또는 구속을 당하지 아니한다. 체포 또는 구속을 당한 자의 가족등 법률이 정하는 자에게는 그 이유와 일시ㆍ장소가 지체없이 통지되어야 한다.\n⑥누구든지 체포 또는 구속을 당한 때에는 적부의 심사를 법원에 청구할 권리를 가진다.\n⑦피고인의 자백이 고문ㆍ폭행ㆍ협박ㆍ구속의 부당한 장기화 또는 기망 기타의 방법에 의하여 자의로 진술된 것이 아니라고 인정될 때 또는 정식재판에 있어서 피고인의 자백이 그에게 불리한 유일한 증거일 때에는 이를 유죄의 증거로 삼거나 이를 이유로 처벌할 수 없다.\n\n제27조\n①모든 국민은 헌법과 법률이 정한 법관에 의하여 법률에 의한 재판을 받을 권리를 가진다.\n②군인 또는 군무원이 아닌 국민은 대한민국의 영역 안에서는 중대한 군사상 기밀ㆍ초병ㆍ초소ㆍ유독음식물공급ㆍ포로ㆍ군용물에 관한 죄중 법률이 정한 경우와 비상계엄이 선포된 경우를 제외하고는 군사법원의 재판을 받지 아니한다.\n③모든 국민은 신속한 재판을 받을 권리를 가진다. 형사피고인은 상당한 이유가 없는 한 지체없이 공개재판을 받을 권리를 가진다.\n④형사피고인은 유죄의 판결이 확정될 때까지는 무죄로 추정된다.\n⑤형사피해자는 법률이 정하는 바에 의하여 당해 사건의 재판절차에서 진술할 수 있다.\n\n제53조\n①국회에서 의결된 법률안은 정부에 이송되어 15일 이내에 대통령이 공포한다.\n②법률안에 이의가 있을 때에는 대통령은 제1항의 기간내에 이의서를 붙여 국회로 환부하고, 그 재의를 요구할 수 있다. 국회의 폐회 중에도 또한 같다.\n③대통령은 법률안의 일부에 대하여 또는 법률안을 수정하여 재의를 요구할 수 없다.\n④재의의 요구가 있을 때에는 국회는 재의에 붙이고, 재적의원 과반수의 출석과 출석의원 3분의 2 이상의 찬성으로 전과 같은 의결을 하면 그 법률안은 법률로서 확정된다.\n⑤대통령이 제1항의 기간 내에 공포나 재의의 요구를 하지 아니한 때에도 그 법률안은 법률로서 확정된다.\n⑥대통령은 제4항과 제5항의 규정에 의하여 확정된 법률을 지체없이 공포하여야 한다. 제5항에 의하여 법률이 확정된 후 또는 제4항에 의한 확정법률이 정부에 이송된 후 5일 이내에 대통령이 공포하지 아니할 때에는 국회의장이 이를 공포한다.\n⑦법률은 특별한 규정이 없는 한 공포한 날로부터 20일을 경과함으로써 효력을 발생한다.\n\n제76조\n①대통령은 내우ㆍ외환ㆍ천재ㆍ지변 또는 중대한 재정ㆍ경제상의 위기에 있어서 국가의 안전보장 또는 공공의 안녕질서를 유지하기 위하여 긴급한 조치가 필요하고 국회의 집회를 기다릴 여유가 없을 때에 한하여 최소한으로 필요한 재정ㆍ경제상의 처분을 하거나 이에 관하여 법률의 효력을 가지는 명령을 발할 수 있다.\n②대통령은 국가의 안위에 관계되는 중대한 교전상태에 있어서 국가를 보위하기 위하여 긴급한 조치가 필요하고 국회의 집회가 불가능한 때에 한하여 법률의 효력을 가지는 명령을 발할 수 있다.\n③대통령은 제1항과 제2항의 처분 또는 명령을 한 때에는 지체없이 국회에 보고하여 그 승인을 얻어야 한다.\n④제3항의 승인을 얻지 못한 때에는 그 처분 또는 명령은 그때부터 효력을 상실한다. 이 경우 그 명령에 의하여 개정 또는 폐지되었던 법률은 그 명령이 승인을 얻지 못한 때부터 당연히 효력을 회복한다.\n⑤대통령은 제3항과 제4항의 사유를 지체없이 공포하여야 한다.\n\n제77조\n①대통령은 전시ㆍ사변 또는 이에 준하는 국가비상사태에 있어서 병력으로써 군사상의 필요에 응하거나 공공의 안녕질서를 유지할 필요가 있을 때에는 법률이 정하는 바에 의하여 계엄을 선포할 수 있다.\n②계엄은 비상계엄과 경비계엄으로 한다.\n③비상계엄이 선포된 때에는 법률이 정하는 바에 의하여 영장제도, 언론ㆍ출판ㆍ집회ㆍ결사의 자유, 정부나 법원의 권한에 관하여 특별한 조치를 할 수 있다.\n④계엄을 선포한 때에는 대통령은 지체없이 국회에 통고하여야 한다.\n⑤국회가 재적의원 과반수의 찬성으로 계엄의 해제를 요구한 때에는 대통령은 이를 해제하여야 한다.\n\n## Lean 위치\n\n여러 장의 선언. 각 선언 위에 `-- REVIEW:` 태그를 붙인다.\n\n| 조 | 선언 | 파일 | 이름 | 원문 조각 |\n|---|---|---|---|---|\n|  | `promptly` | `KoreaConstitution/Chapters/Ch04Executive/Common.lean` |  | (함수. 본문 참조) |\n|  | `art76Prompt3` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` |  | (함수. 본문 참조) |\n|  | `art76Prompt5` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` |  | (함수. 본문 참조) |\n|  | `art77Prompt4` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` |  | (함수. 본문 참조) |\n|  | `promptly` | `KoreaConstitution/Core/OpenTexture.lean` |  | (함수. 본문 참조) |\n\n## 현재 선택/가정\n\n`OpenNorm.promptly`는 숫자가 없는 「지체없이」를 조문마다 같은 모양의 개방적 시간 규범으로 둔다. 실제로 값을 만든 곳은 제76조 ③·⑤와 제77조 ④뿐이다. 제53조 ⑥은 주석에 예로 적혀 있으나 선언이 없고, 제12조 ⑤와 제27조 ③의 「지체없이」는 더 긴 인용 안에만 있다.\n\n## 대안 해석\n\n조마다 다른 기간으로 읽거나, 통지·공개재판·공포의 「지체없이」는 별도 규범으로 두는 읽기.\n\n## 영향\n\n이 문구의 `Holds`를 가정으로 받는 정리. 성립 자체를 증명하지는 않는다.\n\n## 검토자 질문\n\n숫자가 없는 「지체없이」를 모두 같은 개방적 시간 규범으로 두고, 제76조·제77조에만 선언을 둔 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/Common.lean",
+          "decl": "promptly"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "art76Prompt3"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "art76Prompt5"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "art77Prompt4"
+        },
+        {
+          "file": "KoreaConstitution/Core/OpenTexture.lean",
+          "decl": "promptly"
+        }
+      ]
+    },
+    {
+      "key": "del-ch01",
+      "title": "[위임] 제1장 총강 법률에 맡긴 값",
+      "labels": [
+        "검토:법률값",
+        "장:01",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제1장 총강\n\n## 원문 인용\n\n제2조\n①대한민국의 국민이 되는 요건은 법률로 정한다.\n②국가는 법률이 정하는 바에 의하여 재외국민을 보호할 의무를 진다.\n\n제6조\n①헌법에 의하여 체결ㆍ공포된 조약과 일반적으로 승인된 국제법규는 국내법과 같은 효력을 가진다.\n②외국인은 국제법과 조약이 정하는 바에 의하여 그 지위가 보장된다.\n\n제7조\n①공무원은 국민전체에 대한 봉사자이며, 국민에 대하여 책임을 진다.\n②공무원의 신분과 정치적 중립성은 법률이 정하는 바에 의하여 보장된다.\n\n제8조\n①정당의 설립은 자유이며, 복수정당제는 보장된다.\n②정당은 그 목적ㆍ조직과 활동이 민주적이어야 하며, 국민의 정치적 의사형성에 참여하는데 필요한 조직을 가져야 한다.\n③정당은 법률이 정하는 바에 의하여 국가의 보호를 받으며, 국가는 법률이 정하는 바에 의하여 정당운영에 필요한 자금을 보조할 수 있다.\n④정당의 목적이나 활동이 민주적 기본질서에 위배될 때에는 정부는 헌법재판소에 그 해산을 제소할 수 있고, 정당은 헌법재판소의 심판에 의하여 해산된다.\n\n## Lean 위치\n\n위임 자리. 헌법이 값을 고정하지 않고 `Statute` 매개변수로 남긴 선언이다.\n\n| 조 | 선언 | 파일 | 맡긴 사항 |\n|---|---|---|---|\n| 제2조 ① | `nationalityRequirements` | `KoreaConstitution/Chapters/Ch01General.lean` | 대한민국의 국민이 되는 요건 |\n| 제2조 ② | `overseasNationalsProtection` | `KoreaConstitution/Chapters/Ch01General.lean` | 재외국민 보호의 내용과 방법 |\n| 제6조 ② | `foreignersStatus` | `KoreaConstitution/Chapters/Ch01General.lean` | 외국인의 지위 보장의 내용 |\n| 제7조 ② | `civilServiceGuarantee` | `KoreaConstitution/Chapters/Ch01General.lean` | 공무원의 신분과 정치적 중립성 보장 |\n| 제8조 ③ | `partyProtection` | `KoreaConstitution/Chapters/Ch01General.lean` | 정당에 대한 국가의 보호 |\n| 제8조 ③ | `partySubsidy` | `KoreaConstitution/Chapters/Ch01General.lean` | 정당운영에 필요한 자금의 보조 |\n\n## 현재 선택/가정\n\n각 자리는 헌법이 법률·명령·규칙·국제법에 맡긴 사항이다. 정리에 특정 법률의 숫자를 가정으로 넣지 않았다. 제약을 적지 않은 자리는 `Delegated.constraint`의 기본값(어떤 값이든 허용)을 쓴다. 그 기본값은 별도 이슈다.\n\n## 대안 해석\n\n자리를 위임이 아닌 언급(legality, 예외 조항, 단순 참조)으로 빼거나, 헌법이 스스로 값을 정한다고 읽는 방안.\n\n## 영향\n\n해당 조에서 `Statute`를 인자로 받는 정리. 법률 값은 정리의 가정이 아니다.\n\n## 검토자 질문\n\n표의 각 항목이 헌법이 하위 규범에 맡긴 사항이 맞습니까? 빠지거나 잘못 들어간 항목이 있으면 아니오로 답하고 조문을 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "nationalityRequirements"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "overseasNationalsProtection"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "foreignersStatus"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "civilServiceGuarantee"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "partyProtection"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "partySubsidy"
+        }
+      ]
+    },
+    {
+      "key": "del-ch02",
+      "title": "[위임] 제2장 국민의 권리와 의무 법률에 맡긴 값",
+      "labels": [
+        "검토:법률값",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제2장 국민의 권리와 의무\n\n## 원문 인용\n\n제12조\n①모든 국민은 신체의 자유를 가진다. 누구든지 법률에 의하지 아니하고는 체포ㆍ구속ㆍ압수ㆍ수색 또는 심문을 받지 아니하며, 법률과 적법한 절차에 의하지 아니하고는 처벌ㆍ보안처분 또는 강제노역을 받지 아니한다.\n②모든 국민은 고문을 받지 아니하며, 형사상 자기에게 불리한 진술을 강요당하지 아니한다.\n③체포ㆍ구속ㆍ압수 또는 수색을 할 때에는 적법한 절차에 따라 검사의 신청에 의하여 법관이 발부한 영장을 제시하여야 한다. 다만, 현행범인인 경우와 장기 3년 이상의 형에 해당하는 죄를 범하고 도피 또는 증거인멸의 염려가 있을 때에는 사후에 영장을 청구할 수 있다.\n④누구든지 체포 또는 구속을 당한 때에는 즉시 변호인의 조력을 받을 권리를 가진다. 다만, 형사피고인이 스스로 변호인을 구할 수 없을 때에는 법률이 정하는 바에 의하여 국가가 변호인을 붙인다.\n⑤누구든지 체포 또는 구속의 이유와 변호인의 조력을 받을 권리가 있음을 고지받지 아니하고는 체포 또는 구속을 당하지 아니한다. 체포 또는 구속을 당한 자의 가족등 법률이 정하는 자에게는 그 이유와 일시ㆍ장소가 지체없이 통지되어야 한다.\n⑥누구든지 체포 또는 구속을 당한 때에는 적부의 심사를 법원에 청구할 권리를 가진다.\n⑦피고인의 자백이 고문ㆍ폭행ㆍ협박ㆍ구속의 부당한 장기화 또는 기망 기타의 방법에 의하여 자의로 진술된 것이 아니라고 인정될 때 또는 정식재판에 있어서 피고인의 자백이 그에게 불리한 유일한 증거일 때에는 이를 유죄의 증거로 삼거나 이를 이유로 처벌할 수 없다.\n\n제21조\n①모든 국민은 언론ㆍ출판의 자유와 집회ㆍ결사의 자유를 가진다.\n②언론ㆍ출판에 대한 허가나 검열과 집회ㆍ결사에 대한 허가는 인정되지 아니한다.\n③통신ㆍ방송의 시설기준과 신문의 기능을 보장하기 위하여 필요한 사항은 법률로 정한다.\n④언론ㆍ출판은 타인의 명예나 권리 또는 공중도덕이나 사회윤리를 침해하여서는 아니된다. 언론ㆍ출판이 타인의 명예나 권리를 침해한 때에는 피해자는 이에 대한 피해의 배상을 청구할 수 있다.\n\n제22조\n①모든 국민은 학문과 예술의 자유를 가진다.\n②저작자ㆍ발명가ㆍ과학기술자와 예술가의 권리는 법률로써 보호한다.\n\n제23조\n①모든 국민의 재산권은 보장된다. 그 내용과 한계는 법률로 정한다.\n②재산권의 행사는 공공복리에 적합하도록 하여야 한다.\n③공공필요에 의한 재산권의 수용ㆍ사용 또는 제한 및 그에 대한 보상은 법률로써 하되, 정당한 보상을 지급하여야 한다.\n\n제24조\n모든 국민은 법률이 정하는 바에 의하여 선거권을 가진다.\n\n제25조\n모든 국민은 법률이 정하는 바에 의하여 공무담임권을 가진다.\n\n제26조\n①모든 국민은 법률이 정하는 바에 의하여 국가기관에 문서로 청원할 권리를 가진다.\n②국가는 청원에 대하여 심사할 의무를 진다.\n\n제27조\n①모든 국민은 헌법과 법률이 정한 법관에 의하여 법률에 의한 재판을 받을 권리를 가진다.\n②군인 또는 군무원이 아닌 국민은 대한민국의 영역 안에서는 중대한 군사상 기밀ㆍ초병ㆍ초소ㆍ유독음식물공급ㆍ포로ㆍ군용물에 관한 죄중 법률이 정한 경우와 비상계엄이 선포된 경우를 제외하고는 군사법원의 재판을 받지 아니한다.\n③모든 국민은 신속한 재판을 받을 권리를 가진다. 형사피고인은 상당한 이유가 없는 한 지체없이 공개재판을 받을 권리를 가진다.\n④형사피고인은 유죄의 판결이 확정될 때까지는 무죄로 추정된다.\n⑤형사피해자는 법률이 정하는 바에 의하여 당해 사건의 재판절차에서 진술할 수 있다.\n\n제28조\n형사피의자 또는 형사피고인으로서 구금되었던 자가 법률이 정하는 불기소처분을 받거나 무죄판결을 받은 때에는 법률이 정하는 바에 의하여 국가에 정당한 보상을 청구할 수 있다.\n\n제29조\n①공무원의 직무상 불법행위로 손해를 받은 국민은 법률이 정하는 바에 의하여 국가 또는 공공단체에 정당한 배상을 청구할 수 있다. 이 경우 공무원 자신의 책임은 면제되지 아니한다.\n②군인ㆍ군무원ㆍ경찰공무원 기타 법률이 정하는 자가 전투ㆍ훈련등 직무집행과 관련하여 받은 손해에 대하여는 법률이 정하는 보상 외에 국가 또는 공공단체에 공무원의 직무상 불법행위로 인한 배상은 청구할 수 없다.\n\n제30조\n타인의 범죄행위로 인하여 생명ㆍ신체에 대한 피해를 받은 국민은 법률이 정하는 바에 의하여 국가로부터 구조를 받을 수 있다.\n\n제31조\n①모든 국민은 능력에 따라 균등하게 교육을 받을 권리를 가진다.\n②모든 국민은 그 보호하는 자녀에게 적어도 초등교육과 법률이 정하는 교육을 받게 할 의무를 진다.\n③의무교육은 무상으로 한다.\n④교육의 자주성ㆍ전문성ㆍ정치적 중립성 및 대학의 자율성은 법률이 정하는 바에 의하여 보장된다.\n⑤국가는 평생교육을 진흥하여야 한다.\n⑥학교교육 및 평생교육을 포함한 교육제도와 그 운영, 교육재정 및 교원의 지위에 관한 기본적인 사항은 법률로 정한다.\n\n제32조\n①모든 국민은 근로의 권리를 가진다. 국가는 사회적ㆍ경제적 방법으로 근로자의 고용의 증진과 적정임금의 보장에 노력하여야 하며, 법률이 정하는 바에 의하여 최저임금제를 시행하여야 한다.\n②모든 국민은 근로의 의무를 진다. 국가는 근로의 의무의 내용과 조건을 민주주의원칙에 따라 법률로 정한다.\n③근로조건의 기준은 인간의 존엄성을 보장하도록 법률로 정한다.\n④여자의 근로는 특별한 보호를 받으며, 고용ㆍ임금 및 근로조건에 있어서 부당한 차별을 받지 아니한다.\n⑤연소자의 근로는 특별한 보호를 받는다.\n⑥국가유공자ㆍ상이군경 및 전몰군경의 유가족은 법률이 정하는 바에 의하여 우선적으로 근로의 기회를 부여받는다.\n\n제33조\n①근로자는 근로조건의 향상을 위하여 자주적인 단결권ㆍ단체교섭권 및 단체행동권을 가진다.\n②공무원인 근로자는 법률이 정하는 자에 한하여 단결권ㆍ단체교섭권 및 단체행동권을 가진다.\n③법률이 정하는 주요방위산업체에 종사하는 근로자의 단체행동권은 법률이 정하는 바에 의하여 이를 제한하거나 인정하지 아니할 수 있다.\n\n제34조\n①모든 국민은 인간다운 생활을 할 권리를 가진다.\n②국가는 사회보장ㆍ사회복지의 증진에 노력할 의무를 진다.\n③국가는 여자의 복지와 권익의 향상을 위하여 노력하여야 한다.\n④국가는 노인과 청소년의 복지향상을 위한 정책을 실시할 의무를 진다.\n⑤신체장애자 및 질병ㆍ노령 기타의 사유로 생활능력이 없는 국민은 법률이 정하는 바에 의하여 국가의 보호를 받는다.\n⑥국가는 재해를 예방하고 그 위험으로부터 국민을 보호하기 위하여 노력하여야 한다.\n\n제35조\n①모든 국민은 건강하고 쾌적한 환경에서 생활할 권리를 가지며, 국가와 국민은 환경보전을 위하여 노력하여야 한다.\n②환경권의 내용과 행사에 관하여는 법률로 정한다.\n③국가는 주택개발정책등을 통하여 모든 국민이 쾌적한 주거생활을 할 수 있도록 노력하여야 한다.\n\n제37조\n①국민의 자유와 권리는 헌법에 열거되지 아니한 이유로 경시되지 아니한다.\n②국민의 모든 자유와 권리는 국가안전보장ㆍ질서유지 또는 공공복리를 위하여 필요한 경우에 한하여 법률로써 제한할 수 있으며, 제한하는 경우에도 자유와 권리의 본질적인 내용을 침해할 수 없다.\n\n제38조\n모든 국민은 법률이 정하는 바에 의하여 납세의 의무를 진다.\n\n제39조\n①모든 국민은 법률이 정하는 바에 의하여 국방의 의무를 진다.\n②누구든지 병역의무의 이행으로 인하여 불이익한 처우를 받지 아니한다.\n제3장 국회\n\n## Lean 위치\n\n위임 자리. 헌법이 값을 고정하지 않고 `Statute` 매개변수로 남긴 선언이다.\n\n| 조 | 선언 | 파일 | 맡긴 사항 |\n|---|---|---|---|\n| 제12조 ① | `arrestByStatute` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 체포·구속·압수·수색·심문의 요건 (법률유보) |\n| 제12조 ① | `sanctionByStatuteAndDueProcess` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 처벌·보안처분·강제노역의 요건과 절차 |\n| 제12조 ④ | `publicDefender` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 스스로 변호인을 구할 수 없는 형사피고인에게 국가가 변호인을 붙이는 요건과 절차 |\n| 제12조 ⑤ | `notifiedPersons` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 체포·구속 사실을 통지받을 가족등 법률이 정하는 자 |\n| 제21조 ③ | `mediaStandards` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 통신·방송의 시설기준과 신문의 기능을 보장하기 위하여 필요한 사항 |\n| 제22조 ② | `ipProtection` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 저작자·발명가·과학기술자와 예술가의 권리 보호 |\n| 제23조 ① | `propertyContent` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 재산권의 내용과 한계 |\n| 제23조 ③ | `expropriationLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 공공필요에 의한 재산권의 수용·사용·제한과 그 보상 |\n| 제24조 | `suffrageLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 선거권의 요건과 행사 |\n| 제25조 | `publicOfficeLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 공무담임권의 요건과 내용 |\n| 제26조 ① | `petitionLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 청원의 절차와 방법 |\n| 제27조 ① | `judgeQualification` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 재판할 법관 (헌법과 법률이 정한 법관) |\n| 제27조 ① | `trialByLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 재판의 근거가 되는 법률 |\n| 제27조 ② | `militaryCourtCases` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 민간인이 군사법원 재판을 받는 죄의 범위 |\n| 제27조 ⑤ | `victimStatement` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 형사피해자의 재판절차 진술 |\n| 제28조 | `criminalCompensationProcedure` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 형사보상 청구의 절차와 보상의 내용 |\n| 제28조 | `compensableNonProsecution` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 보상 대상인 불기소처분 |\n| 제29조 ① | `stateLiabilityLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 국가배상 청구의 요건과 절차 |\n| 제29조 ② | `otherExcludedClaimants` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 이중배상이 금지되는 기타 법률이 정하는 자 |\n| 제29조 ② | `statutoryMilitaryCompensation` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 군인 등이 받는 법률이 정하는 보상 |\n| 제30조 | `crimeVictimAidLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 범죄피해자 구조의 요건과 내용 |\n| 제31조 ④ | `educationAutonomyLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 교육의 자주성·전문성·정치적 중립성 및 대학의 자율성 보장 |\n| 제31조 ⑥ | `educationSystemLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 교육제도와 그 운영, 교육재정 및 교원의 지위에 관한 기본적인 사항 |\n| 제31조 ② | `compulsoryEducationLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 초등교육 외에 받게 할 의무가 있는 교육 |\n| 제32조 ① | `minimumWageLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 최저임금제의 시행 |\n| 제32조 ② | `workDutyLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 근로의 의무의 내용과 조건 |\n| 제32조 ③ | `laborStandardsLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 근로조건의 기준 |\n| 제32조 ⑥ | `veteransPriorityLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 국가유공자·상이군경·전몰군경 유가족의 우선적 근로 기회 |\n| 제33조 ② | `officialLaborRightsLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 근로3권을 가지는 공무원인 근로자의 범위 |\n| 제33조 ③ | `defenseIndustryRestriction` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 주요방위산업체 근로자 단체행동권의 제한 또는 불인정 |\n| 제33조 ③ | `majorDefenseFirms` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 주요방위산업체의 범위 |\n| 제34조 ⑤ | `welfareProtectionLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 생활능력이 없는 국민에 대한 국가의 보호 |\n| 제35조 ② | `environmentLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 환경권의 내용과 행사 |\n| 제37조 ② | `restrictionByStatute` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 기본권 제한의 근거 법률 |\n| 제38조 | `taxDutyLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 납세의 의무의 내용 |\n| 제39조 ① | `defenseDutyLaw` | `KoreaConstitution/Chapters/Ch02Rights.lean` | 국방의 의무의 내용 |\n\n## 현재 선택/가정\n\n각 자리는 헌법이 법률·명령·규칙·국제법에 맡긴 사항이다. 정리에 특정 법률의 숫자를 가정으로 넣지 않았다. 제약을 적지 않은 자리는 `Delegated.constraint`의 기본값(어떤 값이든 허용)을 쓴다. 그 기본값은 별도 이슈다.\n\n## 대안 해석\n\n자리를 위임이 아닌 언급(legality, 예외 조항, 단순 참조)으로 빼거나, 헌법이 스스로 값을 정한다고 읽는 방안.\n\n## 영향\n\n해당 조에서 `Statute`를 인자로 받는 정리. 법률 값은 정리의 가정이 아니다.\n\n## 검토자 질문\n\n표의 각 항목이 헌법이 하위 규범에 맡긴 사항이 맞습니까? 빠지거나 잘못 들어간 항목이 있으면 아니오로 답하고 조문을 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "arrestByStatute"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "sanctionByStatuteAndDueProcess"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "publicDefender"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "notifiedPersons"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "mediaStandards"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "ipProtection"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "propertyContent"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "expropriationLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "suffrageLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "publicOfficeLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "petitionLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "judgeQualification"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "trialByLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "militaryCourtCases"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "victimStatement"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "criminalCompensationProcedure"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "compensableNonProsecution"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "stateLiabilityLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "otherExcludedClaimants"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "statutoryMilitaryCompensation"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "crimeVictimAidLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "educationAutonomyLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "educationSystemLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "compulsoryEducationLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "minimumWageLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "workDutyLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "laborStandardsLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "veteransPriorityLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "officialLaborRightsLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "defenseIndustryRestriction"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "majorDefenseFirms"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "welfareProtectionLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "environmentLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "restrictionByStatute"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "taxDutyLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "defenseDutyLaw"
+        }
+      ]
+    },
+    {
+      "key": "del-ch03",
+      "title": "[위임] 제3장 국회 법률에 맡긴 값",
+      "labels": [
+        "검토:법률값",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제3장 국회\n\n## 원문 인용\n\n제41조\n①국회는 국민의 보통ㆍ평등ㆍ직접ㆍ비밀선거에 의하여 선출된 국회의원으로 구성한다.\n②국회의원의 수는 법률로 정하되, 200인 이상으로 한다.\n③국회의원의 선거구와 비례대표제 기타 선거에 관한 사항은 법률로 정한다.\n\n제43조\n국회의원은 법률이 정하는 직을 겸할 수 없다.\n\n제47조\n①국회의 정기회는 법률이 정하는 바에 의하여 매년 1회 집회되며, 국회의 임시회는 대통령 또는 국회재적의원 4분의 1 이상의 요구에 의하여 집회된다.\n②정기회의 회기는 100일을, 임시회의 회기는 30일을 초과할 수 없다.\n③대통령이 임시회의 집회를 요구할 때에는 기간과 집회요구의 이유를 명시하여야 한다.\n\n제50조\n①국회의 회의는 공개한다. 다만, 출석의원 과반수의 찬성이 있거나 의장이 국가의 안전보장을 위하여 필요하다고 인정할 때에는 공개하지 아니할 수 있다.\n②공개하지 아니한 회의내용의 공표에 관하여는 법률이 정하는 바에 의한다.\n\n제59조\n조세의 종목과 세율은 법률로 정한다.\n\n제61조\n①국회는 국정을 감사하거나 특정한 국정사안에 대하여 조사할 수 있으며, 이에 필요한 서류의 제출 또는 증인의 출석과 증언이나 의견의 진술을 요구할 수 있다.\n②국정감사 및 조사에 관한 절차 기타 필요한 사항은 법률로 정한다.\n\n제64조\n①국회는 법률에 저촉되지 아니하는 범위 안에서 의사와 내부규율에 관한 규칙을 제정할 수 있다.\n②국회는 의원의 자격을 심사하며, 의원을 징계할 수 있다.\n③의원을 제명하려면 국회재적의원 3분의 2 이상의 찬성이 있어야 한다.\n④제2항과 제3항의 처분에 대하여는 법원에 제소할 수 없다.\n\n제65조\n①대통령ㆍ국무총리ㆍ국무위원ㆍ행정각부의 장ㆍ헌법재판소 재판관ㆍ법관ㆍ중앙선거관리위원회 위원ㆍ감사원장ㆍ감사위원 기타 법률이 정한 공무원이 그 직무집행에 있어서 헌법이나 법률을 위배한 때에는 국회는 탄핵의 소추를 의결할 수 있다.\n②제1항의 탄핵소추는 국회재적의원 3분의 1 이상의 발의가 있어야 하며, 그 의결은 국회재적의원 과반수의 찬성이 있어야 한다. 다만, 대통령에 대한 탄핵소추는 국회재적의원 과반수의 발의와 국회재적의원 3분의 2 이상의 찬성이 있어야 한다.\n③탄핵소추의 의결을 받은 자는 탄핵심판이 있을 때까지 그 권한행사가 정지된다.\n④탄핵결정은 공직으로부터 파면함에 그친다. 그러나, 이에 의하여 민사상이나 형사상의 책임이 면제되지는 아니한다.\n제4장 정부\n제1절 대통령\n\n## Lean 위치\n\n위임 자리. 헌법이 값을 고정하지 않고 `Statute` 매개변수로 남긴 선언이다.\n\n| 조 | 선언 | 파일 | 맡긴 사항 |\n|---|---|---|---|\n| 제41조 ② | `seatCount` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 국회의원의 수 |\n| 제41조 ③ | `electoralMatters` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 국회의원의 선거구와 비례대표제 기타 선거에 관한 사항 |\n| 제43조 | `incompatibleOffices` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 국회의원이 겸할 수 없는 직 |\n| 제47조 ① | `regularSessionConvening` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 정기회의 집회 (매년 1회) |\n| 제50조 ② | `closedMinutesPublication` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 공개하지 아니한 회의내용의 공표 |\n| 제59조 | `taxation` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 조세의 종목과 세율 |\n| 제61조 ② | `auditProcedure` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 국정감사 및 조사에 관한 절차 기타 필요한 사항 |\n| 제64조 ① | `assemblyRules` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 의사와 내부규율에 관한 규칙 |\n| 제65조 ① | `otherImpeachable` | `KoreaConstitution/Chapters/Ch03Assembly.lean` | 기타 법률이 정한 공무원 (탄핵소추 대상) |\n\n## 현재 선택/가정\n\n각 자리는 헌법이 법률·명령·규칙·국제법에 맡긴 사항이다. 정리에 특정 법률의 숫자를 가정으로 넣지 않았다. 제약을 적지 않은 자리는 `Delegated.constraint`의 기본값(어떤 값이든 허용)을 쓴다. 그 기본값은 별도 이슈다.\n\n## 대안 해석\n\n자리를 위임이 아닌 언급(legality, 예외 조항, 단순 참조)으로 빼거나, 헌법이 스스로 값을 정한다고 읽는 방안.\n\n## 영향\n\n해당 조에서 `Statute`를 인자로 받는 정리. 법률 값은 정리의 가정이 아니다.\n\n## 검토자 질문\n\n표의 각 항목이 헌법이 하위 규범에 맡긴 사항이 맞습니까? 빠지거나 잘못 들어간 항목이 있으면 아니오로 답하고 조문을 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "seatCount"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "electoralMatters"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "incompatibleOffices"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "regularSessionConvening"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "closedMinutesPublication"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "taxation"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "auditProcedure"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "assemblyRules"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "otherImpeachable"
+        }
+      ]
+    },
+    {
+      "key": "del-ch04",
+      "title": "[위임] 제4장 정부 법률에 맡긴 값",
+      "labels": [
+        "검토:법률값",
+        "장:04",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제4장 정부\n\n## 원문 인용\n\n제89조\n다음 사항은 국무회의의 심의를 거쳐야 한다.\n1. 국정의 기본계획과 정부의 일반정책\n2. 선전ㆍ강화 기타 중요한 대외정책\n3. 헌법개정안ㆍ국민투표안ㆍ조약안ㆍ법률안 및 대통령령안\n4. 예산안ㆍ결산ㆍ국유재산처분의 기본계획ㆍ국가의 부담이 될 계약 기타 재정에 관한 중요사항\n5. 대통령의 긴급명령ㆍ긴급재정경제처분 및 명령 또는 계엄과 그 해제\n6. 군사에 관한 중요사항\n7. 국회의 임시회 집회의 요구\n8. 영전수여\n9. 사면ㆍ감형과 복권\n10. 행정각부간의 권한의 획정\n11. 정부 안의 권한의 위임 또는 배정에 관한 기본계획\n12. 국정처리상황의 평가ㆍ분석\n13. 행정각부의 중요한 정책의 수립과 조정\n14. 정당해산의 제소\n15. 정부에 제출 또는 회부된 정부의 정책에 관계되는 청원의 심사\n16. 검찰총장ㆍ합동참모의장ㆍ각군참모총장ㆍ국립대학교총장ㆍ대사 기타 법률이 정한 공무원과 국영기업체관리자의 임명\n17. 기타 대통령ㆍ국무총리 또는 국무위원이 제출한 사항\n\n제90조\n①국정의 중요한 사항에 관한 대통령의 자문에 응하기 위하여 국가원로로 구성되는 국가원로자문회의를 둘 수 있다.\n②국가원로자문회의의 의장은 직전대통령이 된다. 다만, 직전대통령이 없을 때에는 대통령이 지명한다.\n③국가원로자문회의의 조직ㆍ직무범위 기타 필요한 사항은 법률로 정한다.\n\n제91조\n①국가안전보장에 관련되는 대외정책ㆍ군사정책과 국내정책의 수립에 관하여 국무회의의 심의에 앞서 대통령의 자문에 응하기 위하여 국가안전보장회의를 둔다.\n②국가안전보장회의는 대통령이 주재한다.\n③국가안전보장회의의 조직ㆍ직무범위 기타 필요한 사항은 법률로 정한다.\n\n제92조\n①평화통일정책의 수립에 관한 대통령의 자문에 응하기 위하여 민주평화통일자문회의를 둘 수 있다.\n②민주평화통일자문회의의 조직ㆍ직무범위 기타 필요한 사항은 법률로 정한다.\n\n제93조\n①국민경제의 발전을 위한 중요정책의 수립에 관하여 대통령의 자문에 응하기 위하여 국민경제자문회의를 둘 수 있다.\n②국민경제자문회의의 조직ㆍ직무범위 기타 필요한 사항은 법률로 정한다.\n제3관 행정각부\n\n제95조\n국무총리 또는 행정각부의 장은 소관사무에 관하여 법률이나 대통령령의 위임 또는 직권으로 총리령 또는 부령을 발할 수 있다.\n\n제96조\n행정각부의 설치ㆍ조직과 직무범위는 법률로 정한다.\n제4관 감사원\n\n제97조\n국가의 세입ㆍ세출의 결산, 국가 및 법률이 정한 단체의 회계검사와 행정기관 및 공무원의 직무에 관한 감찰을 하기 위하여 대통령 소속하에 감사원을 둔다.\n\n제100조\n감사원의 조직ㆍ직무범위ㆍ감사위원의 자격ㆍ감사대상공무원의 범위 기타 필요한 사항은 법률로 정한다.\n제5장 법원\n\n제67조\n①대통령은 국민의 보통ㆍ평등ㆍ직접ㆍ비밀선거에 의하여 선출한다.\n②제1항의 선거에 있어서 최고득표자가 2인 이상인 때에는 국회의 재적의원 과반수가 출석한 공개회의에서 다수표를 얻은 자를 당선자로 한다.\n③대통령후보자가 1인일 때에는 그 득표수가 선거권자 총수의 3분의 1 이상이 아니면 대통령으로 당선될 수 없다.\n④대통령으로 선거될 수 있는 자는 국회의원의 피선거권이 있고 선거일 현재 40세에 달하여야 한다.\n⑤대통령의 선거에 관한 사항은 법률로 정한다.\n\n제71조\n대통령이 궐위되거나 사고로 인하여 직무를 수행할 수 없을 때에는 국무총리, 법률이 정한 국무위원의 순서로 그 권한을 대행한다.\n\n제74조\n①대통령은 헌법과 법률이 정하는 바에 의하여 국군을 통수한다.\n②국군의 조직과 편성은 법률로 정한다.\n\n제75조\n대통령은 법률에서 구체적으로 범위를 정하여 위임받은 사항과 법률을 집행하기 위하여 필요한 사항에 관하여 대통령령을 발할 수 있다.\n\n제77조\n①대통령은 전시ㆍ사변 또는 이에 준하는 국가비상사태에 있어서 병력으로써 군사상의 필요에 응하거나 공공의 안녕질서를 유지할 필요가 있을 때에는 법률이 정하는 바에 의하여 계엄을 선포할 수 있다.\n②계엄은 비상계엄과 경비계엄으로 한다.\n③비상계엄이 선포된 때에는 법률이 정하는 바에 의하여 영장제도, 언론ㆍ출판ㆍ집회ㆍ결사의 자유, 정부나 법원의 권한에 관하여 특별한 조치를 할 수 있다.\n④계엄을 선포한 때에는 대통령은 지체없이 국회에 통고하여야 한다.\n⑤국회가 재적의원 과반수의 찬성으로 계엄의 해제를 요구한 때에는 대통령은 이를 해제하여야 한다.\n\n제78조\n대통령은 헌법과 법률이 정하는 바에 의하여 공무원을 임면한다.\n\n제79조\n①대통령은 법률이 정하는 바에 의하여 사면ㆍ감형 또는 복권을 명할 수 있다.\n②일반사면을 명하려면 국회의 동의를 얻어야 한다.\n③사면ㆍ감형 및 복권에 관한 사항은 법률로 정한다.\n\n제80조\n대통령은 법률이 정하는 바에 의하여 훈장 기타의 영전을 수여한다.\n\n제83조\n대통령은 국무총리ㆍ국무위원ㆍ행정각부의 장 기타 법률이 정하는 공사의 직을 겸할 수 없다.\n\n제85조\n전직대통령의 신분과 예우에 관하여는 법률로 정한다.\n제2절 행정부\n제1관 국무총리와 국무위원\n\n## Lean 위치\n\n위임 자리. 헌법이 값을 고정하지 않고 `Statute` 매개변수로 남긴 선언이다.\n\n| 조 | 선언 | 파일 | 맡긴 사항 |\n|---|---|---|---|\n| 제89조 | `keyAppointmentsLaw` | `KoreaConstitution/Chapters/Ch04Executive/Administration.lean` | 국무회의 심의를 거쳐 임명할 공무원 |\n| 제90조 ③ | `elderCouncilLaw` | `KoreaConstitution/Chapters/Ch04Executive/Administration.lean` | 국가원로자문회의의 조직ㆍ직무범위 기타 필요한 사항 |\n| 제91조 ③ | `securityCouncilLaw` | `KoreaConstitution/Chapters/Ch04Executive/Administration.lean` | 국가안전보장회의의 조직ㆍ직무범위 기타 필요한 사항 |\n| 제92조 ② | `unificationCouncilLaw` | `KoreaConstitution/Chapters/Ch04Executive/Administration.lean` | 민주평화통일자문회의의 조직ㆍ직무범위 기타 필요한 사항 |\n| 제93조 ② | `economicCouncilLaw` | `KoreaConstitution/Chapters/Ch04Executive/Administration.lean` | 국민경제자문회의의 조직ㆍ직무범위 기타 필요한 사항 |\n| 제95조 | `pmOrdinanceSite` | `KoreaConstitution/Chapters/Ch04Executive/Administration.lean` | 총리령 |\n| 제95조 | `ministryOrdinanceSite` | `KoreaConstitution/Chapters/Ch04Executive/Administration.lean` | 부령 |\n| 제96조 | `ministriesLaw` | `KoreaConstitution/Chapters/Ch04Executive/Administration.lean` | 행정각부의 설치ㆍ조직과 직무범위 |\n| 제97조 | `auditedBodiesLaw` | `KoreaConstitution/Chapters/Ch04Executive/Administration.lean` | 회계검사를 받는 단체 |\n| 제100조 | `boardOfAuditLaw` | `KoreaConstitution/Chapters/Ch04Executive/Administration.lean` | 감사원의 조직ㆍ직무범위ㆍ감사위원의 자격ㆍ감사대상공무원의 범위 기타 필요한 사항 |\n| 제67조 ⑤ | `electionLaw` | `KoreaConstitution/Chapters/Ch04Executive/President1.lean` | 대통령의 선거에 관한 사항 |\n| 제71조 | `actingOrderLaw` | `KoreaConstitution/Chapters/Ch04Executive/President1.lean` | 권한대행 국무위원의 순서 |\n| 제74조 ① | `armedForcesCommandLaw` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 국군 통수의 방법 |\n| 제74조 ② | `armedForcesOrganizationLaw` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 국군의 조직과 편성 |\n| 제75조 | `presidentialDecreeSite` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 대통령령 (위임명령·집행명령) |\n| 제77조 ① | `martialLawProcedureLaw` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 계엄 선포의 요건과 절차 |\n| 제77조 ③ | `specialMeasuresLaw` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 비상계엄하 특별한 조치 |\n| 제78조 | `appointmentLaw` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 공무원 임면 |\n| 제79조 ① | `clemencyGrantLaw` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 사면ㆍ감형 또는 복권을 명하는 방법 |\n| 제79조 ③ | `clemencyMattersLaw` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 사면ㆍ감형 및 복권에 관한 사항 |\n| 제80조 | `honorsLaw` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 훈장 기타의 영전 수여 |\n| 제83조 | `incompatiblePostsLaw` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 대통령이 겸할 수 없는 공사의 직 |\n| 제85조 | `formerPresidentLaw` | `KoreaConstitution/Chapters/Ch04Executive/President2.lean` | 전직대통령의 신분과 예우 |\n\n공직선거법 제16조 ①의 5년 거주는 예시값이며 별도 이슈다. 이 목록의 `electionLaw`는 위임 자리만 가리킨다.\n\n## 현재 선택/가정\n\n각 자리는 헌법이 법률·명령·규칙·국제법에 맡긴 사항이다. 정리에 특정 법률의 숫자를 가정으로 넣지 않았다. 제약을 적지 않은 자리는 `Delegated.constraint`의 기본값(어떤 값이든 허용)을 쓴다. 그 기본값은 별도 이슈다.\n\n## 대안 해석\n\n자리를 위임이 아닌 언급(legality, 예외 조항, 단순 참조)으로 빼거나, 헌법이 스스로 값을 정한다고 읽는 방안.\n\n## 영향\n\n해당 조에서 `Statute`를 인자로 받는 정리. 법률 값은 정리의 가정이 아니다.\n\n## 검토자 질문\n\n표의 각 항목이 헌법이 하위 규범에 맡긴 사항이 맞습니까? 빠지거나 잘못 들어간 항목이 있으면 아니오로 답하고 조문을 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/Administration.lean",
+          "decl": "keyAppointmentsLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/Administration.lean",
+          "decl": "elderCouncilLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/Administration.lean",
+          "decl": "securityCouncilLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/Administration.lean",
+          "decl": "unificationCouncilLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/Administration.lean",
+          "decl": "economicCouncilLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/Administration.lean",
+          "decl": "pmOrdinanceSite"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/Administration.lean",
+          "decl": "ministryOrdinanceSite"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/Administration.lean",
+          "decl": "ministriesLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/Administration.lean",
+          "decl": "auditedBodiesLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/Administration.lean",
+          "decl": "boardOfAuditLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President1.lean",
+          "decl": "electionLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President1.lean",
+          "decl": "actingOrderLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "armedForcesCommandLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "armedForcesOrganizationLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "presidentialDecreeSite"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "martialLawProcedureLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "specialMeasuresLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "appointmentLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "clemencyGrantLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "clemencyMattersLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "honorsLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "incompatiblePostsLaw"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "formerPresidentLaw"
+        }
+      ]
+    },
+    {
+      "key": "del-ch05",
+      "title": "[위임] 제5장 법원 법률에 맡긴 값",
+      "labels": [
+        "검토:법률값",
+        "장:05",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제5장 법원\n\n## 원문 인용\n\n제101조\n①사법권은 법관으로 구성된 법원에 속한다.\n②법원은 최고법원인 대법원과 각급법원으로 조직된다.\n③법관의 자격은 법률로 정한다.\n\n제102조\n①대법원에 부를 둘 수 있다.\n②대법원에 대법관을 둔다. 다만, 법률이 정하는 바에 의하여 대법관이 아닌 법관을 둘 수 있다.\n③대법원과 각급법원의 조직은 법률로 정한다.\n\n제105조\n①대법원장의 임기는 6년으로 하며, 중임할 수 없다.\n②대법관의 임기는 6년으로 하며, 법률이 정하는 바에 의하여 연임할 수 있다.\n③대법원장과 대법관이 아닌 법관의 임기는 10년으로 하며, 법률이 정하는 바에 의하여 연임할 수 있다.\n④법관의 정년은 법률로 정한다.\n\n제106조\n①법관은 탄핵 또는 금고 이상의 형의 선고에 의하지 아니하고는 파면되지 아니하며, 징계처분에 의하지 아니하고는 정직ㆍ감봉 기타 불리한 처분을 받지 아니한다.\n②법관이 중대한 심신상의 장해로 직무를 수행할 수 없을 때에는 법률이 정하는 바에 의하여 퇴직하게 할 수 있다.\n\n제107조\n①법률이 헌법에 위반되는 여부가 재판의 전제가 된 경우에는 법원은 헌법재판소에 제청하여 그 심판에 의하여 재판한다.\n②명령ㆍ규칙 또는 처분이 헌법이나 법률에 위반되는 여부가 재판의 전제가 된 경우에는 대법원은 이를 최종적으로 심사할 권한을 가진다.\n③재판의 전심절차로서 행정심판을 할 수 있다. 행정심판의 절차는 법률로 정하되, 사법절차가 준용되어야 한다.\n\n제108조\n대법원은 법률에 저촉되지 아니하는 범위 안에서 소송에 관한 절차, 법원의 내부규율과 사무처리에 관한 규칙을 제정할 수 있다.\n\n제110조\n①군사재판을 관할하기 위하여 특별법원으로서 군사법원을 둘 수 있다.\n②군사법원의 상고심은 대법원에서 관할한다.\n③군사법원의 조직ㆍ권한 및 재판관의 자격은 법률로 정한다.\n④비상계엄하의 군사재판은 군인ㆍ군무원의 범죄나 군사에 관한 간첩죄의 경우와 초병ㆍ초소ㆍ유독음식물공급ㆍ포로에 관한 죄 중 법률이 정한 경우에 한하여 단심으로 할 수 있다. 다만, 사형을 선고한 경우에는 그러하지 아니하다.\n제6장 헌법재판소\n\n## Lean 위치\n\n위임 자리. 헌법이 값을 고정하지 않고 `Statute` 매개변수로 남긴 선언이다.\n\n| 조 | 선언 | 파일 | 맡긴 사항 |\n|---|---|---|---|\n| 제101조 ③ | `judgeQualification` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 법관의 자격 |\n| 제102조 ② | `nonJusticeJudgesOnSupremeCourt` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 대법원에 두는 대법관이 아닌 법관 |\n| 제102조 ③ | `courtOrganization` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 대법원과 각급법원의 조직 |\n|  | `renewalRule` | `KoreaConstitution/Chapters/Ch05Courts.lean` | (매개변수 함수) |\n|  | `justiceRenewal` | `KoreaConstitution/Chapters/Ch05Courts.lean` | (매개변수 함수) |\n|  | `lowerJudgeRenewal` | `KoreaConstitution/Chapters/Ch05Courts.lean` | (매개변수 함수) |\n|  | `justiceRenewalFree` | `KoreaConstitution/Chapters/Ch05Courts.lean` | (매개변수 함수) |\n| 제105조 ④ | `retirementAge` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 법관의 정년 |\n| 제106조 ② | `disabilityRetirement` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 중대한 심신상의 장해로 인한 퇴직 요건 |\n| 제107조 ③ | `adminAppealProcedure` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 행정심판의 절차 |\n| 제108조 | `supremeCourtRules` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 소송에 관한 절차, 법원의 내부규율과 사무처리에 관한 규칙 |\n| 제110조 ③ | `militaryCourtOrganization` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 군사법원의 조직ㆍ권한 |\n| 제110조 ③ | `militaryJudgeQualification` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 군사법원 재판관의 자격 |\n| 제110조 ④ | `singleInstanceOffenses` | `KoreaConstitution/Chapters/Ch05Courts.lean` | 비상계엄하 단심 군사재판의 대상이 되는 초병ㆍ초소ㆍ유독음식물공급ㆍ포로에 관한 죄 |\n\n법원조직법 제45조 ④의 정년 70/70/65는 예시값이며 별도 이슈다. 이 목록의 `retirementAge`는 위임 자리만 가리킨다.\n\n## 현재 선택/가정\n\n각 자리는 헌법이 법률·명령·규칙·국제법에 맡긴 사항이다. 정리에 특정 법률의 숫자를 가정으로 넣지 않았다. 제약을 적지 않은 자리는 `Delegated.constraint`의 기본값(어떤 값이든 허용)을 쓴다. 그 기본값은 별도 이슈다.\n\n## 대안 해석\n\n자리를 위임이 아닌 언급(legality, 예외 조항, 단순 참조)으로 빼거나, 헌법이 스스로 값을 정한다고 읽는 방안.\n\n## 영향\n\n해당 조에서 `Statute`를 인자로 받는 정리. 법률 값은 정리의 가정이 아니다.\n\n## 검토자 질문\n\n표의 각 항목이 헌법이 하위 규범에 맡긴 사항이 맞습니까? 빠지거나 잘못 들어간 항목이 있으면 아니오로 답하고 조문을 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "judgeQualification"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "nonJusticeJudgesOnSupremeCourt"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "courtOrganization"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "renewalRule"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "justiceRenewal"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "lowerJudgeRenewal"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "justiceRenewalFree"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "retirementAge"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "disabilityRetirement"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "adminAppealProcedure"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "supremeCourtRules"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "militaryCourtOrganization"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "militaryJudgeQualification"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "singleInstanceOffenses"
+        }
+      ]
+    },
+    {
+      "key": "del-ch06",
+      "title": "[위임] 제6장 헌법재판소 법률에 맡긴 값",
+      "labels": [
+        "검토:법률값",
+        "장:06",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제6장 헌법재판소\n\n## 원문 인용\n\n제111조\n①헌법재판소는 다음 사항을 관장한다.\n1. 법원의 제청에 의한 법률의 위헌여부 심판\n2. 탄핵의 심판\n3. 정당의 해산 심판\n4. 국가기관 상호간, 국가기관과 지방자치단체간 및 지방자치단체 상호간의 권한쟁의에 관한 심판\n5. 법률이 정하는 헌법소원에 관한 심판\n②헌법재판소는 법관의 자격을 가진 9인의 재판관으로 구성하며, 재판관은 대통령이 임명한다.\n③제2항의 재판관중 3인은 국회에서 선출하는 자를, 3인은 대법원장이 지명하는 자를 임명한다.\n④헌법재판소의 장은 국회의 동의를 얻어 재판관 중에서 대통령이 임명한다.\n\n제112조\n①헌법재판소 재판관의 임기는 6년으로 하며, 법률이 정하는 바에 의하여 연임할 수 있다.\n②헌법재판소 재판관은 정당에 가입하거나 정치에 관여할 수 없다.\n③헌법재판소 재판관은 탄핵 또는 금고 이상의 형의 선고에 의하지 아니하고는 파면되지 아니한다.\n\n제113조\n①헌법재판소에서 법률의 위헌결정, 탄핵의 결정, 정당해산의 결정 또는 헌법소원에 관한 인용결정을 할 때에는 재판관 6인 이상의 찬성이 있어야 한다.\n②헌법재판소는 법률에 저촉되지 아니하는 범위 안에서 심판에 관한 절차, 내부규율과 사무처리에 관한 규칙을 제정할 수 있다.\n③헌법재판소의 조직과 운영 기타 필요한 사항은 법률로 정한다.\n제7장 선거관리\n\n## Lean 위치\n\n위임 자리. 헌법이 값을 고정하지 않고 `Statute` 매개변수로 남긴 선언이다.\n\n| 조 | 선언 | 파일 | 맡긴 사항 |\n|---|---|---|---|\n| 제111조 ① | `complaintScope` | `KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean` | 헌법소원 (심판 대상이 되는 범위) |\n| 제112조 ① | `reappointment` | `KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean` | 헌법재판소 재판관의 연임 |\n| 제113조 ② | `ccRules` | `KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean` | 심판에 관한 절차, 내부규율과 사무처리에 관한 규칙 |\n| 제113조 ③ | `ccOrganization` | `KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean` | 헌법재판소의 조직과 운영 기타 필요한 사항 |\n\n## 현재 선택/가정\n\n각 자리는 헌법이 법률·명령·규칙·국제법에 맡긴 사항이다. 정리에 특정 법률의 숫자를 가정으로 넣지 않았다. 제약을 적지 않은 자리는 `Delegated.constraint`의 기본값(어떤 값이든 허용)을 쓴다. 그 기본값은 별도 이슈다.\n\n## 대안 해석\n\n자리를 위임이 아닌 언급(legality, 예외 조항, 단순 참조)으로 빼거나, 헌법이 스스로 값을 정한다고 읽는 방안.\n\n## 영향\n\n해당 조에서 `Statute`를 인자로 받는 정리. 법률 값은 정리의 가정이 아니다.\n\n## 검토자 질문\n\n표의 각 항목이 헌법이 하위 규범에 맡긴 사항이 맞습니까? 빠지거나 잘못 들어간 항목이 있으면 아니오로 답하고 조문을 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "decl": "complaintScope"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "decl": "reappointment"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "decl": "ccRules"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "decl": "ccOrganization"
+        }
+      ]
+    },
+    {
+      "key": "del-ch07",
+      "title": "[위임] 제7장 선거관리 법률에 맡긴 값",
+      "labels": [
+        "검토:법률값",
+        "장:07",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제7장 선거관리\n\n## 원문 인용\n\n제114조\n①선거와 국민투표의 공정한 관리 및 정당에 관한 사무를 처리하기 위하여 선거관리위원회를 둔다.\n②중앙선거관리위원회는 대통령이 임명하는 3인, 국회에서 선출하는 3인과 대법원장이 지명하는 3인의 위원으로 구성한다. 위원장은 위원 중에서 호선한다.\n③위원의 임기는 6년으로 한다.\n④위원은 정당에 가입하거나 정치에 관여할 수 없다.\n⑤위원은 탄핵 또는 금고 이상의 형의 선고에 의하지 아니하고는 파면되지 아니한다.\n⑥중앙선거관리위원회는 법령의 범위 안에서 선거관리ㆍ국민투표관리 또는 정당사무에 관한 규칙을 제정할 수 있으며, 법률에 저촉되지 아니하는 범위 안에서 내부규율에 관한 규칙을 제정할 수 있다.\n⑦각급 선거관리위원회의 조직ㆍ직무범위 기타 필요한 사항은 법률로 정한다.\n\n제116조\n①선거운동은 각급 선거관리위원회의 관리하에 법률이 정하는 범위 안에서 하되, 균등한 기회가 보장되어야 한다.\n②선거에 관한 경비는 법률이 정하는 경우를 제외하고는 정당 또는 후보자에게 부담시킬 수 없다.\n제8장 지방자치\n\n## Lean 위치\n\n위임 자리. 헌법이 값을 고정하지 않고 `Statute` 매개변수로 남긴 선언이다.\n\n| 조 | 선언 | 파일 | 맡긴 사항 |\n|---|---|---|---|\n| 제114조 ⑥ | `managementRules` | `KoreaConstitution/Chapters/Ch07Elections.lean` | 선거관리ㆍ국민투표관리 또는 정당사무에 관한 규칙 |\n| 제114조 ⑥ | `internalRules` | `KoreaConstitution/Chapters/Ch07Elections.lean` | 내부규율에 관한 규칙 |\n| 제114조 ⑦ | `lowerCommissions` | `KoreaConstitution/Chapters/Ch07Elections.lean` | 각급 선거관리위원회의 조직ㆍ직무범위 기타 필요한 사항 |\n| 제116조 ① | `campaignRange` | `KoreaConstitution/Chapters/Ch07Elections.lean` | 선거운동의 범위 |\n| 제116조 ② | `costExceptions` | `KoreaConstitution/Chapters/Ch07Elections.lean` | 정당 또는 후보자에게 부담시킬 수 있는 선거 경비 |\n\n## 현재 선택/가정\n\n각 자리는 헌법이 법률·명령·규칙·국제법에 맡긴 사항이다. 정리에 특정 법률의 숫자를 가정으로 넣지 않았다. 제약을 적지 않은 자리는 `Delegated.constraint`의 기본값(어떤 값이든 허용)을 쓴다. 그 기본값은 별도 이슈다.\n\n## 대안 해석\n\n자리를 위임이 아닌 언급(legality, 예외 조항, 단순 참조)으로 빼거나, 헌법이 스스로 값을 정한다고 읽는 방안.\n\n## 영향\n\n해당 조에서 `Statute`를 인자로 받는 정리. 법률 값은 정리의 가정이 아니다.\n\n## 검토자 질문\n\n표의 각 항목이 헌법이 하위 규범에 맡긴 사항이 맞습니까? 빠지거나 잘못 들어간 항목이 있으면 아니오로 답하고 조문을 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch07Elections.lean",
+          "decl": "managementRules"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch07Elections.lean",
+          "decl": "internalRules"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch07Elections.lean",
+          "decl": "lowerCommissions"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch07Elections.lean",
+          "decl": "campaignRange"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch07Elections.lean",
+          "decl": "costExceptions"
+        }
+      ]
+    },
+    {
+      "key": "del-ch08",
+      "title": "[위임] 제8장 지방자치 법률에 맡긴 값",
+      "labels": [
+        "검토:법률값",
+        "장:08",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제8장 지방자치\n\n## 원문 인용\n\n제117조\n①지방자치단체는 주민의 복리에 관한 사무를 처리하고 재산을 관리하며, 법령의 범위 안에서 자치에 관한 규정을 제정할 수 있다.\n②지방자치단체의 종류는 법률로 정한다.\n\n제118조\n①지방자치단체에 의회를 둔다.\n②지방의회의 조직ㆍ권한ㆍ의원선거와 지방자치단체의 장의 선임방법 기타 지방자치단체의 조직과 운영에 관한 사항은 법률로 정한다.\n제9장 경제\n\n## Lean 위치\n\n위임 자리. 헌법이 값을 고정하지 않고 `Statute` 매개변수로 남긴 선언이다.\n\n| 조 | 선언 | 파일 | 맡긴 사항 |\n|---|---|---|---|\n| 제117조 ② | `localKinds` | `KoreaConstitution/Chapters/Ch08LocalAutonomy.lean` | 지방자치단체의 종류 |\n| 제118조 ② | `localOrganization` | `KoreaConstitution/Chapters/Ch08LocalAutonomy.lean` | 지방의회의 조직ㆍ권한ㆍ의원선거와 지방자치단체의 장의 선임방법 기타 조직과 운영에 관한 사항 |\n\n## 현재 선택/가정\n\n각 자리는 헌법이 법률·명령·규칙·국제법에 맡긴 사항이다. 정리에 특정 법률의 숫자를 가정으로 넣지 않았다. 제약을 적지 않은 자리는 `Delegated.constraint`의 기본값(어떤 값이든 허용)을 쓴다. 그 기본값은 별도 이슈다.\n\n## 대안 해석\n\n자리를 위임이 아닌 언급(legality, 예외 조항, 단순 참조)으로 빼거나, 헌법이 스스로 값을 정한다고 읽는 방안.\n\n## 영향\n\n해당 조에서 `Statute`를 인자로 받는 정리. 법률 값은 정리의 가정이 아니다.\n\n## 검토자 질문\n\n표의 각 항목이 헌법이 하위 규범에 맡긴 사항이 맞습니까? 빠지거나 잘못 들어간 항목이 있으면 아니오로 답하고 조문을 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch08LocalAutonomy.lean",
+          "decl": "localKinds"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch08LocalAutonomy.lean",
+          "decl": "localOrganization"
+        }
+      ]
+    },
+    {
+      "key": "del-ch09",
+      "title": "[위임] 제9장 경제 법률에 맡긴 값",
+      "labels": [
+        "검토:법률값",
+        "장:09",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제9장 경제\n\n## 원문 인용\n\n제120조\n①광물 기타 중요한 지하자원ㆍ수산자원ㆍ수력과 경제상 이용할 수 있는 자연력은 법률이 정하는 바에 의하여 일정한 기간 그 채취ㆍ개발 또는 이용을 특허할 수 있다.\n②국토와 자원은 국가의 보호를 받으며, 국가는 그 균형있는 개발과 이용을 위하여 필요한 계획을 수립한다.\n\n제121조\n①국가는 농지에 관하여 경자유전의 원칙이 달성될 수 있도록 노력하여야 하며, 농지의 소작제도는 금지된다.\n②농업생산성의 제고와 농지의 합리적인 이용을 위하거나 불가피한 사정으로 발생하는 농지의 임대차와 위탁경영은 법률이 정하는 바에 의하여 인정된다.\n\n제122조\n국가는 국민 모두의 생산 및 생활의 기반이 되는 국토의 효율적이고 균형있는 이용ㆍ개발과 보전을 위하여 법률이 정하는 바에 의하여 그에 관한 필요한 제한과 의무를 과할 수 있다.\n\n제124조\n국가는 건전한 소비행위를 계도하고 생산품의 품질향상을 촉구하기 위한 소비자보호운동을 법률이 정하는 바에 의하여 보장한다.\n\n제126조\n국방상 또는 국민경제상 긴절한 필요로 인하여 법률이 정하는 경우를 제외하고는, 사영기업을 국유 또는 공유로 이전하거나 그 경영을 통제 또는 관리할 수 없다.\n\n## Lean 위치\n\n위임 자리. 헌법이 값을 고정하지 않고 `Statute` 매개변수로 남긴 선언이다.\n\n| 조 | 선언 | 파일 | 맡긴 사항 |\n|---|---|---|---|\n| 제120조 ① | `concessionRule` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 자원 이용 특허의 요건과 기간 |\n| 제121조 ② | `farmlandRecognition` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 농지의 임대차와 위탁경영을 인정하는 범위 |\n| 제122조 | `landUseMeasures` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 국토의 이용ㆍ개발과 보전을 위한 제한과 의무 |\n| 제124조 | `consumerProtectionGuarantee` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 소비자보호운동의 보장 |\n| 제126조 | `privateEnterpriseCases` | `KoreaConstitution/Chapters/Ch09Economy.lean` | 사영기업의 국유ㆍ공유 이전과 경영 통제ㆍ관리를 할 수 있는 경우 |\n\n## 현재 선택/가정\n\n각 자리는 헌법이 법률·명령·규칙·국제법에 맡긴 사항이다. 정리에 특정 법률의 숫자를 가정으로 넣지 않았다. 제약을 적지 않은 자리는 `Delegated.constraint`의 기본값(어떤 값이든 허용)을 쓴다. 그 기본값은 별도 이슈다.\n\n## 대안 해석\n\n자리를 위임이 아닌 언급(legality, 예외 조항, 단순 참조)으로 빼거나, 헌법이 스스로 값을 정한다고 읽는 방안.\n\n## 영향\n\n해당 조에서 `Statute`를 인자로 받는 정리. 법률 값은 정리의 가정이 아니다.\n\n## 검토자 질문\n\n표의 각 항목이 헌법이 하위 규범에 맡긴 사항이 맞습니까? 빠지거나 잘못 들어간 항목이 있으면 아니오로 답하고 조문을 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "concessionRule"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "farmlandRecognition"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "landUseMeasures"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "consumerProtectionGuarantee"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "privateEnterpriseCases"
+        }
+      ]
+    },
+    {
+      "key": "del-retirement",
+      "title": "[법률값] 법원조직법 정년 70/70/65",
+      "labels": [
+        "검토:법률값",
+        "장:05",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제105조 ④\n\n## 원문 인용\n\n제105조\n①대법원장의 임기는 6년으로 하며, 중임할 수 없다.\n②대법관의 임기는 6년으로 하며, 법률이 정하는 바에 의하여 연임할 수 있다.\n③대법원장과 대법관이 아닌 법관의 임기는 10년으로 하며, 법률이 정하는 바에 의하여 연임할 수 있다.\n④법관의 정년은 법률로 정한다.\n\n## Lean 위치\n\n`illustrativeRetirement` — `KoreaConstitution/Chapters/Ch05Courts.lean`. 위임 자리 자체는 `retirementAge`이며 제5장 위임 이슈에서 본다.\n\n## 현재 선택/가정\n\n예시 법률값으로 대법원장·대법관 70세, 그 밖의 법관 65세를 적고 출처를 「법원조직법 제45조 ④ (예시값)」이라고 달았다. 정리의 가정은 아니고 example에서만 쓴다. 이 저장소는 현행 조문과 대조하지 않았다.\n\n## 대안 해석\n\n숫자를 비우거나, 확인된 현행 조문으로 고치는 방안.\n\n## 영향\n\n`firstTermTenure`를 이 값으로 계산하는 example.\n\n## 검토자 질문\n\n대법원장·대법관 70세, 그 밖의 법관 65세가 지금 인용한 법원조직법 조문의 내용과 같습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "illustrativeRetirement"
+        }
+      ]
+    },
+    {
+      "key": "del-residence",
+      "title": "[법률값] 공직선거법 국내 거주 5년",
+      "labels": [
+        "검토:법률값",
+        "장:04",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제67조 ④·⑤\n\n## 원문 인용\n\n제67조\n①대통령은 국민의 보통ㆍ평등ㆍ직접ㆍ비밀선거에 의하여 선출한다.\n②제1항의 선거에 있어서 최고득표자가 2인 이상인 때에는 국회의 재적의원 과반수가 출석한 공개회의에서 다수표를 얻은 자를 당선자로 한다.\n③대통령후보자가 1인일 때에는 그 득표수가 선거권자 총수의 3분의 1 이상이 아니면 대통령으로 당선될 수 없다.\n④대통령으로 선거될 수 있는 자는 국회의원의 피선거권이 있고 선거일 현재 40세에 달하여야 한다.\n⑤대통령의 선거에 관한 사항은 법률로 정한다.\n\n## Lean 위치\n\n`residenceStatuteExample` — `KoreaConstitution/Chapters/Ch04Executive/President1.lean`. 위임 자리는 `electionLaw`이며 제4장 위임 이슈에서 본다.\n\n## 현재 선택/가정\n\n예시 법률값으로 국내 거주 5년 이상을 적고 출처를 「공직선거법 제16조 ① (예시)」라고 달았다. 정리의 가정은 아니다. 현행 조문과 대조하지 않았다.\n\n## 대안 해석\n\n거주 기간을 비우거나, 확인된 현행 조문으로 고치는 방안.\n\n## 영향\n\n`FullyEligible` example.\n\n## 검토자 질문\n\n대통령 피선거권의 국내 거주 요건을 5년 이상으로 적은 것이 지금 인용한 공직선거법 조문과 같습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President1.lean",
+          "decl": "residenceStatuteExample"
+        }
+      ]
+    },
+    {
+      "key": "del-constraint",
+      "title": "[법률값] 위임 제약의 기본값은 항상 참",
+      "labels": [
+        "검토:법률값",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n위임 자리 공통\n\n## 원문 인용\n\n「법률로 정한다」처럼 헌법이 값을 맡기면서, 그 값에 헌법이 스스로 건 조건이 조문마다 다르다. 예: 제41조 ② 「200인 이상」.\n\n## Lean 위치\n\n`Delegated.constraint` — `KoreaConstitution/Core/Delegation.lean`\n\n## 현재 선택/가정\n\n제약을 적지 않으면 기본값이 `fun _ => True`이다. 어떤 법률 값이든 `Statute.Respects`가 된다.\n\n## 대안 해석\n\n기본값을 두지 않고, 제약 없음을 선언마다 적게 하는 방안. 또는 맡긴 사항이면 헌법상 조건이 없다고 보는 지금의 읽기를 유지하는 방안.\n\n## 영향\n\n`Statute.Respects`와, 제약을 따로 적지 않은 모든 `Delegated` 정의.\n\n## 검토자 질문\n\n헌법이 추가 조건을 적지 않은 위임은 어떤 법률 값이든 헌법에 맞는 것으로 두는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Core/Delegation.lean",
+          "decl": "Delegated"
+        }
+      ]
+    },
+    {
+      "key": "cls-12",
+      "title": "[분류] 제12조 B→A 채택",
+      "labels": [
+        "검토:분류",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제12조\n\n## 원문 인용\n\n제12조\n①모든 국민은 신체의 자유를 가진다. 누구든지 법률에 의하지 아니하고는 체포ㆍ구속ㆍ압수ㆍ수색 또는 심문을 받지 아니하며, 법률과 적법한 절차에 의하지 아니하고는 처벌ㆍ보안처분 또는 강제노역을 받지 아니한다.\n②모든 국민은 고문을 받지 아니하며, 형사상 자기에게 불리한 진술을 강요당하지 아니한다.\n③체포ㆍ구속ㆍ압수 또는 수색을 할 때에는 적법한 절차에 따라 검사의 신청에 의하여 법관이 발부한 영장을 제시하여야 한다. 다만, 현행범인인 경우와 장기 3년 이상의 형에 해당하는 죄를 범하고 도피 또는 증거인멸의 염려가 있을 때에는 사후에 영장을 청구할 수 있다.\n④누구든지 체포 또는 구속을 당한 때에는 즉시 변호인의 조력을 받을 권리를 가진다. 다만, 형사피고인이 스스로 변호인을 구할 수 없을 때에는 법률이 정하는 바에 의하여 국가가 변호인을 붙인다.\n⑤누구든지 체포 또는 구속의 이유와 변호인의 조력을 받을 권리가 있음을 고지받지 아니하고는 체포 또는 구속을 당하지 아니한다. 체포 또는 구속을 당한 자의 가족등 법률이 정하는 자에게는 그 이유와 일시ㆍ장소가 지체없이 통지되어야 한다.\n⑥누구든지 체포 또는 구속을 당한 때에는 적부의 심사를 법원에 청구할 권리를 가진다.\n⑦피고인의 자백이 고문ㆍ폭행ㆍ협박ㆍ구속의 부당한 장기화 또는 기망 기타의 방법에 의하여 자의로 진술된 것이 아니라고 인정될 때 또는 정식재판에 있어서 피고인의 자백이 그에게 불리한 유일한 증거일 때에는 이를 유죄의 증거로 삼거나 이를 이유로 처벌할 수 없다.\n\n## Lean 위치\n\n`workList`의 `(12, …)` — `KoreaConstitution/Chapters/Ch02Rights.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 채택했다. 이전 B, 현재 A. 이유: ③ 영장 예외(현행범, 장기 3년 이상+도피·증거인멸 염려), ⑤ 고지 두 요건, ⑦ 자백 배제, ① 법률 근거가 사실관계에 대해 판정 가능한 규칙이고 단위가 이를 정리로 증명한다(art12_1, art12_3, art12_5, art12_7). '적법한 절차'와 자백의 임의성은 계속 술어로 남는다.\n\n## 대안 해석\n\n기각하고 B를 유지하는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제12조를 A로 바꾼 채택이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "worklist": 12
+        }
+      ]
+    },
+    {
+      "key": "cls-13",
+      "title": "[분류] 제13조 B→A 채택",
+      "labels": [
+        "검토:분류",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제13조\n\n## 원문 인용\n\n제13조\n①모든 국민은 행위시의 법률에 의하여 범죄를 구성하지 아니하는 행위로 소추되지 아니하며, 동일한 범죄에 대하여 거듭 처벌받지 아니한다.\n②모든 국민은 소급입법에 의하여 참정권의 제한을 받거나 재산권을 박탈당하지 아니한다.\n③모든 국민은 자기의 행위가 아닌 친족의 행위로 인하여 불이익한 처우를 받지 아니한다.\n\n## Lean 위치\n\n`workList`의 `(13, …)` — `KoreaConstitution/Chapters/Ch02Rights.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 채택했다. 이전 B, 현재 A. 이유: ① 행위시 법률 기준(시행일·폐지일과 행위일 비교), 일사부재리, ② 소급입법 금지, ③ 연좌제 금지가 날짜와 Bool 사실로 판정된다(art13_1_no_law_no_crime, art13_1_repealed_before_act, art13_2_overrides_37_2 등).\n\n## 대안 해석\n\n기각하고 B를 유지하는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제13조를 A로 바꾼 채택이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "worklist": 13
+        }
+      ]
+    },
+    {
+      "key": "cls-27",
+      "title": "[분류] 제27조 B→A 채택",
+      "labels": [
+        "검토:분류",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제27조\n\n## 원문 인용\n\n제27조\n①모든 국민은 헌법과 법률이 정한 법관에 의하여 법률에 의한 재판을 받을 권리를 가진다.\n②군인 또는 군무원이 아닌 국민은 대한민국의 영역 안에서는 중대한 군사상 기밀ㆍ초병ㆍ초소ㆍ유독음식물공급ㆍ포로ㆍ군용물에 관한 죄중 법률이 정한 경우와 비상계엄이 선포된 경우를 제외하고는 군사법원의 재판을 받지 아니한다.\n③모든 국민은 신속한 재판을 받을 권리를 가진다. 형사피고인은 상당한 이유가 없는 한 지체없이 공개재판을 받을 권리를 가진다.\n④형사피고인은 유죄의 판결이 확정될 때까지는 무죄로 추정된다.\n⑤형사피해자는 법률이 정하는 바에 의하여 당해 사건의 재판절차에서 진술할 수 있다.\n\n## Lean 위치\n\n`workList`의 `(27, …)` — `KoreaConstitution/Chapters/Ch02Rights.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 채택했다. 이전 B, 현재 A. 이유: ② 일반 국민의 군사재판 제외와 열거된 예외·비상계엄, ④ 확정판결 전 무죄추정이 판정 가능한 규칙이고 증명되었다(art27_2_*, art27_4_only_final_conviction). ① '법률에 의한 재판', ③ '신속한 재판'은 술어로 남는다(조 안에서 갈림).\n\n## 대안 해석\n\n기각하고 B를 유지하는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제27조를 A로 바꾼 채택이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "worklist": 27
+        }
+      ]
+    },
+    {
+      "key": "cls-28",
+      "title": "[분류] 제28조 B→A 채택",
+      "labels": [
+        "검토:분류",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제28조\n\n## 원문 인용\n\n제28조\n형사피의자 또는 형사피고인으로서 구금되었던 자가 법률이 정하는 불기소처분을 받거나 무죄판결을 받은 때에는 법률이 정하는 바에 의하여 국가에 정당한 보상을 청구할 수 있다.\n\n## Lean 위치\n\n`workList`의 `(28, …)` — `KoreaConstitution/Chapters/Ch02Rights.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 채택했다. 이전 B, 현재 A. 이유: 구금된 형사피의자·피고인이 불기소처분(법률이 정하는 것)이나 무죄판결을 받으면 보상 청구 가능: 법률 값이 주어지면 자격이 판정된다(art28_needs_detention, art28_conviction_excluded, art28_acquittal_claims).\n\n## 대안 해석\n\n기각하고 B를 유지하는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제28조를 A로 바꾼 채택이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "worklist": 28
+        }
+      ]
+    },
+    {
+      "key": "cls-48",
+      "title": "[분류] 제48조 B→A 기각",
+      "labels": [
+        "검토:분류",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제48조\n\n## 원문 인용\n\n제48조\n국회는 의장 1인과 부의장 2인을 선출한다.\n\n## Lean 위치\n\n`workList`의 `(48, …)` — `KoreaConstitution/Chapters/Ch03Assembly.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 기각했다. 분류는 B 그대로다. 이유: 의장 1인·부의장 2인이라는 고정된 수만 있다. 구조 데이터에 이미 들어 있고 사실관계에 적용할 조건이 없어 증명할 내용이 개수 확인(art48_officer_count)뿐이다.\n\n## 대안 해석\n\n제안을 받아 A로 바꾸는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제48조를 B로 유지한 기각이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "worklist": 48
+        }
+      ]
+    },
+    {
+      "key": "cls-71",
+      "title": "[분류] 제71조 B→A 채택",
+      "labels": [
+        "검토:분류",
+        "장:04",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제71조\n\n## 원문 인용\n\n제71조\n대통령이 궐위되거나 사고로 인하여 직무를 수행할 수 없을 때에는 국무총리, 법률이 정한 국무위원의 순서로 그 권한을 대행한다.\n\n## Lean 위치\n\n`workList`의 `(71, …)` — `KoreaConstitution/Chapters/Ch04Executive.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 채택했다. 이전 B, 현재 A. 이유: 권한대행 순서(국무총리 다음 법률이 정한 국무위원 순서)가 결정적인 순서 함수이며 증명되었다(art71_prime_minister_first, art71_then_statutory_order).\n\n## 대안 해석\n\n기각하고 B를 유지하는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제71조를 A로 바꾼 채택이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive.lean",
+          "worklist": 71
+        }
+      ]
+    },
+    {
+      "key": "cls-76",
+      "title": "[분류] 제76조 B→A 채택",
+      "labels": [
+        "검토:분류",
+        "장:04",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제76조\n\n## 원문 인용\n\n제76조\n①대통령은 내우ㆍ외환ㆍ천재ㆍ지변 또는 중대한 재정ㆍ경제상의 위기에 있어서 국가의 안전보장 또는 공공의 안녕질서를 유지하기 위하여 긴급한 조치가 필요하고 국회의 집회를 기다릴 여유가 없을 때에 한하여 최소한으로 필요한 재정ㆍ경제상의 처분을 하거나 이에 관하여 법률의 효력을 가지는 명령을 발할 수 있다.\n②대통령은 국가의 안위에 관계되는 중대한 교전상태에 있어서 국가를 보위하기 위하여 긴급한 조치가 필요하고 국회의 집회가 불가능한 때에 한하여 법률의 효력을 가지는 명령을 발할 수 있다.\n③대통령은 제1항과 제2항의 처분 또는 명령을 한 때에는 지체없이 국회에 보고하여 그 승인을 얻어야 한다.\n④제3항의 승인을 얻지 못한 때에는 그 처분 또는 명령은 그때부터 효력을 상실한다. 이 경우 그 명령에 의하여 개정 또는 폐지되었던 법률은 그 명령이 승인을 얻지 못한 때부터 당연히 효력을 회복한다.\n⑤대통령은 제3항과 제4항의 사유를 지체없이 공포하여야 한다.\n\n## Lean 위치\n\n`workList`의 `(76, …)` — `KoreaConstitution/Chapters/Ch04Executive.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 채택했다. 이전 B, 현재 A. 이유: ④ 승인을 얻지 못하면 그때부터 효력 상실, 개정·폐지되었던 법률의 회복, ③ 국회 보고 의무가 시간 순서 정리로 증명되었다(art76_rejected_loses_effect, art76_rejection_not_retroactive, art76_law_revives). ①② 발동 요건('중대한 … 위기', '국회의 집회를 기다릴 여유가 없을 때')은 술어로 남는다(조 안에서 갈림).\n\n## 대안 해석\n\n기각하고 B를 유지하는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제76조를 A로 바꾼 채택이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive.lean",
+          "worklist": 76
+        }
+      ]
+    },
+    {
+      "key": "cls-84",
+      "title": "[분류] 제84조 A→B 기각",
+      "labels": [
+        "검토:분류",
+        "장:04",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제84조\n\n## 원문 인용\n\n제84조\n대통령은 내란 또는 외환의 죄를 범한 경우를 제외하고는 재직 중 형사상의 소추를 받지 아니한다.\n\n## Lean 위치\n\n`workList`의 `(84, …)` — `KoreaConstitution/Chapters/Ch04Executive.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 기각했다. 분류는 A 그대로다. 이유: 재직 중 + 내란·외환이 아닌 죄 → 소추 불가라는 규칙이 재직 여부와 죄의 종류로 판정되고 증명되었다(art84_in_office_iff, art84_after_tenure). 구조 데이터로만 두면 이 판정이 사라진다.\n\n## 대안 해석\n\n제안을 받아 B로 바꾸는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제84조를 A로 유지한 기각이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive.lean",
+          "worklist": 84
+        }
+      ]
+    },
+    {
+      "key": "cls-89",
+      "title": "[분류] 제89조 A→B 채택",
+      "labels": [
+        "검토:분류",
+        "장:04",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제89조\n\n## 원문 인용\n\n제89조\n다음 사항은 국무회의의 심의를 거쳐야 한다.\n1. 국정의 기본계획과 정부의 일반정책\n2. 선전ㆍ강화 기타 중요한 대외정책\n3. 헌법개정안ㆍ국민투표안ㆍ조약안ㆍ법률안 및 대통령령안\n4. 예산안ㆍ결산ㆍ국유재산처분의 기본계획ㆍ국가의 부담이 될 계약 기타 재정에 관한 중요사항\n5. 대통령의 긴급명령ㆍ긴급재정경제처분 및 명령 또는 계엄과 그 해제\n6. 군사에 관한 중요사항\n7. 국회의 임시회 집회의 요구\n8. 영전수여\n9. 사면ㆍ감형과 복권\n10. 행정각부간의 권한의 획정\n11. 정부 안의 권한의 위임 또는 배정에 관한 기본계획\n12. 국정처리상황의 평가ㆍ분석\n13. 행정각부의 중요한 정책의 수립과 조정\n14. 정당해산의 제소\n15. 정부에 제출 또는 회부된 정부의 정책에 관계되는 청원의 심사\n16. 검찰총장ㆍ합동참모의장ㆍ각군참모총장ㆍ국립대학교총장ㆍ대사 기타 법률이 정한 공무원과 국영기업체관리자의 임명\n17. 기타 대통령ㆍ국무총리 또는 국무위원이 제출한 사항\n\n## Lean 위치\n\n`workList`의 `(89, …)` — `KoreaConstitution/Chapters/Ch04Executive.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 채택했다. 이전 A, 현재 B. 이유: 17개 심의 사항 목록이 본체다. 정리는 목록 소속 확인(art89_martial_law_needs_deliberation 등)과 호 수 일치뿐이라 구조 데이터에 해당한다.\n\n## 대안 해석\n\n기각하고 A를 유지하는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제89조를 B로 바꾼 채택이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive.lean",
+          "worklist": 89
+        }
+      ]
+    },
+    {
+      "key": "cls-111",
+      "title": "[분류] 제111조 A→B 기각",
+      "labels": [
+        "검토:분류",
+        "장:06",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제111조\n\n## 원문 인용\n\n제111조\n①헌법재판소는 다음 사항을 관장한다.\n1. 법원의 제청에 의한 법률의 위헌여부 심판\n2. 탄핵의 심판\n3. 정당의 해산 심판\n4. 국가기관 상호간, 국가기관과 지방자치단체간 및 지방자치단체 상호간의 권한쟁의에 관한 심판\n5. 법률이 정하는 헌법소원에 관한 심판\n②헌법재판소는 법관의 자격을 가진 9인의 재판관으로 구성하며, 재판관은 대통령이 임명한다.\n③제2항의 재판관중 3인은 국회에서 선출하는 자를, 3인은 대법원장이 지명하는 자를 임명한다.\n④헌법재판소의 장은 국회의 동의를 얻어 재판관 중에서 대통령이 임명한다.\n\n## Lean 위치\n\n`workList`의 `(111, …)` — `KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 기각했다. 분류는 A 그대로다. 이유: 재판관 9인과 대통령·국회·대법원장 각 3인 지명이 제113조 6인 정족수와 결합해 '한 지명권자만으로는 6인에 못 미친다' 같은 산술 정리가 나온다(art111_113_no_single_bloc, art111_113_two_blocs_reach_six).\n\n## 대안 해석\n\n제안을 받아 B로 바꾸는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제111조를 A로 유지한 기각이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "worklist": 111
+        }
+      ]
+    },
+    {
+      "key": "cls-112",
+      "title": "[분류] 제112조 A→B 기각",
+      "labels": [
+        "검토:분류",
+        "장:06",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제112조\n\n## 원문 인용\n\n제112조\n①헌법재판소 재판관의 임기는 6년으로 하며, 법률이 정하는 바에 의하여 연임할 수 있다.\n②헌법재판소 재판관은 정당에 가입하거나 정치에 관여할 수 없다.\n③헌법재판소 재판관은 탄핵 또는 금고 이상의 형의 선고에 의하지 아니하고는 파면되지 아니한다.\n\n## Lean 위치\n\n`workList`의 `(112, …)` — `KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 기각했다. 분류는 A 그대로다. 이유: 임기 6년·연임 가능(제105조와 같은 임기 규칙), 파면 사유가 탄핵과 금고 이상의 형 두 가지뿐이라는 판정(art112_only_two_grounds), 정당 가입 금지가 판정 가능하다. 제105조를 A로 두는 기준과 맞춘다.\n\n## 대안 해석\n\n제안을 받아 B로 바꾸는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제112조를 A로 유지한 기각이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "worklist": 112
+        }
+      ]
+    },
+    {
+      "key": "cls-114",
+      "title": "[분류] 제114조 A→B 기각",
+      "labels": [
+        "검토:분류",
+        "장:07",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제114조\n\n## 원문 인용\n\n제114조\n①선거와 국민투표의 공정한 관리 및 정당에 관한 사무를 처리하기 위하여 선거관리위원회를 둔다.\n②중앙선거관리위원회는 대통령이 임명하는 3인, 국회에서 선출하는 3인과 대법원장이 지명하는 3인의 위원으로 구성한다. 위원장은 위원 중에서 호선한다.\n③위원의 임기는 6년으로 한다.\n④위원은 정당에 가입하거나 정치에 관여할 수 없다.\n⑤위원은 탄핵 또는 금고 이상의 형의 선고에 의하지 아니하고는 파면되지 아니한다.\n⑥중앙선거관리위원회는 법령의 범위 안에서 선거관리ㆍ국민투표관리 또는 정당사무에 관한 규칙을 제정할 수 있으며, 법률에 저촉되지 아니하는 범위 안에서 내부규율에 관한 규칙을 제정할 수 있다.\n⑦각급 선거관리위원회의 조직ㆍ직무범위 기타 필요한 사항은 법률로 정한다.\n\n## Lean 위치\n\n`workList`의 `(114, …)` — `KoreaConstitution/Chapters/Ch07Elections.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 기각했다. 분류는 A 그대로다. 이유: 위원 9인 3·3·3 구성의 과반 산술(art114_no_bloc_majority, art114_two_blocs_majority), 임기 6년, 파면 사유 두 가지가 판정 가능하다. 제111조와 같은 기준.\n\n## 대안 해석\n\n제안을 받아 B로 바꾸는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제114조를 A로 유지한 기각이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch07Elections.lean",
+          "worklist": 114
+        }
+      ]
+    },
+    {
+      "key": "cls-11",
+      "title": "[분류] 제11조 C→③ 분리 기각",
+      "labels": [
+        "검토:분류",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제11조\n\n## 원문 인용\n\n제11조\n①모든 국민은 법 앞에 평등하다. 누구든지 성별ㆍ종교 또는 사회적 신분에 의하여 정치적ㆍ경제적ㆍ사회적ㆍ문화적 생활의 모든 영역에 있어서 차별을 받지 아니한다.\n②사회적 특수계급의 제도는 인정되지 아니하며, 어떠한 형태로도 이를 창설할 수 없다.\n③훈장등의 영전은 이를 받은 자에게만 효력이 있고, 어떠한 특권도 이에 따르지 아니한다.\n\n## Lean 위치\n\n`workList`의 `(11, …)` — `KoreaConstitution/Chapters/Ch02Rights.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 기각했다. 분류는 C 그대로다. 이유: ③ 영전 일신전속·특권 불수반은 판정 가능하고 증명되었으나(art11_3_not_transferable, art11_3_privilege_violates) 조의 중심은 ① 평등과 '차별'이라는 개방적 술어다. 조 단위 분류는 C로 두고 ③을 증명된 부분으로 기록한다.\n\n## 대안 해석\n\n제안을 받아 ③ 분리로 바꾸는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제11조를 C로 유지한 기각이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "worklist": 11
+        }
+      ]
+    },
+    {
+      "key": "cls-16",
+      "title": "[분류] 제16조 C→B 채택",
+      "labels": [
+        "검토:분류",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제16조\n\n## 원문 인용\n\n제16조\n모든 국민은 주거의 자유를 침해받지 아니한다. 주거에 대한 압수나 수색을 할 때에는 검사의 신청에 의하여 법관이 발부한 영장을 제시하여야 한다.\n\n## Lean 위치\n\n`workList`의 `(16, …)` — `KoreaConstitution/Chapters/Ch02Rights.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 채택했다. 이전 C, 현재 B. 이유: 작동하는 내용은 주거 압수·수색에 검사의 신청과 법관이 발부한 영장이 필요하다는 권한 배분이다(WarrantRule 데이터, art16_measures_subset_art12). 제12조 ③ 같은 수치 예외가 없어 증명 조는 아니고 구조로 올린다.\n\n## 대안 해석\n\n기각하고 C를 유지하는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제16조를 B로 바꾼 채택이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "worklist": 16
+        }
+      ]
+    },
+    {
+      "key": "cls-31",
+      "title": "[분류] 제31조 C→B 채택",
+      "labels": [
+        "검토:분류",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제31조\n\n## 원문 인용\n\n제31조\n①모든 국민은 능력에 따라 균등하게 교육을 받을 권리를 가진다.\n②모든 국민은 그 보호하는 자녀에게 적어도 초등교육과 법률이 정하는 교육을 받게 할 의무를 진다.\n③의무교육은 무상으로 한다.\n④교육의 자주성ㆍ전문성ㆍ정치적 중립성 및 대학의 자율성은 법률이 정하는 바에 의하여 보장된다.\n⑤국가는 평생교육을 진흥하여야 한다.\n⑥학교교육 및 평생교육을 포함한 교육제도와 그 운영, 교육재정 및 교원의 지위에 관한 기본적인 사항은 법률로 정한다.\n\n## Lean 위치\n\n`workList`의 `(31, …)` — `KoreaConstitution/Chapters/Ch02Rights.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 채택했다. 이전 C, 현재 B. 이유: ② 보호자의 초등교육·법률이 정하는 교육을 받게 할 의무, ③ 의무교육 무상, ⑥ 법률 위임이 의무 배분으로 기록되고 일부 판정이 증명되었다(art31_2_primary_always, art31_3_primary_free). ① '능력에 따라 균등하게', ④ 자주성·전문성은 술어로 남는다.\n\n## 대안 해석\n\n기각하고 C를 유지하는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제31조를 B로 바꾼 채택이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "worklist": 31
+        }
+      ]
+    },
+    {
+      "key": "cls-37",
+      "title": "[분류] 제37조 C→A 기각",
+      "labels": [
+        "검토:분류",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제37조\n\n## 원문 인용\n\n제37조\n①국민의 자유와 권리는 헌법에 열거되지 아니한 이유로 경시되지 아니한다.\n②국민의 모든 자유와 권리는 국가안전보장ㆍ질서유지 또는 공공복리를 위하여 필요한 경우에 한하여 법률로써 제한할 수 있으며, 제한하는 경우에도 자유와 권리의 본질적인 내용을 침해할 수 없다.\n\n## Lean 위치\n\n`workList`의 `(37, …)` — `KoreaConstitution/Chapters/Ch02Rights.lean`. 이유 전문은 `source/reclassification.csv`.\n\n## 현재 선택/가정\n\n제안을 기각했다. 분류는 C 그대로다. 이유: ② 제한의 필요조건(법률, 세 목적 중 하나)은 증명되지만(art37_2_every_right_needs_statute, art37_2_every_right_needs_purpose) 허용 여부는 '필요한 경우'와 '본질적인 내용'이라는 개방적 술어에 달려 있어 결론이 판정되지 않는다.\n\n## 대안 해석\n\n제안을 받아 A로 바꾸는 방안.\n\n## 영향\n\n그 조의 정리와 `workList_matches`. 분류를 바꾸면 그 조에서 요구하는 증명·구조·술어의 모양이 바뀐다.\n\n## 검토자 질문\n\n제37조를 C로 유지한 기각이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "worklist": 37
+        }
+      ]
+    },
+    {
+      "key": "cls-49",
+      "title": "[분류] 제49조는 예외 조항이지 위임이 아님",
+      "labels": [
+        "검토:분류",
+        "검토:번역충실성",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제49조\n\n## 원문 인용\n\n제49조\n국회는 헌법 또는 법률에 특별한 규정이 없는 한 재적의원 과반수의 출석과 출석의원 과반수의 찬성으로 의결한다. 가부동수인 때에는 부결된 것으로 본다.\n\n## Lean 위치\n\n`generalQuorum` — `KoreaConstitution/Chapters/Ch03Assembly.lean`. 문구 분류는 생성기 `scripts/gen_text.py`의 `exceptionClause`이고, 생성된 `Text.statuteMentions`에 들어 있다.\n\n## 현재 선택/가정\n\n「헌법 또는 법률에 특별한 규정이 없는 한」을 법률에 내용을 맡기는 위임이 아니라, 다른 정족수가 있으면 일반 정족수를 적용하지 않는다는 예외 조항으로 분류했다.\n\n## 대안 해석\n\n이 문구도 「법률로 정한다」와 같은 위임 자리로 세는 방안.\n\n## 영향\n\n`generalQuorum`, `art49_specials_differ`, `specialQuorums`.\n\n## 검토자 질문\n\n제49조의 「헌법 또는 법률에 특별한 규정이 없는 한」을 위임이 아닌 예외 조항으로 분류한 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "generalQuorum"
+        }
+      ]
+    },
+    {
+      "key": "int-fraction",
+      "title": "[해석] 과반수와 3분의 2의 홀수 처리",
+      "labels": [
+        "검토:해석가정",
+        "검토:번역충실성",
+        "장:03",
+        "장:04",
+        "장:06",
+        "장:10",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n정족수 공통 (제49조, 제53조 ④, 제64조 ③, 제65조 ②, 제130조 ① 등)\n\n## 원문 인용\n\n제49조\n국회는 헌법 또는 법률에 특별한 규정이 없는 한 재적의원 과반수의 출석과 출석의원 과반수의 찬성으로 의결한다. 가부동수인 때에는 부결된 것으로 본다.\n\n제53조\n①국회에서 의결된 법률안은 정부에 이송되어 15일 이내에 대통령이 공포한다.\n②법률안에 이의가 있을 때에는 대통령은 제1항의 기간내에 이의서를 붙여 국회로 환부하고, 그 재의를 요구할 수 있다. 국회의 폐회 중에도 또한 같다.\n③대통령은 법률안의 일부에 대하여 또는 법률안을 수정하여 재의를 요구할 수 없다.\n④재의의 요구가 있을 때에는 국회는 재의에 붙이고, 재적의원 과반수의 출석과 출석의원 3분의 2 이상의 찬성으로 전과 같은 의결을 하면 그 법률안은 법률로서 확정된다.\n⑤대통령이 제1항의 기간 내에 공포나 재의의 요구를 하지 아니한 때에도 그 법률안은 법률로서 확정된다.\n⑥대통령은 제4항과 제5항의 규정에 의하여 확정된 법률을 지체없이 공포하여야 한다. 제5항에 의하여 법률이 확정된 후 또는 제4항에 의한 확정법률이 정부에 이송된 후 5일 이내에 대통령이 공포하지 아니할 때에는 국회의장이 이를 공포한다.\n⑦법률은 특별한 규정이 없는 한 공포한 날로부터 20일을 경과함으로써 효력을 발생한다.\n\n제130조\n①국회는 헌법개정안이 공고된 날로부터 60일 이내에 의결하여야 하며, 국회의 의결은 재적의원 3분의 2 이상의 찬성을 얻어야 한다.\n②헌법개정안은 국회가 의결한 후 30일 이내에 국민투표에 붙여 국회의원선거권자 과반수의 투표와 투표자 과반수의 찬성을 얻어야 한다.\n③헌법개정안이 제2항의 찬성을 얻은 때에는 헌법개정은 확정되며, 대통령은 즉시 이를 공포하여야 한다.\n\n## Lean 위치\n\n`Threshold.majority`, `Threshold.twoThirds` — `KoreaConstitution/Core/Fraction.lean`\n\n## 현재 선택/가정\n\n나눗셈 없이 곱으로 비교한다. 과반수는 `n < 2x`라서 가부동수는 부결이다. 「3분의 2 이상」은 `2n ≤ 3x`라서 홀수 재적에서도 정수 나눗셈으로 내림하지 않고, 비율을 넘는 최소 정수다.\n\n## 대안 해석\n\n인원수를 먼저 정수로 나눈 뒤 버림 또는 반올림하는 방안.\n\n## 영향\n\n`generalQuorum_passes`, `overrideQuorum_passes`, `art49_tie_fails`, `assemblyQuorum_passes`, `art41_49_general_floor`.\n\n## 검토자 질문\n\n홀수 인원에서 과반수를 `n < 2x`로, 「3분의 2 이상」을 `2n ≤ 3x`로 계산하는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Core/Fraction.lean",
+          "decl": "majority"
+        },
+        {
+          "file": "KoreaConstitution/Core/Fraction.lean",
+          "decl": "twoThirds"
+        }
+      ]
+    },
+    {
+      "key": "int-intervals",
+      "title": "[해석] 기간 연산의 경계",
+      "labels": [
+        "검토:해석가정",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n기간 공통\n\n## 원문 인용\n\n헌법의 「N일 이내」, 「N일 이상의 기간」, 「N일 전까지」. 조마다의 읽기는 그 조 이슈에 있다.\n\n## Lean 위치\n\n`Within`, `AtLeastAfter`, `NoLaterThanBefore` — `KoreaConstitution/Core/Time.lean`\n\n## 현재 선택/가정\n\n`Within`은 기산일과 만료일을 모두 포함한다. `AtLeastAfter`는 더한 날 이후다. `NoLaterThanBefore`는 기준일 N일 전(그날 포함, `t + N ≤ 기준`)이다. 월·년과 초일불산입은 이 연산에 없다.\n\n## 대안 해석\n\n기산일을 빼고 세거나, 「전까지」에서 당일을 빼는 방안. 민법 기간 계산은 범위 밖 이슈다.\n\n## 영향\n\n이 연산을 쓰는 조문 정리. 조별 경계가 다르면 그 조는 별도 정의를 둔다.\n\n## 검토자 질문\n\n일 단위 「이내」를 양 끝 포함으로, 「전까지」를 그날 포함으로 두는 공통 정의가 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Core/Time.lean",
+          "decl": "Within"
+        },
+        {
+          "file": "KoreaConstitution/Core/Time.lean",
+          "decl": "AtLeastAfter"
+        },
+        {
+          "file": "KoreaConstitution/Core/Time.lean",
+          "decl": "NoLaterThanBefore"
+        }
+      ]
+    },
+    {
+      "key": "int-art49-base",
+      "title": "[해석] 제49조 재적 출석과 출석 찬성",
+      "labels": [
+        "검토:해석가정",
+        "검토:번역충실성",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제49조\n\n## 원문 인용\n\n제49조\n국회는 헌법 또는 법률에 특별한 규정이 없는 한 재적의원 과반수의 출석과 출석의원 과반수의 찬성으로 의결한다. 가부동수인 때에는 부결된 것으로 본다.\n\n## Lean 위치\n\n`generalQuorum` — `KoreaConstitution/Chapters/Ch03Assembly.lean`. 분모 타입은 `Base` — `KoreaConstitution/Core/Vote.lean`.\n\n## 현재 선택/가정\n\n출석 정족수는 재적 과반수, 찬성 정족수는 출석 과반수다. 찬성의 분모는 재적이 아니다.\n\n## 대안 해석\n\n찬성도 재적 과반수로 읽는 방안. 제49조 문구를 예외 조항으로 볼지는 분류 이슈가 따로 본다.\n\n## 영향\n\n`generalQuorum_passes`, `art49_tie_fails`, `art41_49_general_floor`, `override_implies_general`.\n\n## 검토자 질문\n\n제49조의 출석 정족수는 재적의원 과반수이고, 찬성 정족수는 출석의원 과반수가 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "generalQuorum"
+        },
+        {
+          "file": "KoreaConstitution/Core/Vote.lean",
+          "decl": "Base"
+        }
+      ]
+    },
+    {
+      "key": "int-art50",
+      "title": "[해석] 제50조 ① 비공개 의결의 두 읽기",
+      "labels": [
+        "검토:해석가정",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제50조 ①\n\n## 원문 인용\n\n제50조\n①국회의 회의는 공개한다. 다만, 출석의원 과반수의 찬성이 있거나 의장이 국가의 안전보장을 위하여 필요하다고 인정할 때에는 공개하지 아니할 수 있다.\n②공개하지 아니한 회의내용의 공표에 관하여는 법률이 정하는 바에 의한다.\n\n## Lean 위치\n\n`closureQuorumA`, `closureQuorumB`\n\n앵커가 가리키는 선언: `closureQuorumA`, `closureQuorumB`.\n\n## 현재 선택/가정\n\n어느 쪽도 택하지 않았다. 읽기 A는 의결이므로 제49조의 재적 과반 출석도 필요하다. 읽기 B는 출석의원 과반수 찬성만 본다. A이면 B다.\n\n## 대안 해석\n\nA만 또는 B만 채택하는 방안.\n\n## 영향\n\n`art50_readingA_implies_B`, `art50_readingA_eq_general`.\n\n## 검토자 질문\n\n비공개 의결에 대해 두 읽기를 모두 유지하고 어느 쪽도 채택하지 않은 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "closureQuorumA"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "closureQuorumB"
+        }
+      ]
+    },
+    {
+      "key": "int-art13-legality",
+      "title": "[해석] 제13조 ①은 위임이 아니라 법률주의",
+      "labels": [
+        "검토:해석가정",
+        "검토:번역충실성",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제13조 ①\n\n## 원문 인용\n\n제13조\n①모든 국민은 행위시의 법률에 의하여 범죄를 구성하지 아니하는 행위로 소추되지 아니하며, 동일한 범죄에 대하여 거듭 처벌받지 아니한다.\n②모든 국민은 소급입법에 의하여 참정권의 제한을 받거나 재산권을 박탈당하지 아니한다.\n③모든 국민은 자기의 행위가 아닌 친족의 행위로 인하여 불이익한 처우를 받지 아니한다.\n\n## Lean 위치\n\n`crimeByLawAtTimeRef` — `KoreaConstitution/Chapters/Ch02Rights.lean`. 생성기는 `StatuteMentionKind.legality`.\n\n## 현재 선택/가정\n\n「행위시의 법률에 의하여」는 입법자에게 내용을 맡기는 위임이 아니라, 행위 당시의 법률로 범죄가 정해져야 한다는 제약이다. 위임 자리에서 뺐다.\n\n## 대안 해석\n\n다른 「법률에 의하여」와 같이 위임 자리로 세는 방안.\n\n## 영향\n\n`art13_1_tagged_legality`, `art13_1_ex_post_law_irrelevant`, `delegation_site_total`에서 이 자리가 빠진다.\n\n## 검토자 질문\n\n제13조 ① 「행위시의 법률에 의하여」를 위임이 아닌 형벌법규 법률주의로 분류한 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "crimeByLawAtTimeRef"
+        }
+      ]
+    },
+    {
+      "key": "int-art6",
+      "title": "[해석] 제6조 ① 체결과 공포",
+      "labels": [
+        "검토:해석가정",
+        "장:01",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제6조 ①\n\n## 원문 인용\n\n제6조\n①헌법에 의하여 체결ㆍ공포된 조약과 일반적으로 승인된 국제법규는 국내법과 같은 효력을 가진다.\n②외국인은 국제법과 조약이 정하는 바에 의하여 그 지위가 보장된다.\n\n## Lean 위치\n\n해당 선언은 앵커 줄의 다음 선언.\n\n앵커가 가리키는 선언: `art6_1_treatyClause`.\n\n## 현재 선택/가정\n\n「체결ㆍ공포된」을 체결과 공포 두 요건의 연언으로 읽는다. 일반적으로 승인된 국제법규의 범위는 개방적 규범이다.\n\n## 대안 해석\n\n체결 또는 공포만으로 충분하다고 읽는 방안.\n\n## 영향\n\n조약의 국내법 효력을 적은 정리.\n\n## 검토자 질문\n\n조약이 국내법과 같은 효력을 가지려면 체결과 공포가 모두 있어야 한다고 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "art6_1_treatyClause"
+        }
+      ]
+    },
+    {
+      "key": "int-art8",
+      "title": "[해석] 제8조 복수정당·제소권·해산",
+      "labels": [
+        "검토:해석가정",
+        "장:01",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제8조\n\n## 원문 인용\n\n제8조\n①정당의 설립은 자유이며, 복수정당제는 보장된다.\n②정당은 그 목적ㆍ조직과 활동이 민주적이어야 하며, 국민의 정치적 의사형성에 참여하는데 필요한 조직을 가져야 한다.\n③정당은 법률이 정하는 바에 의하여 국가의 보호를 받으며, 국가는 법률이 정하는 바에 의하여 정당운영에 필요한 자금을 보조할 수 있다.\n④정당의 목적이나 활동이 민주적 기본질서에 위배될 때에는 정부는 헌법재판소에 그 해산을 제소할 수 있고, 정당은 헌법재판소의 심판에 의하여 해산된다.\n\n## Lean 위치\n\n정당 수 상한, 제소권자, 해산 경로를 적은 선언.\n\n앵커가 가리키는 선언: `MultiPartyCompatible`, `PetitionValid`, `Dissolved`.\n\n## 현재 선택/가정\n\n정당 수를 1 이하로 묶는 법률 상한은 복수정당제와 양립하지 않는다고 읽는다. 해산 제소권자는 정부뿐이라고 읽는다. 해산은 헌법재판소 심판이 유일한 경로라고 읽는다.\n\n## 대안 해석\n\n상한의 합헌 여부를 열어 두거나, 제소권자를 정부로 한정하지 않거나, 다른 해산 경로를 인정하는 방안.\n\n## 영향\n\n제8조의 정당 정리.\n\n## 검토자 질문\n\n복수정당 상한 금지, 제소권자 정부 한정, 해산 경로 한정이 모두 맞습니까? 하나라도 아니면 아니오로 답하고 댓글에 항을 적어 주십시오.\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "MultiPartyCompatible"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "PetitionValid"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch01General.lean",
+          "decl": "Dissolved"
+        }
+      ]
+    },
+    {
+      "key": "int-art11",
+      "title": "[해석] 제11조 ① 차별 사유의 열거",
+      "labels": [
+        "검토:해석가정",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제11조 ①\n\n## 원문 인용\n\n제11조\n①모든 국민은 법 앞에 평등하다. 누구든지 성별ㆍ종교 또는 사회적 신분에 의하여 정치적ㆍ경제적ㆍ사회적ㆍ문화적 생활의 모든 영역에 있어서 차별을 받지 아니한다.\n②사회적 특수계급의 제도는 인정되지 아니하며, 어떠한 형태로도 이를 창설할 수 없다.\n③훈장등의 영전은 이를 받은 자에게만 효력이 있고, 어떠한 특권도 이에 따르지 아니한다.\n\n## Lean 위치\n\n차별 사유를 적은 선언.\n\n앵커가 가리키는 선언: `ExplicitlyCovered`.\n\n## 현재 선택/가정\n\n성별·종교·사회적 신분은 차별 금지에 적어도 포함된다고만 적는다. 열거가 예시인지 한정인지는 정하지 않았다.\n\n## 대안 해석\n\n열거를 한정 목록으로 읽는 방안.\n\n## 영향\n\n제11조 ①의 차별 정리. ③의 영전 일신전속은 따로 증명되어 있고 분류 이슈에서 본다.\n\n## 검토자 질문\n\n제11조 ①의 사유 열거를 한정이 아니라 「적어도 포함」으로만 적은 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "ExplicitlyCovered"
+        }
+      ]
+    },
+    {
+      "key": "int-art12",
+      "title": "[해석] 제12조 ③ 장기 3년 이상",
+      "labels": [
+        "검토:해석가정",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제12조 ③\n\n## 원문 인용\n\n제12조\n①모든 국민은 신체의 자유를 가진다. 누구든지 법률에 의하지 아니하고는 체포ㆍ구속ㆍ압수ㆍ수색 또는 심문을 받지 아니하며, 법률과 적법한 절차에 의하지 아니하고는 처벌ㆍ보안처분 또는 강제노역을 받지 아니한다.\n②모든 국민은 고문을 받지 아니하며, 형사상 자기에게 불리한 진술을 강요당하지 아니한다.\n③체포ㆍ구속ㆍ압수 또는 수색을 할 때에는 적법한 절차에 따라 검사의 신청에 의하여 법관이 발부한 영장을 제시하여야 한다. 다만, 현행범인인 경우와 장기 3년 이상의 형에 해당하는 죄를 범하고 도피 또는 증거인멸의 염려가 있을 때에는 사후에 영장을 청구할 수 있다.\n④누구든지 체포 또는 구속을 당한 때에는 즉시 변호인의 조력을 받을 권리를 가진다. 다만, 형사피고인이 스스로 변호인을 구할 수 없을 때에는 법률이 정하는 바에 의하여 국가가 변호인을 붙인다.\n⑤누구든지 체포 또는 구속의 이유와 변호인의 조력을 받을 권리가 있음을 고지받지 아니하고는 체포 또는 구속을 당하지 아니한다. 체포 또는 구속을 당한 자의 가족등 법률이 정하는 자에게는 그 이유와 일시ㆍ장소가 지체없이 통지되어야 한다.\n⑥누구든지 체포 또는 구속을 당한 때에는 적부의 심사를 법원에 청구할 권리를 가진다.\n⑦피고인의 자백이 고문ㆍ폭행ㆍ협박ㆍ구속의 부당한 장기화 또는 기망 기타의 방법에 의하여 자의로 진술된 것이 아니라고 인정될 때 또는 정식재판에 있어서 피고인의 자백이 그에게 불리한 유일한 증거일 때에는 이를 유죄의 증거로 삼거나 이를 이유로 처벌할 수 없다.\n\n## Lean 위치\n\n영장 예외를 적은 선언.\n\n앵커가 가리키는 선언: `exPostSentence`.\n\n## 현재 선택/가정\n\n「장기」는 법정형의 상한이고, 「3년 이상」은 3년을 포함한다.\n\n## 대안 해석\n\n3년 초과로 읽거나, 단기를 기준으로 읽는 방안.\n\n## 영향\n\n`art12_3_prior_warrant_required`와 영장 예외 정리.\n\n## 검토자 질문\n\n제12조 ③의 「장기 3년 이상」을 법정형 상한이 3년인 경우를 포함하는 것으로 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "exPostSentence"
+        }
+      ]
+    },
+    {
+      "key": "int-art13",
+      "title": "[해석] 제13조 시행일·동일 범죄·소급",
+      "labels": [
+        "검토:해석가정",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제13조\n\n## 원문 인용\n\n제13조\n①모든 국민은 행위시의 법률에 의하여 범죄를 구성하지 아니하는 행위로 소추되지 아니하며, 동일한 범죄에 대하여 거듭 처벌받지 아니한다.\n②모든 국민은 소급입법에 의하여 참정권의 제한을 받거나 재산권을 박탈당하지 아니한다.\n③모든 국민은 자기의 행위가 아닌 친족의 행위로 인하여 불이익한 처우를 받지 아니한다.\n\n## Lean 위치\n\n`PenalLaw.InForceAt`와 동일 범죄·소급입법을 적은 선언. 위임이 아니라는 분류는 별도 이슈다.\n\n앵커가 가리키는 선언: `PenalLaw.InForceAt`, `NoDoublePunishment`, `Enactment.Retroactive`.\n\n## 현재 선택/가정\n\n시행일 포함, 폐지일 불포함. 「동일한 범죄」의 동일성은 식별자를 부여한 뒤의 일로 두고 판단하지 않는다. 소급은 효과가 제정일 전으로 미치는 진정소급만 잡는다.\n\n## 대안 해석\n\n폐지일 포함, 동일성을 여기서 판단, 부진정소급을 포함하는 방안.\n\n## 영향\n\n`art13_1_no_law_no_crime`, `art13_1_repealed_before_act`, `art13_2_overrides_37_2`.\n\n## 검토자 질문\n\n시행일 포함·폐지일 불포함, 동일 범죄는 식별자로 갈음, 진정소급만 잡는 읽기가 모두 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "PenalLaw.InForceAt"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "NoDoublePunishment"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "Enactment.Retroactive"
+        }
+      ]
+    },
+    {
+      "key": "int-art26",
+      "title": "[해석] 제26조 ① 청원의 문서",
+      "labels": [
+        "검토:해석가정",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제26조 ①\n\n## 원문 인용\n\n제26조\n①모든 국민은 법률이 정하는 바에 의하여 국가기관에 문서로 청원할 권리를 가진다.\n②국가는 청원에 대하여 심사할 의무를 진다.\n\n## Lean 위치\n\n청원 보장을 적은 선언.\n\n앵커가 가리키는 선언: `Art26Covered`.\n\n## 현재 선택/가정\n\n이 항이 보장하는 청원은 국가기관에 대한 문서 청원이다. 구두 청원을 금지하는 뜻은 아니고, 이 항의 보장 범위 밖일 뿐이라고 읽는다.\n\n## 대안 해석\n\n구두 청원도 이 항의 보장에 포함하거나, 문서로 한정해 구두를 금지한다고 읽는 방안.\n\n## 영향\n\n제26조 청원 정리.\n\n## 검토자 질문\n\n제26조 ①의 보장을 문서 청원에 한정하면서 구두 청원을 금지하지는 않는다고 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "Art26Covered"
+        }
+      ]
+    },
+    {
+      "key": "int-art29",
+      "title": "[해석] 제29조 ② 직무집행",
+      "labels": [
+        "검토:해석가정",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제29조 ②\n\n## 원문 인용\n\n제29조\n①공무원의 직무상 불법행위로 손해를 받은 국민은 법률이 정하는 바에 의하여 국가 또는 공공단체에 정당한 배상을 청구할 수 있다. 이 경우 공무원 자신의 책임은 면제되지 아니한다.\n②군인ㆍ군무원ㆍ경찰공무원 기타 법률이 정하는 자가 전투ㆍ훈련등 직무집행과 관련하여 받은 손해에 대하여는 법률이 정하는 보상 외에 국가 또는 공공단체에 공무원의 직무상 불법행위로 인한 배상은 청구할 수 없다.\n\n## Lean 위치\n\n군인·경찰 등의 배상 예외를 적은 선언.\n\n앵커가 가리키는 선언: `TortClaimAvailable`.\n\n## 현재 선택/가정\n\n「전투ㆍ훈련등 직무집행과 관련하여」는 사실관계의 참·거짓으로 입력받는다. 직무 관련성을 여기서 판단하지 않는다.\n\n## 대안 해석\n\n직무 관련 범위를 헌법 문언에서 더 좁혀 정의하는 방안.\n\n## 영향\n\n제29조 ②의 배상청구 예외 정리.\n\n## 검토자 질문\n\n직무 관련 여부를 사실 입력으로 두고 이 저장소가 판단하지 않는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "TortClaimAvailable"
+        }
+      ]
+    },
+    {
+      "key": "int-art31",
+      "title": "[해석] 제31조 ③ 무상의 범위",
+      "labels": [
+        "검토:해석가정",
+        "장:02",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제31조 ③\n\n## 원문 인용\n\n제31조\n①모든 국민은 능력에 따라 균등하게 교육을 받을 권리를 가진다.\n②모든 국민은 그 보호하는 자녀에게 적어도 초등교육과 법률이 정하는 교육을 받게 할 의무를 진다.\n③의무교육은 무상으로 한다.\n④교육의 자주성ㆍ전문성ㆍ정치적 중립성 및 대학의 자율성은 법률이 정하는 바에 의하여 보장된다.\n⑤국가는 평생교육을 진흥하여야 한다.\n⑥학교교육 및 평생교육을 포함한 교육제도와 그 운영, 교육재정 및 교원의 지위에 관한 기본적인 사항은 법률로 정한다.\n\n## Lean 위치\n\n의무교육 무상을 적은 선언.\n\n앵커가 가리키는 선언: `MustBeFree`.\n\n## 현재 선택/가정\n\n무상이어야 하는 대상(의무교육)만 정한다. 수업료만인지 그 이상인지는 정하지 않는다.\n\n## 대안 해석\n\n무상의 항목까지 헌법이 정한다고 읽는 방안.\n\n## 영향\n\n`art31_3_primary_free`.\n\n## 검토자 질문\n\n제31조 ③에서 무상의 항목은 열지 않고 대상만 정한 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch02Rights.lean",
+          "decl": "MustBeFree"
+        }
+      ]
+    },
+    {
+      "key": "int-art42",
+      "title": "[해석] 제42조 임기와 연임",
+      "labels": [
+        "검토:해석가정",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제42조\n\n## 원문 인용\n\n제42조\n국회의원의 임기는 4년으로 한다.\n\n## Lean 위치\n\n국회의원 임기를 적은 선언.\n\n앵커가 가리키는 선언: `memberTerm`, `InTerm`.\n\n## 현재 선택/가정\n\n연임 제한은 헌법에 없다고 읽는다. 임기는 시작일을 포함하고 만료일을 포함하지 않는다.\n\n## 대안 해석\n\n연임 제한을 다른 조에서 끌어오거나, 만료일을 포함하는 방안.\n\n## 영향\n\n임기 구간을 쓰는 제51조 계류 정리.\n\n## 검토자 질문\n\n국회의원 임기에 헌법상 연임 제한이 없고, 만료일 당일은 임기 밖이라고 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "memberTerm"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "InTerm"
+        }
+      ]
+    },
+    {
+      "key": "int-art44",
+      "title": "[해석] 제44조 체포 동의는 제49조 정족수",
+      "labels": [
+        "검토:해석가정",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제44조 ①\n\n## 원문 인용\n\n제44조\n①국회의원은 현행범인인 경우를 제외하고는 회기 중 국회의 동의없이 체포 또는 구금되지 아니한다.\n②국회의원이 회기 전에 체포 또는 구금된 때에는 현행범인이 아닌 한 국회의 요구가 있으면 회기 중 석방된다.\n\n## Lean 위치\n\n`ArrestCase`\n\n앵커가 가리키는 선언: `ArrestCase`.\n\n## 현재 선택/가정\n\n국회의 동의에 특별 정족수가 없으므로 제49조 일반 정족수를 쓴다.\n\n## 대안 해석\n\n동의는 일반 의결과 다른 정족수라고 읽는 방안.\n\n## 영향\n\n체포 동의 표결 정리. 정족수 자체는 제49조 이슈.\n\n## 검토자 질문\n\n국회의원 체포 동의에 제49조 일반 정족수를 쓰는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "ArrestCase"
+        }
+      ]
+    },
+    {
+      "key": "int-art47",
+      "title": "[해석] 제47조 회기 일수",
+      "labels": [
+        "검토:해석가정",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제47조\n\n## 원문 인용\n\n제47조\n①국회의 정기회는 법률이 정하는 바에 의하여 매년 1회 집회되며, 국회의 임시회는 대통령 또는 국회재적의원 4분의 1 이상의 요구에 의하여 집회된다.\n②정기회의 회기는 100일을, 임시회의 회기는 30일을 초과할 수 없다.\n③대통령이 임시회의 집회를 요구할 때에는 기간과 집회요구의 이유를 명시하여야 한다.\n\n## Lean 위치\n\n회기 구간을 적은 선언.\n\n앵커가 가리키는 선언: `Session.Contains`.\n\n## 현재 선택/가정\n\n집회일을 첫날로 하여, 집회일 포함·끝나는 날 불포함(`opens ≤ t < opens + days`)으로 센다.\n\n## 대안 해석\n\n끝나는 날을 포함하는 방안.\n\n## 영향\n\n회기 길이 정리.\n\n## 검토자 질문\n\n회기를 집회일 포함, 끝나는 날 불포함으로 세는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "Session.Contains"
+        }
+      ]
+    },
+    {
+      "key": "int-art51",
+      "title": "[해석] 제51조 임기 만료에만 폐기",
+      "labels": [
+        "검토:해석가정",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제51조\n\n## 원문 인용\n\n제51조\n국회에 제출된 법률안 기타의 의안은 회기 중에 의결되지 못한 이유로 폐기되지 아니한다. 다만, 국회의원의 임기가 만료된 때에는 그러하지 아니하다.\n\n## Lean 위치\n\n`Pending`, `lapsesBy`\n\n앵커가 가리키는 선언: `Pending`.\n\n## 현재 선택/가정\n\n회기 종료나 폐회로는 폐기되지 않고, 임기 만료일에 폐기된다. 만료일 당일은 계류하지 않는다.\n\n## 대안 해석\n\n폐회와 함께 폐기된다고 읽는 방안.\n\n## 영향\n\n`art51_not_by_session_end`, `art51_lapses_at_term_end`.\n\n## 검토자 질문\n\n의안이 폐회 중에도 남고 임기 만료일에 폐기된다고 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "Pending"
+        }
+      ]
+    },
+    {
+      "key": "int-art53",
+      "title": "[해석] 제53조 15일과 폐회",
+      "labels": [
+        "검토:해석가정",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제53조\n\n## 원문 인용\n\n제53조\n①국회에서 의결된 법률안은 정부에 이송되어 15일 이내에 대통령이 공포한다.\n②법률안에 이의가 있을 때에는 대통령은 제1항의 기간내에 이의서를 붙여 국회로 환부하고, 그 재의를 요구할 수 있다. 국회의 폐회 중에도 또한 같다.\n③대통령은 법률안의 일부에 대하여 또는 법률안을 수정하여 재의를 요구할 수 없다.\n④재의의 요구가 있을 때에는 국회는 재의에 붙이고, 재적의원 과반수의 출석과 출석의원 3분의 2 이상의 찬성으로 전과 같은 의결을 하면 그 법률안은 법률로서 확정된다.\n⑤대통령이 제1항의 기간 내에 공포나 재의의 요구를 하지 아니한 때에도 그 법률안은 법률로서 확정된다.\n⑥대통령은 제4항과 제5항의 규정에 의하여 확정된 법률을 지체없이 공포하여야 한다. 제5항에 의하여 법률이 확정된 후 또는 제4항에 의한 확정법률이 정부에 이송된 후 5일 이내에 대통령이 공포하지 아니할 때에는 국회의장이 이를 공포한다.\n⑦법률은 특별한 규정이 없는 한 공포한 날로부터 20일을 경과함으로써 효력을 발생한다.\n\n## Lean 위치\n\n공포·재의 기간을 적은 선언.\n\n앵커가 가리키는 선언: `WithinPromulgationPeriod`, `ReturnValid`.\n\n## 현재 선택/가정\n\n이송일 당일부터 이송일+15일까지를 포함한다. 재의 요구는 폐회 중에도 같다. 제53조 ⑦의 20일은 일수를 더할 뿐, 초일불산입과 공휴일 연기는 넣지 않는다.\n\n## 대안 해석\n\n이송 당일을 빼는 방안. 민법 기간 계산은 범위 밖 이슈다.\n\n## 영향\n\n`timely_return_needs_override`, `art53_effect_default`.\n\n## 검토자 질문\n\n재의 기간 15일을 이송일 포함으로 세고, 폐회 중에도 재의 요구가 된다고 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "WithinPromulgationPeriod"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "ReturnValid"
+        }
+      ]
+    },
+    {
+      "key": "int-art54",
+      "title": "[해석] 제54조 90일과 30일",
+      "labels": [
+        "검토:해석가정",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제54조 ②·③\n\n## 원문 인용\n\n제54조\n①국회는 국가의 예산안을 심의ㆍ확정한다.\n②정부는 회계연도마다 예산안을 편성하여 회계연도 개시 90일 전까지 국회에 제출하고, 국회는 회계연도 개시 30일 전까지 이를 의결하여야 한다.\n③새로운 회계연도가 개시될 때까지 예산안이 의결되지 못한 때에는 정부는 국회에서 예산안이 의결될 때까지 다음의 목적을 위한 경비는 전년도 예산에 준하여 집행할 수 있다.\n1. 헌법이나 법률에 의하여 설치된 기관 또는 시설의 유지ㆍ운영\n2. 법률상 지출의무의 이행\n3. 이미 예산으로 승인된 사업의 계속\n\n## Lean 위치\n\n예산 기한을 적은 선언.\n\n앵커가 가리키는 선언: `SubmittedInTime`, `PassedInTime`.\n\n## 현재 선택/가정\n\n「90일 전까지」는 제출일+90일 ≤ 회계연도 개시일, 「30일 전까지」는 의결일+30일 ≤ 개시일이다. 그날 포함.\n\n## 대안 해석\n\n당일을 빼는 방안.\n\n## 영향\n\n예산 기한 정리.\n\n## 검토자 질문\n\n예산안 제출 90일과 의결 30일을 그날 포함(날짜를 더한 값이 개시일 이전)으로 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "SubmittedInTime"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "PassedInTime"
+        }
+      ]
+    },
+    {
+      "key": "int-art57",
+      "title": "[해석] 제57조 짧은 예산안",
+      "labels": [
+        "검토:해석가정",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제57조\n\n## 원문 인용\n\n제57조\n국회는 정부의 동의 없이 정부가 제출한 지출예산 각항의 금액을 증가하거나 새 비목을 설치할 수 없다.\n\n## Lean 위치\n\n`NoIncreaseNoNewItem`\n\n앵커가 가리키는 선언: `NoIncreaseNoNewItem`.\n\n## 현재 선택/가정\n\n국회안이 정부안보다 짧으면 뒤의 항목을 삭감(0)한 것으로 본다. 금액을 늘리거나 새 비목을 만드는 것은 정부 동의 없인 안 된다.\n\n## 대안 해석\n\n짧은 안을 비교 불가로 두는 방안.\n\n## 영향\n\n`Art57Permits`.\n\n## 검토자 질문\n\n항목 수가 더 적은 국회안을 빠진 항목의 삭제로 보는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "NoIncreaseNoNewItem"
+        }
+      ]
+    },
+    {
+      "key": "int-art65",
+      "title": "[해석] 제65조 탄핵 대상과 권한 정지",
+      "labels": [
+        "검토:해석가정",
+        "장:03",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제65조\n\n## 원문 인용\n\n제65조\n①대통령ㆍ국무총리ㆍ국무위원ㆍ행정각부의 장ㆍ헌법재판소 재판관ㆍ법관ㆍ중앙선거관리위원회 위원ㆍ감사원장ㆍ감사위원 기타 법률이 정한 공무원이 그 직무집행에 있어서 헌법이나 법률을 위배한 때에는 국회는 탄핵의 소추를 의결할 수 있다.\n②제1항의 탄핵소추는 국회재적의원 3분의 1 이상의 발의가 있어야 하며, 그 의결은 국회재적의원 과반수의 찬성이 있어야 한다. 다만, 대통령에 대한 탄핵소추는 국회재적의원 과반수의 발의와 국회재적의원 3분의 2 이상의 찬성이 있어야 한다.\n③탄핵소추의 의결을 받은 자는 탄핵심판이 있을 때까지 그 권한행사가 정지된다.\n④탄핵결정은 공직으로부터 파면함에 그친다. 그러나, 이에 의하여 민사상이나 형사상의 책임이 면제되지는 아니한다.\n제4장 정부\n제1절 대통령\n\n## Lean 위치\n\n탄핵 대상과 정지 구간을 적은 선언.\n\n앵커가 가리키는 선언: `impeachableListed`, `Suspended`.\n\n## 현재 선택/가정\n\n「법관」에 대법원장·대법관을 포함하고, 「헌법재판소 재판관」은 그 직 전체다. 권한 정지는 소추 의결일 포함, 심판일 불포함이다.\n\n## 대안 해석\n\n법관을 하급심만으로 읽거나, 의결 당일을 정지에서 빼는 방안.\n\n## 영향\n\n`art65_113_president_removal_requires`, `art65_113_other_removal_requires`.\n\n## 검토자 질문\n\n탄핵 대상인 법관에 대법원장·대법관을 포함하고, 권한 정지를 의결일부터 심판 전날까지로 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "impeachableListed"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "decl": "Suspended"
+        }
+      ]
+    },
+    {
+      "key": "int-art67",
+      "title": "[해석] 제67조 다수표와 40세",
+      "labels": [
+        "검토:해석가정",
+        "장:04",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제67조\n\n## 원문 인용\n\n제67조\n①대통령은 국민의 보통ㆍ평등ㆍ직접ㆍ비밀선거에 의하여 선출한다.\n②제1항의 선거에 있어서 최고득표자가 2인 이상인 때에는 국회의 재적의원 과반수가 출석한 공개회의에서 다수표를 얻은 자를 당선자로 한다.\n③대통령후보자가 1인일 때에는 그 득표수가 선거권자 총수의 3분의 1 이상이 아니면 대통령으로 당선될 수 없다.\n④대통령으로 선거될 수 있는 자는 국회의원의 피선거권이 있고 선거일 현재 40세에 달하여야 한다.\n⑤대통령의 선거에 관한 사항은 법률로 정한다.\n\n## Lean 위치\n\n당선과 피선거 연령을 적은 선언.\n\n앵커가 가리키는 선언: `SoleLeader`, `Runoff.Elects`, `Eligible`.\n\n## 현재 선택/가정\n\n「다수표」는 동수 없이 가장 많은 표를 얻은 한 사람이다. 「40세에 달하여야」는 출생일에서 40년을 더한 날이 선거일 이전인 것으로 읽고, 만료일 계산 자체는 달력 매개변수로 남긴다.\n\n## 대안 해석\n\n동수여도 결선 없이 처리하거나, 선거일 당일 생일을 다르게 세는 방안.\n\n## 영향\n\n당선 유일성 정리와 연령 example.\n\n## 검토자 질문\n\n대통령 당선의 다수표를 단독 최다득표로 읽고, 40세 도달을 선거일 이전으로 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President1.lean",
+          "decl": "SoleLeader"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President1.lean",
+          "decl": "Runoff.Elects"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President1.lean",
+          "decl": "Eligible"
+        }
+      ]
+    },
+    {
+      "key": "int-art68",
+      "title": "[해석] 제68조 선거 기간의 양 끝",
+      "labels": [
+        "검토:해석가정",
+        "장:04",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제68조\n\n## 원문 인용\n\n제68조\n①대통령의 임기가 만료되는 때에는 임기만료 70일 내지 40일 전에 후임자를 선거한다.\n②대통령이 궐위된 때 또는 대통령 당선자가 사망하거나 판결 기타의 사유로 그 자격을 상실한 때에는 60일 이내에 후임자를 선거한다.\n\n## Lean 위치\n\n정기 선거 창과 궐위 선거 창.\n\n앵커가 가리키는 선언: `RegularElectionOk`, `VacancyElectionOk`.\n\n## 현재 선택/가정\n\n정기 선거는 만료 70일 전부터 40일 전까지, 양 끝 포함이다. 궐위·자격상실 선거는 사유 발생일부터 60일까지, 양 끝 포함이다. 초일 산입의 민법 규칙은 넣지 않았다.\n\n## 대안 해석\n\n양 끝의 당일을 빼는 방안. 사유 당일을 빼는 다른 읽기는 코드에 보조 정의로만 있다.\n\n## 영향\n\n선거일이 창 안인지를 말하는 정리.\n\n## 검토자 질문\n\n제68조의 70·40·60일 경계를 양 끝 포함으로 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President1.lean",
+          "decl": "RegularElectionOk"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President1.lean",
+          "decl": "VacancyElectionOk"
+        }
+      ]
+    },
+    {
+      "key": "int-art76",
+      "title": "[해석] 제76조 ④ 효력 상실은 소급하지 않음",
+      "labels": [
+        "검토:해석가정",
+        "장:04",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제76조 ④\n\n## 원문 인용\n\n제76조\n①대통령은 내우ㆍ외환ㆍ천재ㆍ지변 또는 중대한 재정ㆍ경제상의 위기에 있어서 국가의 안전보장 또는 공공의 안녕질서를 유지하기 위하여 긴급한 조치가 필요하고 국회의 집회를 기다릴 여유가 없을 때에 한하여 최소한으로 필요한 재정ㆍ경제상의 처분을 하거나 이에 관하여 법률의 효력을 가지는 명령을 발할 수 있다.\n②대통령은 국가의 안위에 관계되는 중대한 교전상태에 있어서 국가를 보위하기 위하여 긴급한 조치가 필요하고 국회의 집회가 불가능한 때에 한하여 법률의 효력을 가지는 명령을 발할 수 있다.\n③대통령은 제1항과 제2항의 처분 또는 명령을 한 때에는 지체없이 국회에 보고하여 그 승인을 얻어야 한다.\n④제3항의 승인을 얻지 못한 때에는 그 처분 또는 명령은 그때부터 효력을 상실한다. 이 경우 그 명령에 의하여 개정 또는 폐지되었던 법률은 그 명령이 승인을 얻지 못한 때부터 당연히 효력을 회복한다.\n⑤대통령은 제3항과 제4항의 사유를 지체없이 공포하여야 한다.\n\n## Lean 위치\n\n승인 거부의 효력을 적은 선언.\n\n앵커가 가리키는 선언: `EmergencyMeasure.EffectiveAt`.\n\n## 현재 선택/가정\n\n승인을 얻지 못하면 「그때부터」 효력을 잃는다. 그 전에는 효력이 있고, 소급하지 않는다.\n\n## 대안 해석\n\n소급 실효로 읽는 방안.\n\n## 영향\n\n`art76_rejected_loses_effect`, `art76_rejection_not_retroactive`, `art76_law_revives`.\n\n## 검토자 질문\n\n긴급명령·긴급재정경제명령이 국회 승인을 얻지 못한 때 그때부터 효력을 잃고 소급하지 않는다고 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "EmergencyMeasure.EffectiveAt"
+        }
+      ]
+    },
+    {
+      "key": "int-art77",
+      "title": "[해석] 제77조 ⑤ 해제는 재적 과반",
+      "labels": [
+        "검토:해석가정",
+        "장:04",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제77조 ⑤\n\n## 원문 인용\n\n제77조\n①대통령은 전시ㆍ사변 또는 이에 준하는 국가비상사태에 있어서 병력으로써 군사상의 필요에 응하거나 공공의 안녕질서를 유지할 필요가 있을 때에는 법률이 정하는 바에 의하여 계엄을 선포할 수 있다.\n②계엄은 비상계엄과 경비계엄으로 한다.\n③비상계엄이 선포된 때에는 법률이 정하는 바에 의하여 영장제도, 언론ㆍ출판ㆍ집회ㆍ결사의 자유, 정부나 법원의 권한에 관하여 특별한 조치를 할 수 있다.\n④계엄을 선포한 때에는 대통령은 지체없이 국회에 통고하여야 한다.\n⑤국회가 재적의원 과반수의 찬성으로 계엄의 해제를 요구한 때에는 대통령은 이를 해제하여야 한다.\n\n## Lean 위치\n\n`martialLawLiftQuorum`\n\n## 현재 선택/가정\n\n찬성 분모는 재적이고, 출석 정족수는 없다. 재적 과반이 찬성하면 출석이 재적 과반에 못 미쳐도 해제 요구가 된다.\n\n## 대안 해석\n\n제49조처럼 재적 과반 출석을 추가로 요구하는 방안.\n\n## 영향\n\n`martialLawLiftQuorum_passes`.\n\n## 검토자 질문\n\n계엄 해제 요구는 출석 정족수 없이 재적의원 과반수의 찬성만으로 충분합니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "martialLawLiftQuorum"
+        }
+      ]
+    },
+    {
+      "key": "int-art84",
+      "title": "[해석] 제84조 재직 중",
+      "labels": [
+        "검토:해석가정",
+        "장:04",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제84조\n\n## 원문 인용\n\n제84조\n대통령은 내란 또는 외환의 죄를 범한 경우를 제외하고는 재직 중 형사상의 소추를 받지 아니한다.\n\n## Lean 위치\n\n불소추를 적은 선언.\n\n앵커가 가리키는 선언: `ProsecutionPermitted`.\n\n## 현재 선택/가정\n\n「재직 중」만 소추를 막는다. 퇴임 후 소추와 공소시효는 이 조가 정하지 않는다고 읽는다. 내란·외환은 재직 중에도 예외다.\n\n## 대안 해석\n\n퇴임 후 일정 기간까지 이 조가 규율한다고 읽는 방안.\n\n## 영향\n\n`art84_in_office_iff`, `art84_after_tenure`.\n\n## 검토자 질문\n\n제84조의 소추 금지를 재직 중에만 적용하고 퇴임 후는 이 조 밖으로 두는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "decl": "ProsecutionPermitted"
+        }
+      ]
+    },
+    {
+      "key": "int-art105",
+      "title": "[해석] 제105조 연임의 두 읽기와 정년",
+      "labels": [
+        "검토:해석가정",
+        "장:05",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제105조 ②·③·④\n\n## 원문 인용\n\n제105조\n①대법원장의 임기는 6년으로 하며, 중임할 수 없다.\n②대법관의 임기는 6년으로 하며, 법률이 정하는 바에 의하여 연임할 수 있다.\n③대법원장과 대법관이 아닌 법관의 임기는 10년으로 하며, 법률이 정하는 바에 의하여 연임할 수 있다.\n④법관의 정년은 법률로 정한다.\n\n## Lean 위치\n\n`renewalRule`, `justiceRenewal`, `lowerJudgeRenewal`, `justiceRenewalFree`\n\n앵커가 가리키는 선언: `justiceTerm`, `renewalRule`, `renewalRule`, `tenureEnd`.\n\n## 현재 선택/가정\n\n읽기 A는 「연임할 수 있다」이므로 법률이 횟수 상한을 두더라도 2 이상이어야 한다. 읽기 B는 헌법이 상한을 제한하지 않는다. 둘을 함께 둔다. 임기와 정년은 각각 상한이고 직은 먼저 오는 쪽에서 끝난다. 정년의 숫자 예시는 법률값 이슈다.\n\n## 대안 해석\n\nA 또는 B만 채택하는 방안. 임기만 보거나 정년만 보는 방안.\n\n## 영향\n\n연임 제약 정리와 `firstTermTenure`.\n\n## 검토자 질문\n\n연임 상한에 대해 두 읽기를 함께 두고, 임기와 정년 중 먼저 오는 날에 직이 끝난다고 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "justiceTerm"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "renewalRule"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "tenureEnd"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "justiceRenewal"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "lowerJudgeRenewal"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "justiceRenewalFree"
+        }
+      ]
+    },
+    {
+      "key": "int-art110",
+      "title": "[해석] 제110조 ④ 단심의 두 읽기",
+      "labels": [
+        "검토:해석가정",
+        "장:05",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제110조 ④\n\n## 원문 인용\n\n제110조\n①군사재판을 관할하기 위하여 특별법원으로서 군사법원을 둘 수 있다.\n②군사법원의 상고심은 대법원에서 관할한다.\n③군사법원의 조직ㆍ권한 및 재판관의 자격은 법률로 정한다.\n④비상계엄하의 군사재판은 군인ㆍ군무원의 범죄나 군사에 관한 간첩죄의 경우와 초병ㆍ초소ㆍ유독음식물공급ㆍ포로에 관한 죄 중 법률이 정한 경우에 한하여 단심으로 할 수 있다. 다만, 사형을 선고한 경우에는 그러하지 아니하다.\n제6장 헌법재판소\n\n## Lean 위치\n\n`singleInstanceA`, `singleInstanceB`\n\n## 현재 선택/가정\n\n어느 쪽도 택하지 않았다. 읽기 A는 「법률이 정한 경우」가 초병·초소·유독음식물공급·포로에만 걸리고, 군인·군무원 범죄와 군사 간첩죄는 지정 없이 단심이 된다. 읽기 B는 여섯 종류 모두에 걸린다. B이면 A다. 사형은 어느 쪽이든 단심이 아니다.\n\n## 대안 해석\n\nA만 또는 B만 채택하는 방안.\n\n## 영향\n\n`art110_B_implies_A`, `art110_readings_differ`.\n\n## 검토자 질문\n\n비상계엄 단심의 두 읽기를 함께 두고 어느 쪽도 채택하지 않은 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "singleInstanceA"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch05Courts.lean",
+          "decl": "singleInstanceB"
+        }
+      ]
+    },
+    {
+      "key": "int-art111",
+      "title": "[해석] 제111조 재판관 지명 3인",
+      "labels": [
+        "검토:해석가정",
+        "장:06",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제111조 ②·③\n\n## 원문 인용\n\n제111조\n①헌법재판소는 다음 사항을 관장한다.\n1. 법원의 제청에 의한 법률의 위헌여부 심판\n2. 탄핵의 심판\n3. 정당의 해산 심판\n4. 국가기관 상호간, 국가기관과 지방자치단체간 및 지방자치단체 상호간의 권한쟁의에 관한 심판\n5. 법률이 정하는 헌법소원에 관한 심판\n②헌법재판소는 법관의 자격을 가진 9인의 재판관으로 구성하며, 재판관은 대통령이 임명한다.\n③제2항의 재판관중 3인은 국회에서 선출하는 자를, 3인은 대법원장이 지명하는 자를 임명한다.\n④헌법재판소의 장은 국회의 동의를 얻어 재판관 중에서 대통령이 임명한다.\n\n## Lean 위치\n\n지명 구분과 국회 동의 정족수를 적은 선언.\n\n앵커가 가리키는 선언: `fixedShare`, `CcPresidentAppointment.Valid`.\n\n## 현재 선택/가정\n\n9인 모두를 대통령이 임명하고, 국회가 선출하는 3인과 대법원장이 지명하는 3인을 뺀 3인이 대통령 몫이라고 읽는다. 국회 동의에는 특별 정족수가 없으므로 제49조를 쓴다.\n\n## 대안 해석\n\n③의 3·3·3이 임명권 자체를 나눈다고 읽거나, 동의에 다른 정족수를 쓰는 방안.\n\n## 영향\n\n`art111_113_no_single_bloc`, `art111_113_two_blocs_reach_six`.\n\n## 검토자 질문\n\n재판관 9인을 모두 대통령이 임명하고 그중 3인만 대통령이 스스로 고른다고 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "decl": "fixedShare"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "decl": "CcPresidentAppointment.Valid"
+        }
+      ]
+    },
+    {
+      "key": "int-art112",
+      "title": "[해석] 제112조 임기·연임·정치 관여",
+      "labels": [
+        "검토:해석가정",
+        "장:06",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제112조\n\n## 원문 인용\n\n제112조\n①헌법재판소 재판관의 임기는 6년으로 하며, 법률이 정하는 바에 의하여 연임할 수 있다.\n②헌법재판소 재판관은 정당에 가입하거나 정치에 관여할 수 없다.\n③헌법재판소 재판관은 탄핵 또는 금고 이상의 형의 선고에 의하지 아니하고는 파면되지 아니한다.\n\n## Lean 위치\n\n임기, 재직 구간, 파면 사유를 적은 선언.\n\n앵커가 가리키는 선언: `ccTerm`, `InTerm`, `removable`.\n\n## 현재 선택/가정\n\n임기 6년. 연임 횟수의 헌법상 한도는 없고 조건은 법률이 정한다. 재직은 시작일 포함, 만료일 불포함. 「금고 이상의 형」의 범위는 형법이 정하므로 입력으로 받는다.\n\n## 대안 해석\n\n연임은 한 번뿐이라고 읽거나, 형의 경중을 여기서 분류하는 방안.\n\n## 영향\n\n`art112_only_two_grounds`와 임기 정리.\n\n## 검토자 질문\n\n재판관 연임 횟수를 헌법이 제한하지 않고, 금고 이상의 형 분류는 입력으로 두는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "decl": "ccTerm"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "decl": "InTerm"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "decl": "removable"
+        }
+      ]
+    },
+    {
+      "key": "int-art114",
+      "title": "[해석] 제114조 위원 임기와 파면",
+      "labels": [
+        "검토:해석가정",
+        "장:07",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제114조 ③·⑤\n\n## 원문 인용\n\n제114조\n①선거와 국민투표의 공정한 관리 및 정당에 관한 사무를 처리하기 위하여 선거관리위원회를 둔다.\n②중앙선거관리위원회는 대통령이 임명하는 3인, 국회에서 선출하는 3인과 대법원장이 지명하는 3인의 위원으로 구성한다. 위원장은 위원 중에서 호선한다.\n③위원의 임기는 6년으로 한다.\n④위원은 정당에 가입하거나 정치에 관여할 수 없다.\n⑤위원은 탄핵 또는 금고 이상의 형의 선고에 의하지 아니하고는 파면되지 아니한다.\n⑥중앙선거관리위원회는 법령의 범위 안에서 선거관리ㆍ국민투표관리 또는 정당사무에 관한 규칙을 제정할 수 있으며, 법률에 저촉되지 아니하는 범위 안에서 내부규율에 관한 규칙을 제정할 수 있다.\n⑦각급 선거관리위원회의 조직ㆍ직무범위 기타 필요한 사항은 법률로 정한다.\n\n## Lean 위치\n\n위원 임기와 파면 사유를 적은 선언.\n\n앵커가 가리키는 선언: `necTerm`, `RemovalGround`.\n\n## 현재 선택/가정\n\n임기 6년. 연임에 대해 헌법은 말하지 않는다고 읽는다. 금고 이상의 형 분류는 입력으로 받는다.\n\n## 대안 해석\n\n제112조와 같이 연임을 허용한다고 읽거나, 연임을 금지한다고 읽는 방안.\n\n## 영향\n\n`art114_no_bloc_majority`와 임기·파면 정리.\n\n## 검토자 질문\n\n선거관리위원의 연임에 대해 헌법이 침묵한다고 읽고, 형의 경중은 입력으로 두는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch07Elections.lean",
+          "decl": "necTerm"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch07Elections.lean",
+          "decl": "RemovalGround"
+        }
+      ]
+    },
+    {
+      "key": "int-art119",
+      "title": "[해석] 제119조 ②는 그 자체로 법률유보가 아님",
+      "labels": [
+        "검토:해석가정",
+        "장:09",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제119조 ②\n\n## 원문 인용\n\n제119조\n①대한민국의 경제질서는 개인과 기업의 경제상의 자유와 창의를 존중함을 기본으로 한다.\n②국가는 균형있는 국민경제의 성장 및 안정과 적정한 소득의 분배를 유지하고, 시장의 지배와 경제력의 남용을 방지하며, 경제주체간의 조화를 통한 경제의 민주화를 위하여 경제에 관한 규제와 조정을 할 수 있다.\n\n## Lean 위치\n\n`EconRegulation.Permitted`\n\n앵커가 가리키는 선언: `EconRegulation.Permitted`.\n\n## 현재 선택/가정\n\n이 항 자체는 법률 근거를 요구하지 않는다. 법률유보는 제37조 ②가 따로 요구한다고 읽는다. 규제·조정은 열거된 네 목적 중 하나의 개방적 규범이 충족되어야 한다.\n\n## 대안 해석\n\n제119조 ②만으로도 법률이 있어야 규제할 수 있다고 읽는 방안.\n\n## 영향\n\n`art119_no_purpose_no_regulation`.\n\n## 검토자 질문\n\n제119조 ②의 규제·조정이 이 항만으로는 법률 근거를 요구하지 않는다고 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "EconRegulation.Permitted"
+        }
+      ]
+    },
+    {
+      "key": "int-art120",
+      "title": "[해석] 제120조 일정한 기간",
+      "labels": [
+        "검토:해석가정",
+        "장:09",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제120조 ①\n\n## 원문 인용\n\n제120조\n①광물 기타 중요한 지하자원ㆍ수산자원ㆍ수력과 경제상 이용할 수 있는 자연력은 법률이 정하는 바에 의하여 일정한 기간 그 채취ㆍ개발 또는 이용을 특허할 수 있다.\n②국토와 자원은 국가의 보호를 받으며, 국가는 그 균형있는 개발과 이용을 위하여 필요한 계획을 수립한다.\n\n## Lean 위치\n\n`concessionRule`\n\n앵커가 가리키는 선언: `concessionRule`.\n\n## 현재 선택/가정\n\n특허 기간이 `some`이면 「일정한 기간」을 만족한다고 본다. `Span`은 일·월·년의 유한한 길이만 있다.\n\n## 대안 해석\n\n기간의 상한이나 최단을 헌법이 더 정한다고 읽는 방안.\n\n## 영향\n\n특허 기간이 없을 때 `Respects`가 거짓인 정리.\n\n## 검토자 질문\n\n기간이 있기만 하면 제120조 ①의 「일정한 기간」을 만족한다고 보는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "concessionRule"
+        }
+      ]
+    },
+    {
+      "key": "int-art121",
+      "title": "[해석] 제121조 소작과 임대차",
+      "labels": [
+        "검토:해석가정",
+        "장:09",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제121조\n\n## 원문 인용\n\n제121조\n①국가는 농지에 관하여 경자유전의 원칙이 달성될 수 있도록 노력하여야 하며, 농지의 소작제도는 금지된다.\n②농업생산성의 제고와 농지의 합리적인 이용을 위하거나 불가피한 사정으로 발생하는 농지의 임대차와 위탁경영은 법률이 정하는 바에 의하여 인정된다.\n\n## Lean 위치\n\n`farmlandRecognition`\n\n앵커가 가리키는 선언: `farmlandRecognition`.\n\n## 현재 선택/가정\n\n소작제도(①)와 임대차·위탁경영(②)을 다른 범주로 본다. 법률은 어떤 사유로도 소작을 인정할 수 없다.\n\n## 대안 해석\n\n임대차를 소작에 포함한다고 읽는 방안.\n\n## 영향\n\n농지 인정 범위 정리.\n\n## 검토자 질문\n\n소작과 임대차·위탁경영을 다른 범주로 보아, 법률이 소작만은 인정할 수 없다고 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch09Economy.lean",
+          "decl": "farmlandRecognition"
+        }
+      ]
+    },
+    {
+      "key": "int-art129-order",
+      "title": "[해석] 제129조·제130조 공고와 의결의 순서",
+      "labels": [
+        "검토:해석가정",
+        "장:10",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제129조, 제130조 ①\n\n## 원문 인용\n\n제129조\n제안된 헌법개정안은 대통령이 20일 이상의 기간 이를 공고하여야 한다.\n\n제130조\n①국회는 헌법개정안이 공고된 날로부터 60일 이내에 의결하여야 하며, 국회의 의결은 재적의원 3분의 2 이상의 찬성을 얻어야 한다.\n②헌법개정안은 국회가 의결한 후 30일 이내에 국민투표에 붙여 국회의원선거권자 과반수의 투표와 투표자 과반수의 찬성을 얻어야 한다.\n③헌법개정안이 제2항의 찬성을 얻은 때에는 헌법개정은 확정되며, 대통령은 즉시 이를 공포하여야 한다.\n\n## Lean 위치\n\n`Amendment.ConfirmedA`. 공고를 언제 시작해야 하는지는 헌법이 정하지 않았고, 하위 법령이 채우는지는 확인하지 않았다.\n\n앵커가 가리키는 선언: `Amendment.ConfirmedA`, `Amendment.ConfirmedA`.\n\n## 현재 선택/가정\n\n읽기 A는 20일 공고가 끝난 뒤에야 국회가 의결한다. 읽기 B는 두 기간의 선후를 헌법이 정하지 않는다. 둘을 함께 둔다. B가 기본 정의 `Amendment.Confirmed`이다.\n\n## 대안 해석\n\nA만 또는 B만 채택하는 방안.\n\n## 영향\n\n`art129_130_readingA_window`이 있으면 그 정리, 그리고 `Amendment.Confirmed`.\n\n## 검토자 질문\n\n공고 20일과 의결 60일의 선후를 헌법이 정하지 않은 것으로 두고 두 읽기를 함께 둔 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch10Amendment.lean",
+          "decl": "Amendment.ConfirmedA"
+        }
+      ]
+    },
+    {
+      "key": "int-art130-window",
+      "title": "[해석] 제130조 60일과 30일의 양 끝",
+      "labels": [
+        "검토:해석가정",
+        "장:10",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제130조 ①·②\n\n## 원문 인용\n\n제130조\n①국회는 헌법개정안이 공고된 날로부터 60일 이내에 의결하여야 하며, 국회의 의결은 재적의원 3분의 2 이상의 찬성을 얻어야 한다.\n②헌법개정안은 국회가 의결한 후 30일 이내에 국민투표에 붙여 국회의원선거권자 과반수의 투표와 투표자 과반수의 찬성을 얻어야 한다.\n③헌법개정안이 제2항의 찬성을 얻은 때에는 헌법개정은 확정되며, 대통령은 즉시 이를 공포하여야 한다.\n\n## Lean 위치\n\n`VoteInTime`, `ReferendumInTime`\n\n앵커가 가리키는 선언: `VoteInTime`.\n\n## 현재 선택/가정\n\n공고된 날부터 60일 이내, 국회 의결 후 30일 이내를 양 끝 포함으로 읽는다. 공고 첫날과 의결 첫날이 기산점이다.\n\n## 대안 해석\n\n기산일을 빼고 세는 방안.\n\n## 영향\n\n`voteInTime_iff`, `referendumInTime_iff`, `art130_calendar_within_90`, `amendment_within_90`.\n\n## 검토자 질문\n\n개헌 의결 60일과 국민투표 30일을 기산일 포함·만료일 포함으로 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch10Amendment.lean",
+          "decl": "VoteInTime"
+        },
+        {
+          "file": "KoreaConstitution/Chapters/Ch10Amendment.lean",
+          "decl": "ReferendumInTime"
+        }
+      ]
+    },
+    {
+      "key": "int-addendum1",
+      "title": "[해석] 부칙 제1조 시행일 당일",
+      "labels": [
+        "검토:해석가정",
+        "장:부칙",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n부칙 제1조\n\n## 원문 인용\n\n제1조 이 헌법은 1988년 2월 25일부터 시행한다. 다만, 이 헌법을 시행하기 위하여 필요한 법률의 제정ㆍ개정과 이 헌법에 의한 대통령 및 국회의원의 선거 기타 이 헌법시행에 관한 준비는 이 헌법시행 전에 할 수 있다.\n\n## Lean 위치\n\n시행 중 여부를 적은 선언.\n\n앵커가 가리키는 선언: `InForce`.\n\n## 현재 선택/가정\n\n「1988년 2월 25일부터」는 그날을 포함한다.\n\n## 대안 해석\n\n시행일 다음 날부터로 읽는 방안.\n\n## 영향\n\n시행일 당일 example.\n\n## 검토자 질문\n\n부칙 제1조의 시행일에 1988년 2월 25일 당일을 포함하는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Addenda.lean",
+          "decl": "InForce"
+        }
+      ]
+    },
+    {
+      "key": "int-addendum2",
+      "title": "[해석] 부칙 제2조 ① 40일 전 당일",
+      "labels": [
+        "검토:해석가정",
+        "장:부칙",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n부칙 제2조 ①\n\n## 원문 인용\n\n제2조 ①이 헌법에 의한 최초의 대통령선거는 이 헌법시행일 40일 전까지 실시한다.\n②이 헌법에 의한 최초의 대통령의 임기는 이 헌법시행일로부터 개시한다.\n\n## Lean 위치\n\n`ElectionTimely`, `ElectionTimelyStrict`\n\n앵커가 가리키는 선언: `ElectionTimely`.\n\n## 현재 선택/가정\n\n두 읽기를 함께 둔다. 읽기 A(기본)는 「까지」이므로 시행일 정확히 40일 전도 적법하다. 읽기 B는 40일을 넘겨야 한다. 갈리는 날은 그 하루뿐이다.\n\n## 대안 해석\n\nA만 또는 B만 채택하는 방안.\n\n## 영향\n\n`addendum2_strict_implies_timely`, `addendum2_readings_differ_only_on_latest_day`.\n\n## 검토자 질문\n\n최초 대통령선거를 시행일 40일 전 당일에도 할 수 있는 읽기와, 그 당일을 빼는 읽기를 함께 둔 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Addenda.lean",
+          "decl": "ElectionTimely"
+        }
+      ]
+    },
+    {
+      "key": "int-addendum3",
+      "title": "[해석] 부칙 제3조 선거 다음 날",
+      "labels": [
+        "검토:해석가정",
+        "장:부칙",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n부칙 제3조 ①\n\n## 원문 인용\n\n제3조 ①이 헌법에 의한 최초의 국회의원선거는 이 헌법공포일로부터 6월 이내에 실시하며, 이 헌법에 의하여 선출된 최초의 국회의원의 임기는 국회의원선거후 이 헌법에 의한 국회의 최초의 집회일로부터 개시한다.\n②이 헌법공포 당시의 국회의원의 임기는 제1항에 의한 국회의 최초의 집회일 전일까지로 한다.\n\n## Lean 위치\n\n최초 집회를 적은 선언.\n\n앵커가 가리키는 선언: `SessionAfterElection`.\n\n## 현재 선택/가정\n\n「국회의원선거후」는 선거일 당일을 포함하지 않는다.\n\n## 대안 해석\n\n선거일 당일부터 임기를 세는 방안.\n\n## 영향\n\n최초 국회의원 임기 개시 정리.\n\n## 검토자 질문\n\n부칙 제3조의 임기 개시가 선거일 다음 날부터라고 읽는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Addenda.lean",
+          "decl": "SessionAfterElection"
+        }
+      ]
+    },
+    {
+      "key": "conflict-113",
+      "title": "[충돌] 제113조 ① 6인과 헌법재판소법 제23조 ① 7인",
+      "labels": [
+        "검토:조문충돌",
+        "장:06",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n제113조 ①\n\n## 원문 인용\n\n제113조\n①헌법재판소에서 법률의 위헌결정, 탄핵의 결정, 정당해산의 결정 또는 헌법소원에 관한 인용결정을 할 때에는 재판관 6인 이상의 찬성이 있어야 한다.\n②헌법재판소는 법률에 저촉되지 아니하는 범위 안에서 심판에 관한 절차, 내부규율과 사무처리에 관한 규칙을 제정할 수 있다.\n③헌법재판소의 조직과 운영 기타 필요한 사항은 법률로 정한다.\n제7장 선거관리\n\n## Lean 위치\n\n`upholdQuorum` — `KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean`. 출석 정족수는 없고 찬성 6인 이상만 있다.\n\n## 현재 선택/가정\n\n헌법만 형식화한다. 위헌·탄핵·정당해산·권한쟁의가 아닌 헌법소원 인용은 재판관 6인 이상 찬성이다. 헌법재판소법 제23조 ①의 7인 심리정족수와, 2024년 그 조항의 효력정지는 모델에 없다. 그래서 재적 6인 만장일치 인용(`six_sitting_needs_unanimity`)이 헌법 모델에서는 가능하다.\n\n## 대안 해석\n\n7인 심리정족수를 헌법 정리의 가정으로 넣는 방안. 그 값은 확인하지 않은 법률값이다.\n\n## 영향\n\n`art113_four_dissents_block`, `art65_113_court_can_block`, `art65_113_short_bench_no_removal`, `six_sitting_needs_unanimity`.\n\n## 검토자 질문\n\n헌법 제113조 ①의 6인 찬성과 헌법재판소법 제23조 ①의 7인 심리정족수가 충돌하는데, 이 저장소가 헌법의 6인만 형식화하고 법률 정족수는 빼 둔 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "decl": "upholdQuorum"
+        }
+      ]
+    },
+    {
+      "key": "scope-civil",
+      "title": "[범위] 민법 기간 계산",
+      "labels": [
+        "검토:범위밖",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n기간 공통. 제53조 ⑦, 부칙의 월·년 포함\n\n## 원문 인용\n\n제53조\n①국회에서 의결된 법률안은 정부에 이송되어 15일 이내에 대통령이 공포한다.\n②법률안에 이의가 있을 때에는 대통령은 제1항의 기간내에 이의서를 붙여 국회로 환부하고, 그 재의를 요구할 수 있다. 국회의 폐회 중에도 또한 같다.\n③대통령은 법률안의 일부에 대하여 또는 법률안을 수정하여 재의를 요구할 수 없다.\n④재의의 요구가 있을 때에는 국회는 재의에 붙이고, 재적의원 과반수의 출석과 출석의원 3분의 2 이상의 찬성으로 전과 같은 의결을 하면 그 법률안은 법률로서 확정된다.\n⑤대통령이 제1항의 기간 내에 공포나 재의의 요구를 하지 아니한 때에도 그 법률안은 법률로서 확정된다.\n⑥대통령은 제4항과 제5항의 규정에 의하여 확정된 법률을 지체없이 공포하여야 한다. 제5항에 의하여 법률이 확정된 후 또는 제4항에 의한 확정법률이 정부에 이송된 후 5일 이내에 대통령이 공포하지 아니할 때에는 국회의장이 이를 공포한다.\n⑦법률은 특별한 규정이 없는 한 공포한 날로부터 20일을 경과함으로써 효력을 발생한다.\n\n제2조 ①이 헌법에 의한 최초의 대통령선거는 이 헌법시행일 40일 전까지 실시한다.\n②이 헌법에 의한 최초의 대통령의 임기는 이 헌법시행일로부터 개시한다.\n\n## Lean 위치\n\n`Calendar`, `Calendar.naive` — `KoreaConstitution/Core/Time.lean`\n\n## 현재 선택/가정\n\n월·년과 초일불산입, 말일이 공휴일일 때의 연기는 모델에 없다. `Calendar`는 매개변수이고 `Calendar.naive`(1월=30일, 1년=365일)는 example에만 쓴다. 제53조 ⑦ 「20일을 경과함으로써」의 정확한 시행일은 민법 기간 규정에 연결하지 않았다.\n\n## 대안 해석\n\n민법 제157조 이하를 이 저장소에 포함하는 방안.\n\n## 영향\n\n월·년 `Span`을 쓰는 정리. 일 단위 경계는 해석 이슈다.\n\n## 검토자 질문\n\n민법의 기간 계산을 이 헌법 형식화의 범위 밖으로 두는 것이 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Core/Time.lean",
+          "decl": "Calendar"
+        },
+        {
+          "file": "KoreaConstitution/Core/Time.lean",
+          "decl": "Calendar.naive"
+        }
+      ]
+    },
+    {
+      "key": "scope-custom",
+      "title": "[범위] 관습헌법 (2004헌마554)",
+      "labels": [
+        "검토:범위밖",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n성문 헌법 밖\n\n## 원문 인용\n\n이 저장소의 원문은 헌법 제10호 본문과 부칙뿐이다. 수도가 서울이라는 문언은 없다.\n\n## Lean 위치\n\n대응 선언 없음. 제3조 영토 문구는 `territory`로 열려 있으나, 그 선언은 한반도와 부속도서의 범위에 대한 것이고 수도에 대한 것이 아니다.\n\n## 현재 선택/가정\n\n헌재 2004헌마554가 말한 관습헌법(수도 서울)은 넣지 않았다. 성문 밖 규범은 형식화하지 않는다.\n\n## 대안 해석\n\n관습헌법을 가정이나 데이터로 추가하는 방안.\n\n## 영향\n\n없음. 어떤 정리도 수도의 위치를 말하지 않는다.\n\n## 검토자 질문\n\n2004헌마554의 관습헌법을 이 저장소의 범위 밖으로 두는 것이 맞습니까?\n",
+      "tags": []
+    },
+    {
+      "key": "scope-statutes",
+      "title": "[범위] 하위 법령을 연결하지 않음",
+      "labels": [
+        "검토:범위밖",
+        "상태:미검토"
+      ],
+      "body": "## 조문\n\n위임 자리 공통\n\n## 원문 인용\n\n헌법이 「법률로 정한다」라고 한 자리. 국회법, 헌법재판소법, 공직선거법, 국민투표법, 민법 기간 규정은 본문에 연결하지 않았다.\n\n## Lean 위치\n\n`Statute` — `KoreaConstitution/Core/Delegation.lean`. 숫자를 적어 둔 두 예(정년, 5년 거주)는 법률값 이슈다. 제130조 ② 「국회의원선거권자」의 범위와 제129조의 공고 개시 시한은 하위 법령 쪽인지 확인하지 않았다.\n\n## 현재 선택/가정\n\n정리는 「헌법이 건 조건을 지키는 어떤 법률에 대해서도」만 말한다. 하위 법령의 개정 추적과 빈 위임 찾기는 하지 않는다.\n\n## 대안 해석\n\n국회법·헌법재판소법·공직선거법·국민투표법을 링크하는 방안.\n\n## 영향\n\n모든 `Statute` 매개변수. 특정 법률을 가정하는 정리는 없다.\n\n## 검토자 질문\n\n하위 법령을 연결하지 않고 헌법 문언만 형식화하는 범위가 맞습니까?\n",
+      "tags": [
+        {
+          "file": "KoreaConstitution/Core/Delegation.lean",
+          "decl": "Statute"
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,7 @@ Lexifina의 [lean-us-law](https://github.com/lexifina/lean-us-law)가 실제로 
 | [미국 연방법 Lean 형식화](background-us-federal-law.md) | Lexifina가 한 일, '전체 형식화'의 실제 범위, 관련 선행 작업 |
 | [대한민국헌법 적용 검토](feasibility-review.md) | 요약 결론, 조문 분류, 얻는 것과 못 얻는 것, 시제품, 로드맵, 열린 질문 |
 | [전체 형식화 결과 (2단계)](formalization-results.md) | 정리·위임·재분류, 생성기, 남은 한계, 예시로만 넣은 법률 값 |
+| [법적 검토](REVIEW.md) | 검토 이슈를 거르고 답하고 상태 라벨을 옮기는 방법. 가정은 이슈에만 둔다 |
 
 ## 출처
 

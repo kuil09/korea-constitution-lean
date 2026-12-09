@@ -19,6 +19,9 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -368,6 +371,61 @@ def parse_log(path: Path) -> dict:
     return {"ok": True, "constants": constants, "line": raw}
 
 
+def review_snapshot(repository: str) -> dict:
+    """Count open issues labeled 상태:미검토.
+
+    Uses GITHUB_TOKEN when CI provides it. A missing token or a failed request
+    leaves the count empty and does not fail the stats build.
+    """
+    query = "is:issue is:open label:상태:미검토"
+    snapshot = {
+        "openUnreviewed": None,
+        "label": "상태:미검토",
+        "unavailable": True,
+        "queryUrl": "",
+    }
+    if repository:
+        snapshot["queryUrl"] = "https://github.com/" + repository + "/issues?q=" + urllib.parse.quote(query)
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not token or not repository:
+        return snapshot
+    counted = 0
+    page = 1
+    try:
+        while page <= 10:
+            url = (
+                "https://api.github.com/repos/"
+                + repository
+                + "/issues?state=open&per_page=100&page="
+                + str(page)
+                + "&labels="
+                + urllib.parse.quote("상태:미검토")
+            )
+            request = urllib.request.Request(
+                url,
+                headers={
+                    "Authorization": "Bearer " + token,
+                    "Accept": "application/vnd.github+json",
+                    "User-Agent": "korea-constitution-lean-stats",
+                    "X-GitHub-Api-Version": "2022-11-28",
+                },
+            )
+            with urllib.request.urlopen(request, timeout=20) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            if not isinstance(payload, list):
+                raise RuntimeError("issues response was not a list")
+            counted += sum(1 for item in payload if "pull_request" not in item)
+            if len(payload) < 100:
+                break
+            page += 1
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as exc:
+        print(f"stats.py: review count skipped ({exc})", file=sys.stderr)
+        return snapshot
+    snapshot["openUnreviewed"] = counted
+    snapshot["unavailable"] = False
+    return snapshot
+
+
 def run_url(repository: str) -> str:
     run_id = os.environ.get("GITHUB_RUN_ID", "").strip()
     if not repository or not run_id:
@@ -419,6 +477,7 @@ def main() -> None:
         "declarations": {key: value for key, value in declarations.items() if key != "theoremsByChapter"},
         "generated": generated,
         "reclassification": reclass_counts,
+        "review": review_snapshot(repository),
         "audit": audit,
         "units": units,
         "addendaTheorems": addenda_theorems,

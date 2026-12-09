@@ -1,0 +1,35 @@
+name: File review issues
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/review_backlog.json
+      - scripts/file_review_issues.py
+      - .github/workflows/file-reviews.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create labels and review issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/file_review_issues.py
+
+      - name: Upload the filed-issue map
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-filed
+          path: review-filed.json
+          retention-days: 5
