@@ -3,7 +3,7 @@
 이 저장소의 증명은 헌법 문언을 옮긴 모델에 대한 기계 검증이다. 법적 해석이나 유권해석이 아니다.
 문언만으로 정해지지 않는 선택은 코드 주석에만 두지 않는다. 예 또는 아니오로 닫을 수 있는 확인은 GitHub 이슈에 두고, 여러 읽기가 모두 가능한 질문은 GitHub 토론에 둔다.
 
-색인은 [#86 검토 현황 (Review index)](https://github.com/kuil09/korea-constitution-lean/issues/86)이다. 이슈를 라벨별로 묶고, 토론을 칸별로 묶는다. 이슈 목록 맨 위에 고정한다. 참여 방법은 토론 칸 Announcements의 「검토에 참여하는 방법」에 있다.
+색인은 [#86 검토 현황 (Review index)](https://github.com/kuil09/korea-constitution-lean/issues/86)이다. 이슈를 라벨별로 묶고, 토론을 칸별로 묶는다. 이슈 목록 맨 위에 고정한다. 참여 방법은 [검토에 참여하는 방법](https://github.com/kuil09/korea-constitution-lean/discussions/87)이다. Announcements 칸에 있다. 이 저장소의 GraphQL 스키마에는 토론을 고정하는 mutation이 없어서 그 글은 고정하지 못했다.
 
 ## 이슈와 토론
 
