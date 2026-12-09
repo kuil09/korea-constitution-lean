@@ -25,6 +25,11 @@ BACKLOG = ROOT / "scripts" / "review_backlog.json"
 MARKER = re.compile(r"<!-- review-key: ([A-Za-z0-9_-]+) -->")
 INDEX_KEY = "index"
 INDEX_TITLE = "검토 현황 (Review index)"
+DISCUSSION_MARKER = re.compile(r"<!-- discussion-key: ([A-Za-z0-9_-]+) -->")
+RELATED_RE = re.compile(
+    r"<!-- related-discussions -->.*?<!-- /related-discussions -->", re.S
+)
+CATEGORY_ORDER = ["Announcements", "Q&A", "Ideas", "Polls", "General", "Show and tell"]
 
 LABELS = [
     ("검토:해석가정", "FBCA04", "Interpretation assumption"),
@@ -166,17 +171,83 @@ def existing_issues(gh: GitHub) -> dict[str, dict]:
     return found
 
 
-def index_body(rows: list[dict]) -> str:
+def label_names(issue: dict) -> list[str]:
+    names = []
+    for label in issue.get("labels") or []:
+        names.append(label["name"] if isinstance(label, dict) else label)
+    return names
+
+
+def desired_labels(item: dict, current: dict | None) -> list[str]:
+    remote = label_names(current) if current else []
+    status = [name for name in remote if name.startswith("상태:")]
+    if not status:
+        status = [name for name in item["labels"] if name.startswith("상태:")] or ["상태:미검토"]
+    rest = [name for name in item["labels"] if not name.startswith("상태:")]
+    return rest + status[:1]
+
+
+def compose_body(key: str, source: str, remote: str | None) -> str:
+    body = f"<!-- review-key: {key} -->\n\n" + source.rstrip() + "\n"
+    if remote:
+        match = RELATED_RE.search(remote)
+        if match:
+            body = body.rstrip() + "\n\n" + match.group(0) + "\n"
+    return body
+
+
+def list_discussions(gh: GitHub) -> list[dict]:
+    owner, _, name = gh.repository.partition("/")
+    found: list[dict] = []
+    cursor = None
+    while True:
+        status, body = gh.request(
+            "POST",
+            "https://api.github.com/graphql",
+            {
+                "query": """
+                  query($owner: String!, $name: String!, $cursor: String) {
+                    repository(owner: $owner, name: $name) {
+                      discussions(first: 50, after: $cursor) {
+                        pageInfo { hasNextPage endCursor }
+                        nodes { number title url body category { name } }
+                      }
+                    }
+                  }
+                """,
+                "variables": {"owner": owner, "name": name, "cursor": cursor},
+            },
+        )
+        if status != 200 or not isinstance(body, dict) or body.get("errors"):
+            die(f"could not list discussions: {status} {body}")
+        connection = body["data"]["repository"]["discussions"]
+        for node in connection["nodes"]:
+            match = DISCUSSION_MARKER.search(node.get("body") or "")
+            if not match:
+                continue
+            found.append({
+                "key": match.group(1),
+                "number": node["number"],
+                "title": node["title"],
+                "url": node["url"],
+                "category": (node.get("category") or {}).get("name") or "",
+            })
+        if not connection["pageInfo"]["hasNextPage"]:
+            return found
+        cursor = connection["pageInfo"]["endCursor"]
+
+
+def index_body(rows: list[dict], discussions: list[dict]) -> str:
     lines = [
         "<!-- review-key: index -->",
         "",
-        "법적 판단이 필요한 선택을 라벨별로 모은 색인이다. 절차는 [docs/REVIEW.md](https://github.com/kuil09/korea-constitution-lean/blob/main/docs/REVIEW.md)에 있다.",
+        "법적 판단이 필요한 선택을 모은 색인이다. 예 또는 아니오로 닫는 확인은 이슈, 여러 읽기가 남는 해석은 토론이다. 절차는 [docs/REVIEW.md](https://github.com/kuil09/korea-constitution-lean/blob/main/docs/REVIEW.md)에 있다.",
         "",
-        "필터 예: `is:issue is:open label:상태:미검토 label:검토:해석가정 label:장:03`",
+        "이슈 필터 예: `is:issue is:open label:상태:미검토 label:검토:번역충실성 label:장:03`",
         "",
         "상태는 하나만 둔다. `상태:미검토`에서 시작해, 읽는 동안 `상태:검토중`, 예이면 `상태:확인됨` 후 닫고, 아니오이면 `상태:수정필요`로 열어 둔다.",
         "",
-        "한 이슈가 종류 라벨을 둘 가지면 아래 목록에 두 번 나온다.",
+        "한 이슈가 종류 라벨을 둘 가지면 아래 이슈 목록에 두 번 나온다. 토론 번호는 이슈 번호와 따로 매겨지므로 토론은 주소로 연다.",
         "",
     ]
     by_label: dict[str, list[dict]] = {label: [] for label in KIND_ORDER}
@@ -195,9 +266,72 @@ def index_body(rows: list[dict]) -> str:
         for row in sorted(group, key=lambda item: item["number"]):
             lines.append(f"- #{row['number']} {row['title']}")
         lines.append("")
-    lines.append(f"개별 이슈 {len(rows)}건. 색인 자신은 세지 않는다.")
+    lines.append("## 토론")
+    lines.append("")
+    by_category: dict[str, list[dict]] = {}
+    for item in discussions:
+        by_category.setdefault(item["category"], []).append(item)
+    order = [name for name in CATEGORY_ORDER if name in by_category]
+    order += sorted(name for name in by_category if name not in CATEGORY_ORDER)
+    if not order:
+        lines.append("아직 올라온 검토 토론이 없다.")
+        lines.append("")
+    for name in order:
+        group = by_category[name]
+        lines.append(f"### {name} ({len(group)})")
+        lines.append("")
+        for item in sorted(group, key=lambda row: row["number"]):
+            lines.append(f"- [{item['title']}]({item['url']})")
+        lines.append("")
+    lines.append(
+        f"개별 이슈 {len(rows)}건. 토론 {len(discussions)}건. 색인 자신은 세지 않는다."
+    )
     lines.append("")
     return "\n".join(lines)
+
+
+def write_index(gh: GitHub) -> dict:
+    have = existing_issues(gh)
+    rows = [
+        {"number": item["number"], "title": item["title"], "labels": label_names(item)}
+        for key, item in have.items()
+        if key != INDEX_KEY
+    ]
+    discussions = list_discussions(gh)
+    body = index_body(rows, discussions)
+    current = have.get(INDEX_KEY)
+    if current:
+        status, updated = gh.request(
+            "PATCH",
+            f"https://api.github.com/repos/{gh.repository}/issues/{current['number']}",
+            {"title": INDEX_TITLE, "body": body},
+        )
+        if status not in (200, 201) or not isinstance(updated, dict):
+            die(f"could not update index: {status} {updated}")
+        index = updated
+        print(f"updated index #{index['number']}")
+    else:
+        status, index = gh.request(
+            "POST",
+            f"https://api.github.com/repos/{gh.repository}/issues",
+            {"title": INDEX_TITLE, "body": body},
+        )
+        if status not in (200, 201) or not isinstance(index, dict):
+            die(f"could not create index: {status} {index}")
+        print(f"created index #{index['number']}")
+    pin_status, pin_body = gh.request(
+        "POST",
+        "https://api.github.com/graphql",
+        {
+            "query": "mutation($id:ID!){ pinIssue(input:{issueId:$id}){ issue { number } } }",
+            "variables": {"id": index["node_id"]},
+        },
+    )
+    if pin_status == 200 and isinstance(pin_body, dict) and not pin_body.get("errors"):
+        print(f"pinned #{index['number']}")
+    else:
+        print(f"pin skipped: {pin_status} {pin_body}", file=sys.stderr)
+    return index
 
 
 def main() -> None:
@@ -225,17 +359,37 @@ def main() -> None:
         key = item["key"]
         if key in have:
             current = have[key]
-            print(f"exists #{current['number']} {key}")
+            desired_body = compose_body(key, item["body"], current.get("body"))
+            labels = desired_labels(item, current)
+            payload = {}
+            if current.get("title") != item["title"]:
+                payload["title"] = item["title"]
+            if (current.get("body") or "").strip() != desired_body.strip():
+                payload["body"] = desired_body
+            if set(label_names(current)) != set(labels):
+                payload["labels"] = labels
+            if payload:
+                status, updated = gh.request(
+                    "PATCH",
+                    f"https://api.github.com/repos/{repository}/issues/{current['number']}",
+                    payload,
+                )
+                if status not in (200, 201) or not isinstance(updated, dict):
+                    die(f"could not update {key}: {status} {updated}")
+                print(f"updated #{current['number']} {key}")
+                time.sleep(0.4)
+            else:
+                print(f"exists #{current['number']} {key}")
             filed.append({
                 "key": key,
                 "number": current["number"],
-                "title": current["title"],
+                "title": item["title"],
                 "url": current["html_url"],
                 "node_id": current["node_id"],
-                "labels": item["labels"],
+                "labels": labels,
             })
             continue
-        body = f"<!-- review-key: {key} -->\n\n" + item["body"].rstrip() + "\n"
+        body = compose_body(key, item["body"], None)
         status, created = gh.request(
             "POST",
             f"https://api.github.com/repos/{repository}/issues",
@@ -254,41 +408,7 @@ def main() -> None:
         })
         time.sleep(0.8)
 
-    body = index_body(filed)
-    if INDEX_KEY in have:
-        current = have[INDEX_KEY]
-        status, updated = gh.request(
-            "PATCH",
-            f"https://api.github.com/repos/{repository}/issues/{current['number']}",
-            {"title": INDEX_TITLE, "body": body},
-        )
-        if status not in (200, 201) or not isinstance(updated, dict):
-            die(f"could not update index: {status} {updated}")
-        index = updated
-        print(f"updated index #{index['number']}")
-    else:
-        status, index = gh.request(
-            "POST",
-            f"https://api.github.com/repos/{repository}/issues",
-            {"title": INDEX_TITLE, "body": body},
-        )
-        if status not in (200, 201) or not isinstance(index, dict):
-            die(f"could not create index: {status} {index}")
-        print(f"created index #{index['number']}")
-
-    pin_status, pin_body = gh.request(
-        "POST",
-        "https://api.github.com/graphql",
-        {
-            "query": "mutation($id:ID!){ pinIssue(input:{issueId:$id}){ issue { number } } }",
-            "variables": {"id": index["node_id"]},
-        },
-    )
-    if pin_status == 200 and isinstance(pin_body, dict) and not pin_body.get("errors"):
-        print(f"pinned #{index['number']}")
-    else:
-        print(f"pin skipped: {pin_status} {pin_body}", file=sys.stderr)
-
+    index = write_index(gh)
     report = {
         "index": {"number": index["number"], "url": index["html_url"]},
         "issues": filed,

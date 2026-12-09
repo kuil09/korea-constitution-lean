@@ -5,13 +5,16 @@ on:
     branches: [main]
     paths:
       - scripts/review_backlog.json
+      - scripts/review_discussions.json
       - scripts/file_review_issues.py
+      - scripts/file_review_discussions.py
       - .github/workflows/file-reviews.yml
   workflow_dispatch:
 
 permissions:
   contents: read
   issues: write
+  discussions: write
 
 jobs:
   file:
@@ -27,9 +30,17 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python3 scripts/file_review_issues.py
 
+      - name: Create review discussions
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/file_review_discussions.py
+
       - name: Upload the filed-issue map
         uses: actions/upload-artifact@v4
         with:
           name: review-filed
-          path: review-filed.json
+          path: |
+            review-filed.json
+            review-discussions-filed.json
           retention-days: 5
