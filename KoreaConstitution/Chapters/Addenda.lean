@@ -3,7 +3,7 @@ import KoreaConstitution.Text.Checks
 /-!
 # 부칙
 
-작업 단위: 6개조 (증명 3, 구조 3, 술어 0).
+작업 단위: 6개조 (증명 6, 구조 0, 술어 0).
 규칙은 CONTRIBUTING.md. 조문 원문은 'KoreaConstitution.Text'에 있고 아래 주석은 읽기 편하게 옮긴 사본이다.
 
 방침
@@ -17,13 +17,14 @@ namespace KoreaConstitution.Addenda
 open KoreaConstitution
 
 /-- 이 단위의 조문과 분류. 분류를 바꾸려면 source/classification.csv를 고치고 생성기를 다시 돌린다. -/
+-- REVIEW: #110
 def workList : List (Nat × Text.ArticleClass) := [
   (1, .provable),
   (2, .provable),
   (3, .provable),
-  (4, .structureOnly),
-  (5, .structureOnly),
-  (6, .structureOnly)]
+  (4, .provable),
+  (5, .provable),
+  (6, .provable)]
 
 theorem workList_matches : workList = Text.addendaClasses := by decide +kernel
 
@@ -320,7 +321,7 @@ example : incumbentInOffice (CivilDate.toDate ⟨1988, 5, 30⟩) (CivilDate.toDa
 example : ¬ incumbentInOffice (CivilDate.toDate ⟨1988, 5, 30⟩) (CivilDate.toDate ⟨1988, 5, 30⟩) := by decide
 example : newMemberInOffice (CivilDate.toDate ⟨1988, 5, 30⟩) (CivilDate.toDate ⟨1988, 5, 30⟩) := by decide
 
-/-! ## 부칙 제4조 [구조] 공무원 -/
+/-! ## 부칙 제4조 [증명] 공무원 -/
 
 /-- 시행 당시의 직 -/
 inductive Incumbent
@@ -439,7 +440,7 @@ example : countedTerms ⟨100⟩ [⟨10⟩, ⟨100⟩, ⟨120⟩] = 2 := by deci
 example : TermStartable Renewal.once 1 := by decide
 example : ¬ TermStartable Renewal.once 2 := by decide
 
-/-! ## 부칙 제5조 [구조] 법령과 조약의 효력 -/
+/-! ## 부칙 제5조 [증명] 법령과 조약의 효력 -/
 
 inductive InstrumentKind
   | statuteOrOrder  -- 법령
@@ -481,7 +482,7 @@ theorem addendum5_kind_irrelevant (i j : Instrument) (sit : Situation)
     (h : i.inForceAtEnforcement = j.inForceAtEnforcement) : Persists i sit ↔ Persists j sit := by
   unfold Persists; rw [h]
 
-/-! ## 부칙 제6조 [구조] 새 기관이 설치될 때까지의 존속 -/
+/-! ## 부칙 제6조 [증명] 새 기관이 설치될 때까지의 존속 -/
 
 /-- 새로 설치될 기관과 그 직무를 행하던 종전 기관 -/
 structure TransitionalBody where

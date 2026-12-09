@@ -83,7 +83,8 @@ def load_classes():
     return m
 
 # 부칙 classification (not in the earlier analysis): dates and terms are provable, the rest structure-only.
-ADDENDA_CLASSES = {1: "provable", 2: "provable", 3: "provable", 4: "structureOnly", 5: "structureOnly", 6: "structureOnly"}
+# 부칙 제4조~제6조는 승계·존속·공백 없음이 증명되어 provable. 이유는 부칙 재분류 이슈.
+ADDENDA_CLASSES = {1: "provable", 2: "provable", 3: "provable", 4: "provable", 5: "provable", 6: "provable"}
 
 # Every occurrence of an anchor word must be claimed by exactly one pattern below (checked at generation).
 # Delegation patterns hand a matter to a statute, decree, rules or international law.

@@ -141,8 +141,8 @@ def addendaClasses : List (Nat × ArticleClass) := [
   (1, .provable),
   (2, .provable),
   (3, .provable),
-  (4, .structureOnly),
-  (5, .structureOnly),
-  (6, .structureOnly)]
+  (4, .provable),
+  (5, .provable),
+  (6, .provable)]
 
 end KoreaConstitution.Text
