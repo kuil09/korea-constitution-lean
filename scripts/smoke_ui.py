@@ -50,8 +50,9 @@ def main() -> None:
 
             page.get_by_role("button", name="근거 복사", exact=True).click()
             copied = json.loads(page.evaluate("navigator.clipboard.readText()"))
-            schema = json.loads((args.site / "api/v1/article.schema.json").read_text())
-            Draft202012Validator(schema).validate(copied)
+            schema = json.loads((args.site / "api/v1/schema.json").read_text())
+            article_schema = {"$schema": schema["$schema"], "$defs": schema["$defs"], "$ref": "#/$defs/articleBundle"}
+            Draft202012Validator(article_schema).validate(copied)
             endpoint = json.loads((args.site / "api/v1/articles/main-65.json").read_text())
             assert copied == endpoint, "Clipboard evidence must equal the documented article API"
             checks.append("clipboard evidence matches schema and static endpoint")
