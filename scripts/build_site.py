@@ -18,6 +18,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from build_evidence import write_catalog
+
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 DOCS = ROOT / "docs"
@@ -204,7 +206,7 @@ def main() -> None:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    for name in ("index.html", "style.css", "main.js"):
+    for name in ("index.html", "style.css", "main.js", "build.html", "stats.js", "procedures.js"):
         source = WEB / name
         if not source.is_file():
             die(f"missing {source}")
@@ -221,6 +223,8 @@ def main() -> None:
         body = render_markdown(markdown, repository)
         name = "index.html" if path.name == "README.md" else path.stem + ".html"
         (docs_out / name).write_text(page_shell(title, body, 1), encoding="utf-8")
+    write_catalog(stats, out)
+    shutil.copyfile(ROOT / "source" / "procedures.json", out / "api" / "v1" / "procedures.json")
     print(f"wrote {out}", file=sys.stderr)
 
 

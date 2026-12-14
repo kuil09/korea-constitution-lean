@@ -14,6 +14,7 @@ import KoreaConstitution.Chapters.Addenda
 import KoreaConstitution.Consistency
 import KoreaConstitution.Conditional
 import Lean
+import KoreaConstitution.Interface.Procedures
 /-!
 # 공리 감사
 

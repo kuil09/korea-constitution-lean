@@ -1,4 +1,4 @@
-# korea-constitution-lean
+# 헌법 근거 지도 · korea-constitution-lean
 
 [![CI](https://github.com/kuil09/korea-constitution-lean/actions/workflows/ci.yml/badge.svg)](https://github.com/kuil09/korea-constitution-lean/actions/workflows/ci.yml)
 
@@ -8,24 +8,67 @@
 - 원문 출처: 국가법령정보센터 https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=61603&efYd=19880225
 - 연구 문서: [docs/](docs/README.md) (미국 연방법 사례, 적용 검토, 형식화 결과)
 - 법적 검토: [docs/REVIEW.md](docs/REVIEW.md). 예 또는 아니오로 닫는 확인은 이슈, 여러 읽기가 남는 해석은 토론이다. 선언 위에는 `-- REVIEW: #이슈번호`를 붙인다.
-- 요약 페이지: https://kuil09.github.io/korea-constitution-lean/ (`main`에 푸시된 빌드가 성공할 때마다 `scripts/stats.py`가 저장소와 빌드 로그에서 다시 센 수치)
+- 검증 기록: https://kuil09.github.io/korea-constitution-lean/build.html (`main`에 푸시된 빌드가 성공할 때마다 `scripts/stats.py`가 저장소와 빌드 로그에서 다시 센 수치)
 - 작업 규칙: CONTRIBUTING.md (영문)
+
+## 이 저장소로 하는 일
+
+**헌법의 원문, 모델의 가정, 확인한 조건을 사람과 에이전트가 같은 근거로 읽는 공개 도구**입니다.
+
+[헌법 근거 지도 열기](https://kuil09.github.io/korea-constitution-lean/) · [제품 설계](docs/product-concept.md) · [에이전트 사용법](docs/agent-interface.md) · [빌드와 검증 기록](https://kuil09.github.io/korea-constitution-lean/build.html)
+
+- 본문 130개조와 부칙 6개조, 전문을 번호·단어·주제·장으로 탐색합니다.
+- 같은 조 안의 항 참조와 법률에 맡긴 사항을 원문 옆에서 확인합니다. 주제 연결은 편집자의 안내로 구분합니다.
+- 일반 의결, 재의결, 탄핵소추, 계엄 해제 요구, 헌재 6인 찬성, 개헌 의결·국민투표의 **수적 조건**을 계산합니다.
+- 원문 판본·해시·검증 커밋·가정·제외 범위를 담은 JSON을 복사하거나 정적 API로 받습니다.
+- 기존 검토 메모의 현재 가정과 대안을 조문 옆에 표시합니다. 메모 스냅샷은 GitHub의 실시간 처리 상태를 뜻하지 않습니다.
+
+Lean은 명시한 모델을 검증합니다. 원문 참조 해석기는 Python 검사이고 계산 실행은 JavaScript/Python 정수 연산입니다. 공유 계산 규칙에서 생성한 Lean 동치 정리가 기존 모델과 계산식의 일치를 검사하지만, 실행 결과 자체를 Lean 증명으로 표시하지 않습니다.
+
+### 웹·데이터만 로컬에서 실행
+
+```bash
+GITHUB_REPOSITORY=kuil09/korea-constitution-lean python3 scripts/stats.py --preview --out site/stats.json
+python3 scripts/build_site.py --stats site/stats.json --out site
+python3 -m http.server 8000 --directory site
+```
+
+`--preview`는 Lean 미검증 상태를 명시합니다. 공개 사이트의 통과 표시는 실제 빌드 로그와 해당 커밋이 있는 CI에서만 생성합니다.
+
+### 에이전트의 수적 조건 계산
+
+```bash
+python3 scripts/procedure_cli.py list
+python3 scripts/procedure_cli.py check impeachment-president --input '{"seated":300,"present":300,"yes":200,"sponsors":151}'
+```
+
+입력은 가상 시나리오입니다. 결과의 가정과 제외 범위를 함께 읽어야 합니다. 입력 누락·불가능한 인원수·정수가 아닌 수는 충족 판정을 내리지 않습니다.
+
+### 웹·데이터 검사
+
+```bash
+python3 scripts/test_evidence.py
+python3 scripts/test_procedures.py
+python3 scripts/gen_procedure_bridge.py --check
+node --check web/main.js
+```
 
 ## 빌드와 검사
 
 ```bash
 export PATH=$HOME/.elan/bin:$PATH
 lake build            # Lean 4.36.0, core만 사용 (Mathlib 없음)
-scripts/check.sh      # 아래 다섯 단계
+scripts/check.sh      # 생성물·증명·검증 출처 검사
 ```
 
-`scripts/check.sh`가 하는 일
+`scripts/check.sh`가 하는 일 (검증 기록은 검사한 소스와 함께 고정한다)
 
-1. `scripts/gen_text.py --check`: 생성된 텍스트 계층이 원문과 분류표에 맞는지
+1. `scripts/gen_text.py --check`, `scripts/gen_procedure_bridge.py --check`: 텍스트 계층과 계산식 동치 정리가 각각의 원본에 맞는지
 2. 금지 토큰 검사: `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by`, `unsafe` 등
 3. `opaque`는 `Core/OpenTexture.lean`에만
 4. 모든 장 파일이 `Audit.lean`에 import 되는지
 5. `lake build`와 커널 공리 감사: 프로젝트의 모든 상수가 표준 공리(propext, Quot.sound, Classical.choice)만 쓰는지
+6. 검토 태그와 검사 전후 소스 지문. 성공 로그를 다른 소스에 재사용하면 검증 표시를 만들지 않는다
 
 ## 구조
 
@@ -42,6 +85,10 @@ scripts/check.sh      # 아래 다섯 단계
 | `KoreaConstitution/Consistency.lean` | 조문 사이 정합: 정족수 위계, 기한, 임명 그래프, 승계, 양립하지 않는 결과 |
 | `KoreaConstitution/Conditional.lean` | 토론 #88–#101의 가설을 장의 개방 규범에 연결한 조건 정리 |
 | `KoreaConstitution/Audit.lean` | 공리 감사 명령 `#audit_axioms` |
+| `KoreaConstitution/Interface/Procedures.lean` | 공유 수적 규칙과 기존 모델의 동치 정리 |
+| `source/procedures.json` | 웹·CLI·Lean 연결에 쓰는 수적 규칙 원본 |
+| `scripts/build_evidence.py` | 원문·참조·위임·검토의 버전 있는 JSON 생성 |
+| `web/` | 대중용 탐색기·계산기·에이전트 안내·JSON Schema |
 
 공유 어휘(Core)
 
@@ -54,7 +101,7 @@ scripts/check.sh      # 아래 다섯 단계
 
 ## 수치
 
-정리 수, 영역별 정리 수(Core, Text, 장, 정합, 조건), example, `#guard`, `OpenNorm`, `Delegated`, 위임 자리, 공리 감사를 통과한 상수, 장별 정리 수, A/B/C 조 수는 [요약 페이지](https://kuil09.github.io/korea-constitution-lean/)에 있다. `scripts/stats.py`가 `site/stats.json`에 다시 세고, 페이지는 그 파일만 읽는다. 이 문서에는 그 수를 적지 않는다.
+정리 수, 영역별 정리 수(Core, Text, 장, 정합, 조건), example, `#guard`, `OpenNorm`, `Delegated`, 위임 자리, 공리 감사를 통과한 상수, 장별 정리 수, A/B/C 조 수는 [검증 기록](https://kuil09.github.io/korea-constitution-lean/build.html)에 있다. `scripts/stats.py`가 `site/stats.json`에 다시 세고, 페이지는 그 파일만 읽는다. 이 문서에는 그 수를 적지 않는다.
 
 ## 분류
 
@@ -101,7 +148,7 @@ scripts/check.sh      # 아래 다섯 단계
 | 조 | 읽기 A | 읽기 B | 정리 |
 |---|---|---|---|
 | 제50조 ① 단서 (비공개 의결) | 의결이므로 제49조 출석 요건(재적 과반수 출석)도 걸린다 | 문언대로 출석의원 과반수 찬성만 본다 | A로 통과하면 B로도 통과 (`art50_readingA_implies_B`), 갈리는 표결 예시 |
-| 제105조 ②③ (연임 상한) | "연임할 수 있다"이므로 법률 상한이 있으면 2 이상이어야 한다 | 헌법은 상한에 제약을 두지 않는다 | A에서 대법관은 최소 12년 재직 가능, 상한 1 법률은 B에서만 합헌 |
+| 제105조 ②③ (연임 상한) | "연임할 수 있다"이므로 법률 상한이 있으면 2 이상이어야 한다 | 헌법은 상한에 제약을 두지 않는다 | A에서 대법관은 최소 12년 재직 가능, 상한 1의 법률 값은 B 모델에서만 허용 |
 | 제110조 ④ (비상계엄 단심) | "법률이 정한 경우"가 초병·초소·유독음식물공급·포로에만 걸린다 | 여섯 종류 전체에 걸린다 | B가 허용하면 A도 허용 (`art110_B_implies_A`), 갈리는 사례 (`art110_readings_differ`) |
 | 제129조·제130조 (공고와 의결) | 국회는 20일 공고 기간이 끝난 뒤에야 의결한다 | 두 기간의 선후를 헌법이 정하지 않는다 | A에서 의결은 공고일부터 20~60일 (`art129_130_readingA_window`) |
 | 부칙 제2조 ① (시행일 40일 전까지) | 정확히 40일 전 당일도 적법 ("까지"는 그날 포함) | 40일을 넘어야 한다 | B면 A (`addendum2_strict_implies_timely`), 두 읽기가 갈리는 날은 정확히 40일 전 하루뿐 |

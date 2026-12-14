@@ -65,7 +65,7 @@ pie showData
 >
 > — Lexifina README, Limits
 
-그래도 가치는 분명하다. 법안을 법전에 적용한 뒤 참조·번호·지시문을 검사하는 'bill lint'를 H.R. 930에 돌려 7개 오류를 찾고, 고친 안은 빈 목록이 나왔다. 그리고 `Godel` 폴더는 1947년 연방헌법의 제5조(개정 조항)를 의미 단위로 모델링해서 정리를 증명했는데, 이게 한국 헌법 작업과 가장 가까운 선례다. 폴더는 <https://github.com/lexifina/lean-us-law/tree/main/Godel> 에 있다.
+그래도 가치는 분명하다. 법안을 법전에 적용한 뒤 참조·번호·지시문을 검사하는 'bill lint'를 H.R. 930에 돌려 7개 오류를 찾고, 고친 안은 빈 목록이 나왔다. 그리고 `Godel` 폴더는 미국 연방헌법의 제5조(개정 조항)를 의미 단위로 모델링해서 정리를 증명했는데, 이게 한국 헌법 작업과 가장 가까운 선례다. 폴더는 <https://github.com/lexifina/lean-us-law/tree/main/Godel> 에 있다.
 
 분석 글: [what it would mean to compile the law](https://michaelbommarito.com/blog/compiling-the-law/) (Michael Bommarito, 2026-12-07), [Formally detecting logical errors in US law](https://lexifina.com/blog/logical-errors-in-us-law) (2026-12-05), [Hacker News 토론](https://news.ycombinator.com/item?id=50802410).
 
