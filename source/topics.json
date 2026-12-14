@@ -1,0 +1,44 @@
+[
+  {
+    "id": "impeachment",
+    "label": "탄핵의 절차와 권한",
+    "description": "소추 의결, 권한행사 정지, 헌법재판소의 심판을 함께 읽습니다.",
+    "kind": "editorial_navigation",
+    "articleIds": ["main-65", "main-111", "main-113"]
+  },
+  {
+    "id": "martial-law",
+    "label": "계엄과 통제",
+    "description": "계엄 선포·해제 요구, 국무회의 심의, 군사재판 조항을 함께 읽습니다.",
+    "kind": "editorial_navigation",
+    "articleIds": ["main-77", "main-89", "main-110"]
+  },
+  {
+    "id": "rights",
+    "label": "기본권과 제한",
+    "description": "존엄, 평등, 신체의 자유, 표현의 자유와 권리 제한의 조건을 읽습니다.",
+    "kind": "editorial_navigation",
+    "articleIds": ["main-10", "main-11", "main-12", "main-21", "main-37"]
+  },
+  {
+    "id": "legislation",
+    "label": "법률이 만들어지는 과정",
+    "description": "입법권, 의결, 재의 요구, 위임 명령과 사법 심사를 함께 읽습니다.",
+    "kind": "editorial_navigation",
+    "articleIds": ["main-40", "main-49", "main-53", "main-75", "main-107"]
+  },
+  {
+    "id": "elections",
+    "label": "선거와 대표",
+    "description": "선거권, 국회의 구성, 대통령 선거와 선거관리의 근거를 읽습니다.",
+    "kind": "editorial_navigation",
+    "articleIds": ["main-24", "main-41", "main-67", "main-114", "main-116"]
+  },
+  {
+    "id": "amendment",
+    "label": "헌법을 바꾸는 절차",
+    "description": "개정안 제안, 공고, 국회 의결과 국민투표의 서로 다른 요건을 읽습니다.",
+    "kind": "editorial_navigation",
+    "articleIds": ["main-128", "main-129", "main-130"]
+  }
+]

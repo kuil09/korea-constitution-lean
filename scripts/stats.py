@@ -26,6 +26,8 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+from build_identity import SCHEMA as SOURCE_FINGERPRINT_SCHEMA, source_fingerprint, verify_completed_log
+
 ROOT = Path(__file__).resolve().parent.parent
 LEAN = ROOT / "KoreaConstitution"
 CLASS_OF = {"provable": "A", "structureOnly": "B", "predicateOnly": "C"}
@@ -254,6 +256,8 @@ def area_of(relative: str) -> str:
         return "Text"
     if "/Chapters/" in relative:
         return "Chapters"
+    if "/Interface/" in relative:
+        return "Interface"
     return "Other"
 
 
@@ -298,11 +302,11 @@ def count_declarations() -> dict:
                     open_norms += 1
                 elif returned == "Delegated" or returned.startswith("Delegated ") or returned.startswith("Delegated("):
                     delegated += 1
-    area_names = ("Core", "Text", "Chapters", "Consistency", "Conditional", "Other")
+    area_names = ("Core", "Text", "Chapters", "Consistency", "Conditional", "Interface", "Other")
     areas = {name: theorems.get(name, 0) for name in area_names}
     total = sum(areas.values())
     if areas["Other"]:
-        die(f"theorems outside Core/Text/Chapters/Consistency/Conditional: {areas['Other']}")
+        die(f"theorems outside Core/Text/Chapters/Consistency/Conditional/Interface: {areas['Other']}")
     counted = sum(areas[name] for name in area_names if name != "Other")
     if total != counted:
         die("theorem area counts do not add up")
@@ -367,10 +371,14 @@ def count_generated() -> dict:
     }
 
 
-def parse_log(path: Path) -> dict:
+def parse_log(path: Path, *, root: Path = ROOT) -> dict:
     if not path.is_file():
         die(f"build log not found: {path}")
     log = read(path)
+    try:
+        identity = verify_completed_log(log, root)
+    except (ValueError, OSError) as exc:
+        die(str(exc))
     oks = AUDIT_OK_RE.findall(log)
     if not oks:
         die("build log has no 'axiom audit ok' line")
@@ -383,7 +391,7 @@ def parse_log(path: Path) -> dict:
     for source_line in log.splitlines():
         if "axiom audit ok:" in source_line:
             raw = source_line.strip()
-    return {"ok": True, "constants": constants, "line": raw}
+    return {"ok": True, "constants": constants, "line": raw, **identity}
 
 
 def review_snapshot(repository: str) -> dict:
@@ -451,9 +459,16 @@ def run_url(repository: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Write site/stats.json from the repository and a build log.")
-    parser.add_argument("--log", required=True, type=Path, help="path to the lake build log")
+    parser.add_argument("--log", type=Path, help="path to the lake build log")
+    parser.add_argument("--preview", action="store_true", help="build an explicitly UNVERIFIED local preview without a Lean log")
     parser.add_argument("--out", required=True, type=Path, help="stats.json output path")
     args = parser.parse_args()
+    if args.preview and args.log:
+        die("--preview and --log are mutually exclusive")
+    if not args.preview and not args.log:
+        die("--log is required unless --preview is explicit")
+
+    source_before = source_fingerprint()
 
     version, toolchain = lean_version()
     rows = load_classification()
@@ -475,8 +490,9 @@ def main() -> None:
         chapter["theorems"] = declarations["theoremsByChapter"].get(key, 0)
     addenda_theorems = declarations["theoremsByChapter"].get("addenda", 0)
     generated = count_generated()
-    audit = parse_log(args.log)
-    sha = git_sha()
+    audit = ({"ok": False, "constants": 0, "line": "로컬 미검증 미리보기: Lean 빌드·공리 감사 미실행"}
+             if args.preview else parse_log(args.log))
+    sha = "" if args.preview else audit["commit"]
     repository = repo_slug()
     units = len(list((LEAN / "Chapters").glob("*.lean")))
     payload = {
@@ -487,12 +503,14 @@ def main() -> None:
         "commitShort": sha[:7],
         "builtAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "runUrl": run_url(repository),
-        "ci": {"build": "success", "axiomAudit": "ok" if audit["ok"] else "failed"},
+        "sourceTreeSha256": source_before,
+        "sourceFingerprintSchema": SOURCE_FINGERPRINT_SCHEMA,
+        "ci": {"build": "not_run" if args.preview else "success", "axiomAudit": "ok" if audit["ok"] else "not_run" if args.preview else "failed"},
         "articles": articles,
         "declarations": {key: value for key, value in declarations.items() if key != "theoremsByChapter"},
         "generated": generated,
         "reclassification": reclass_counts,
-        "review": review_snapshot(repository),
+        "review": {"unavailable": True, "openUnreviewed": None} if args.preview else review_snapshot(repository),
         "audit": audit,
         "units": units,
         "addendaTheorems": addenda_theorems,
@@ -509,6 +527,10 @@ def main() -> None:
     theorem_sum = sum(declarations["theoremsByArea"].values())
     if theorem_sum != declarations["theorems"]:
         die("theorem counts do not add up")
+    if source_fingerprint() != source_before:
+        die("source changed while stats were being computed; rerun the build checks")
+    if not args.preview and git_sha() != sha:
+        die("checkout commit changed while stats were being computed; rerun the build checks")
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

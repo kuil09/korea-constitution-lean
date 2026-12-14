@@ -1,0 +1,961 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "constitution_numerical_rules",
+  "source": {
+    "id": "kr-constitution-1987-10-29",
+    "title": "대한민국헌법 제10호",
+    "promulgatedOn": "1987-10-29",
+    "effectiveFrom": "1988-02-25",
+    "officialUrl": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=61603&efYd=19880225"
+  },
+  "verification": {
+    "method": "integer_arithmetic",
+    "runtimeProof": false,
+    "modelLinkage": "manual_mapping_to_existing_Lean_declarations",
+    "scope": "숫자 조건만 계산한다. 실행 결과에 대한 Lean 증명이나 실제 사건의 법적 판단을 생성하지 않는다.",
+    "modelBuildStatus": "see_matching_constitution_catalog_build",
+    "formulaBridge": {
+      "path": "KoreaConstitution/Interface/Procedures.lean",
+      "generatedFrom": "source/procedures.json",
+      "status": "see_matching_constitution_catalog_build",
+      "scope": "각 숫자 공식이 기존 Lean 모델과 모든 자연수 입력에서 동치임을 검사한다. 입력 검증기와 JavaScript·Python 실행은 별도 신뢰 범위다."
+    }
+  },
+  "inputDomain": {
+    "integersOnly": true,
+    "maxSafeInteger": 9007199254740991,
+    "rejectUnknownFields": true,
+    "numbersAreHypothetical": true
+  },
+  "procedures": [
+    {
+      "id": "assembly-general",
+      "title": "일반 안건 의결",
+      "scope": "일반 의결의 수적 요건",
+      "fields": [
+        {
+          "name": "seated",
+          "label": "재적의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "max": 9007199254740991,
+          "example": 300
+        },
+        {
+          "name": "present",
+          "label": "출석의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 151
+        },
+        {
+          "name": "yes",
+          "label": "찬성의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 76
+        }
+      ],
+      "checks": [
+        {
+          "id": "attendance",
+          "label": "재적의원 과반수 출석",
+          "field": "present",
+          "threshold": {
+            "op": "gt",
+            "numerator": 1,
+            "denominator": 2,
+            "base": "seated"
+          }
+        },
+        {
+          "id": "approval",
+          "label": "출석의원 과반수 찬성",
+          "field": "yes",
+          "threshold": {
+            "op": "gt",
+            "numerator": 1,
+            "denominator": 2,
+            "base": "present"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "lower": "yes",
+          "upper": "present",
+          "message": "찬성의원 수는 출석의원 수를 넘을 수 없다."
+        },
+        {
+          "lower": "present",
+          "upper": "seated",
+          "message": "출석의원 수는 재적의원 수를 넘을 수 없다."
+        }
+      ],
+      "sourceRefs": [
+        {
+          "articleId": "main-49",
+          "article": 49,
+          "paragraph": 0,
+          "label": "제49조",
+          "quote": "국회는 헌법 또는 법률에 특별한 규정이 없는 한 재적의원 과반수의 출석과 출석의원 과반수의 찬성으로 의결한다. 가부동수인 때에는 부결된 것으로 본다.",
+          "officialUrl": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=61603&efYd=19880225"
+        }
+      ],
+      "leanLinks": [
+        {
+          "path": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "declaration": "KoreaConstitution.Ch03Assembly.generalQuorum_passes",
+          "line": 242,
+          "kind": "theorem"
+        }
+      ],
+      "assumptions": [
+        "입력값은 사용자가 제공한 정수이며, 이 도구가 실제 인원이나 표결 결과를 조회·확인한 값은 아니다.",
+        "과반수는 절반 초과, 3분의 2 이상과 3분의 1 이상은 경계를 포함한다.",
+        "헌법 또는 법률에 특별한 의결 규정이 없는 일반 안건을 가정한다.",
+        "반대·기권 등 찬성하지 않은 출석의원도 출석 분모에 포함한다."
+      ],
+      "exclusions": [
+        "사실관계의 진위와 출석·재적 수 산정에 관한 법적 다툼",
+        "그 밖의 헌법·법률상 요건, 판례 및 집회·표결 절차",
+        "특별 규정의 적용 여부와 안건 내용의 정당성"
+      ],
+      "resultLabels": {
+        "threshold_met": "일반 의결의 수적 요건 충족",
+        "threshold_not_met": "일반 의결의 수적 요건 미충족"
+      },
+      "inputMapping": {
+        "Vote.seated": "seated",
+        "Vote.present": "present",
+        "Vote.yes": "yes"
+      },
+      "examplesAreHypothetical": true,
+      "legalReviewStatus": "not_asserted",
+      "leanBridge": {
+        "path": "KoreaConstitution/Interface/Procedures.lean",
+        "declaration": "KoreaConstitution.Interface.Procedures.assembly_general_matches",
+        "kind": "theorem"
+      }
+    },
+    {
+      "id": "bill-reconsideration",
+      "title": "법률안 재의결",
+      "scope": "재의결 표결의 수적 요건",
+      "fields": [
+        {
+          "name": "seated",
+          "label": "재적의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "max": 9007199254740991,
+          "example": 300
+        },
+        {
+          "name": "present",
+          "label": "출석의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 151
+        },
+        {
+          "name": "yes",
+          "label": "찬성의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 101
+        }
+      ],
+      "checks": [
+        {
+          "id": "attendance",
+          "label": "재적의원 과반수 출석",
+          "field": "present",
+          "threshold": {
+            "op": "gt",
+            "numerator": 1,
+            "denominator": 2,
+            "base": "seated"
+          }
+        },
+        {
+          "id": "approval",
+          "label": "출석의원 3분의 2 이상 찬성",
+          "field": "yes",
+          "threshold": {
+            "op": "ge",
+            "numerator": 2,
+            "denominator": 3,
+            "base": "present"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "lower": "yes",
+          "upper": "present",
+          "message": "찬성의원 수는 출석의원 수를 넘을 수 없다."
+        },
+        {
+          "lower": "present",
+          "upper": "seated",
+          "message": "출석의원 수는 재적의원 수를 넘을 수 없다."
+        }
+      ],
+      "sourceRefs": [
+        {
+          "articleId": "main-53",
+          "article": 53,
+          "paragraph": 4,
+          "label": "제53조 제4항",
+          "quote": "재의의 요구가 있을 때에는 국회는 재의에 붙이고, 재적의원 과반수의 출석과 출석의원 3분의 2 이상의 찬성으로 전과 같은 의결을 하면 그 법률안은 법률로서 확정된다.",
+          "officialUrl": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=61603&efYd=19880225"
+        }
+      ],
+      "leanLinks": [
+        {
+          "path": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "declaration": "KoreaConstitution.Ch03Assembly.overrideQuorum_passes",
+          "line": 254,
+          "kind": "theorem"
+        }
+      ],
+      "assumptions": [
+        "입력값은 사용자가 제공한 정수이며, 이 도구가 실제 인원이나 표결 결과를 조회·확인한 값은 아니다.",
+        "과반수는 절반 초과, 3분의 2 이상과 3분의 1 이상은 경계를 포함한다.",
+        "대통령의 재의 요구가 있고 국회가 전과 같은 의결을 하는 상황을 가정한다.",
+        "찬성 분모는 재적이 아니라 출석의원 수다."
+      ],
+      "exclusions": [
+        "사실관계의 진위와 출석·재적 수 산정에 관한 법적 다툼",
+        "그 밖의 헌법·법률상 요건, 판례 및 집회·표결 절차",
+        "재의 요구 기한·내용, 법률 확정·공포 여부"
+      ],
+      "resultLabels": {
+        "threshold_met": "재의결 표결의 수적 요건 충족",
+        "threshold_not_met": "재의결 표결의 수적 요건 미충족"
+      },
+      "inputMapping": {
+        "Vote.seated": "seated",
+        "Vote.present": "present",
+        "Vote.yes": "yes"
+      },
+      "examplesAreHypothetical": true,
+      "legalReviewStatus": "not_asserted",
+      "leanBridge": {
+        "path": "KoreaConstitution/Interface/Procedures.lean",
+        "declaration": "KoreaConstitution.Interface.Procedures.bill_reconsideration_matches",
+        "kind": "theorem"
+      }
+    },
+    {
+      "id": "impeachment-president",
+      "title": "대통령 탄핵소추",
+      "scope": "대통령 탄핵소추 발의·의결의 수적 요건",
+      "fields": [
+        {
+          "name": "seated",
+          "label": "재적의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "max": 9007199254740991,
+          "example": 300
+        },
+        {
+          "name": "sponsors",
+          "label": "발의의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 151
+        },
+        {
+          "name": "present",
+          "label": "출석의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 300
+        },
+        {
+          "name": "yes",
+          "label": "찬성의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 200
+        }
+      ],
+      "checks": [
+        {
+          "id": "motion",
+          "label": "재적의원 과반수 발의",
+          "field": "sponsors",
+          "threshold": {
+            "op": "gt",
+            "numerator": 1,
+            "denominator": 2,
+            "base": "seated"
+          }
+        },
+        {
+          "id": "approval",
+          "label": "재적의원 3분의 2 이상 찬성",
+          "field": "yes",
+          "threshold": {
+            "op": "ge",
+            "numerator": 2,
+            "denominator": 3,
+            "base": "seated"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "lower": "yes",
+          "upper": "present",
+          "message": "찬성의원 수는 출석의원 수를 넘을 수 없다."
+        },
+        {
+          "lower": "present",
+          "upper": "seated",
+          "message": "출석의원 수는 재적의원 수를 넘을 수 없다."
+        },
+        {
+          "lower": "sponsors",
+          "upper": "seated",
+          "message": "발의의원 수는 재적의원 수를 넘을 수 없다."
+        }
+      ],
+      "sourceRefs": [
+        {
+          "articleId": "main-65",
+          "article": 65,
+          "paragraph": 2,
+          "label": "제65조 제2항",
+          "quote": "제1항의 탄핵소추는 국회재적의원 3분의 1 이상의 발의가 있어야 하며, 그 의결은 국회재적의원 과반수의 찬성이 있어야 한다. 다만, 대통령에 대한 탄핵소추는 국회재적의원 과반수의 발의와 국회재적의원 3분의 2 이상의 찬성이 있어야 한다.",
+          "officialUrl": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=61603&efYd=19880225"
+        }
+      ],
+      "leanLinks": [
+        {
+          "path": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "declaration": "KoreaConstitution.Ch03Assembly.impeach_president_passes",
+          "line": 327,
+          "kind": "theorem"
+        }
+      ],
+      "assumptions": [
+        "입력값은 사용자가 제공한 정수이며, 이 도구가 실제 인원이나 표결 결과를 조회·확인한 값은 아니다.",
+        "과반수는 절반 초과, 3분의 2 이상과 3분의 1 이상은 경계를 포함한다.",
+        "소추 대상이 대통령인 상황을 가정한다.",
+        "발의 시점과 의결 시점의 재적의원 수가 같다고 가정한다.",
+        "발의의원 수와 찬성의원 수는 서로 다른 입력이다."
+      ],
+      "exclusions": [
+        "사실관계의 진위와 출석·재적 수 산정에 관한 법적 다툼",
+        "그 밖의 헌법·법률상 요건, 판례 및 집회·표결 절차",
+        "직무집행상 헌법·법률 위반의 존재, 발의와 의결 사이 재적 변동",
+        "헌법재판소의 탄핵 판단과 실제 파면 여부"
+      ],
+      "resultLabels": {
+        "threshold_met": "대통령 탄핵소추 발의·의결의 수적 요건 충족",
+        "threshold_not_met": "대통령 탄핵소추 발의·의결의 수적 요건 미충족"
+      },
+      "inputMapping": {
+        "Vote.seated": "seated",
+        "Vote.present": "present",
+        "Vote.yes": "yes",
+        "sponsors": "sponsors"
+      },
+      "examplesAreHypothetical": true,
+      "legalReviewStatus": "not_asserted",
+      "leanBridge": {
+        "path": "KoreaConstitution/Interface/Procedures.lean",
+        "declaration": "KoreaConstitution.Interface.Procedures.impeachment_president_matches",
+        "kind": "theorem"
+      }
+    },
+    {
+      "id": "impeachment-other",
+      "title": "대통령 외 공무원 탄핵소추",
+      "scope": "대통령 외 탄핵소추 발의·의결의 수적 요건",
+      "fields": [
+        {
+          "name": "seated",
+          "label": "재적의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "max": 9007199254740991,
+          "example": 300
+        },
+        {
+          "name": "sponsors",
+          "label": "발의의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 100
+        },
+        {
+          "name": "present",
+          "label": "출석의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 300
+        },
+        {
+          "name": "yes",
+          "label": "찬성의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 151
+        }
+      ],
+      "checks": [
+        {
+          "id": "motion",
+          "label": "재적의원 3분의 1 이상 발의",
+          "field": "sponsors",
+          "threshold": {
+            "op": "ge",
+            "numerator": 1,
+            "denominator": 3,
+            "base": "seated"
+          }
+        },
+        {
+          "id": "approval",
+          "label": "재적의원 과반수 찬성",
+          "field": "yes",
+          "threshold": {
+            "op": "gt",
+            "numerator": 1,
+            "denominator": 2,
+            "base": "seated"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "lower": "yes",
+          "upper": "present",
+          "message": "찬성의원 수는 출석의원 수를 넘을 수 없다."
+        },
+        {
+          "lower": "present",
+          "upper": "seated",
+          "message": "출석의원 수는 재적의원 수를 넘을 수 없다."
+        },
+        {
+          "lower": "sponsors",
+          "upper": "seated",
+          "message": "발의의원 수는 재적의원 수를 넘을 수 없다."
+        }
+      ],
+      "sourceRefs": [
+        {
+          "articleId": "main-65",
+          "article": 65,
+          "paragraph": 2,
+          "label": "제65조 제2항",
+          "quote": "제1항의 탄핵소추는 국회재적의원 3분의 1 이상의 발의가 있어야 하며, 그 의결은 국회재적의원 과반수의 찬성이 있어야 한다. 다만, 대통령에 대한 탄핵소추는 국회재적의원 과반수의 발의와 국회재적의원 3분의 2 이상의 찬성이 있어야 한다.",
+          "officialUrl": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=61603&efYd=19880225"
+        }
+      ],
+      "leanLinks": [
+        {
+          "path": "KoreaConstitution/Chapters/Ch03Assembly.lean",
+          "declaration": "KoreaConstitution.Ch03Assembly.impeach_other_passes",
+          "line": 331,
+          "kind": "theorem"
+        }
+      ],
+      "assumptions": [
+        "입력값은 사용자가 제공한 정수이며, 이 도구가 실제 인원이나 표결 결과를 조회·확인한 값은 아니다.",
+        "과반수는 절반 초과, 3분의 2 이상과 3분의 1 이상은 경계를 포함한다.",
+        "제65조 제1항의 탄핵소추 대상에 해당하는 대통령 외 공무원을 가정한다.",
+        "발의 시점과 의결 시점의 재적의원 수가 같다고 가정한다.",
+        "발의의원 수와 찬성의원 수는 서로 다른 입력이다."
+      ],
+      "exclusions": [
+        "사실관계의 진위와 출석·재적 수 산정에 관한 법적 다툼",
+        "그 밖의 헌법·법률상 요건, 판례 및 집회·표결 절차",
+        "탄핵소추 대상 자격과 직무집행상 헌법·법률 위반의 존재",
+        "발의와 의결 사이 재적 변동, 헌법재판소의 탄핵 판단과 실제 파면 여부"
+      ],
+      "resultLabels": {
+        "threshold_met": "대통령 외 탄핵소추 발의·의결의 수적 요건 충족",
+        "threshold_not_met": "대통령 외 탄핵소추 발의·의결의 수적 요건 미충족"
+      },
+      "inputMapping": {
+        "Vote.seated": "seated",
+        "Vote.present": "present",
+        "Vote.yes": "yes",
+        "sponsors": "sponsors"
+      },
+      "examplesAreHypothetical": true,
+      "legalReviewStatus": "not_asserted",
+      "leanBridge": {
+        "path": "KoreaConstitution/Interface/Procedures.lean",
+        "declaration": "KoreaConstitution.Interface.Procedures.impeachment_other_matches",
+        "kind": "theorem"
+      }
+    },
+    {
+      "id": "martial-law-lift",
+      "title": "계엄 해제 요구",
+      "scope": "계엄 해제 요구의 표결 정족수",
+      "fields": [
+        {
+          "name": "seated",
+          "label": "재적의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "max": 9007199254740991,
+          "example": 300
+        },
+        {
+          "name": "present",
+          "label": "출석의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 151
+        },
+        {
+          "name": "yes",
+          "label": "찬성의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 151
+        }
+      ],
+      "checks": [
+        {
+          "id": "approval",
+          "label": "재적의원 과반수 찬성",
+          "field": "yes",
+          "threshold": {
+            "op": "gt",
+            "numerator": 1,
+            "denominator": 2,
+            "base": "seated"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "lower": "yes",
+          "upper": "present",
+          "message": "찬성의원 수는 출석의원 수를 넘을 수 없다."
+        },
+        {
+          "lower": "present",
+          "upper": "seated",
+          "message": "출석의원 수는 재적의원 수를 넘을 수 없다."
+        }
+      ],
+      "sourceRefs": [
+        {
+          "articleId": "main-77",
+          "article": 77,
+          "paragraph": 5,
+          "label": "제77조 제5항",
+          "quote": "국회가 재적의원 과반수의 찬성으로 계엄의 해제를 요구한 때에는 대통령은 이를 해제하여야 한다.",
+          "officialUrl": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=61603&efYd=19880225"
+        }
+      ],
+      "leanLinks": [
+        {
+          "path": "KoreaConstitution/Chapters/Ch04Executive/President2.lean",
+          "declaration": "KoreaConstitution.Ch04Executive.martialLawLiftQuorum_passes",
+          "line": 326,
+          "kind": "theorem"
+        }
+      ],
+      "assumptions": [
+        "입력값은 사용자가 제공한 정수이며, 이 도구가 실제 인원이나 표결 결과를 조회·확인한 값은 아니다.",
+        "과반수는 절반 초과, 3분의 2 이상과 3분의 1 이상은 경계를 포함한다.",
+        "국회의 계엄 해제 요구 표결을 가정한다.",
+        "찬성 분모는 출석이 아니라 재적의원 수다."
+      ],
+      "exclusions": [
+        "사실관계의 진위와 출석·재적 수 산정에 관한 법적 다툼",
+        "그 밖의 헌법·법률상 요건, 판례 및 집회·표결 절차",
+        "계엄 선포·집행의 적법성, 실제 해제 요구의 전달과 대통령의 해제 이행"
+      ],
+      "resultLabels": {
+        "threshold_met": "계엄 해제 요구의 표결 정족수 충족",
+        "threshold_not_met": "계엄 해제 요구의 표결 정족수 미충족"
+      },
+      "inputMapping": {
+        "Vote.seated": "seated",
+        "Vote.present": "present",
+        "Vote.yes": "yes"
+      },
+      "examplesAreHypothetical": true,
+      "legalReviewStatus": "not_asserted",
+      "leanBridge": {
+        "path": "KoreaConstitution/Interface/Procedures.lean",
+        "declaration": "KoreaConstitution.Interface.Procedures.martial_law_lift_matches",
+        "kind": "theorem"
+      }
+    },
+    {
+      "id": "court-six-votes",
+      "title": "헌법재판소 6인 찬성",
+      "scope": "제113조 제1항의 6인 찬성 요건",
+      "fields": [
+        {
+          "name": "seated",
+          "label": "재판관 수 (가정)",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "max": 9,
+          "example": 9
+        },
+        {
+          "name": "present",
+          "label": "심판 참여 재판관 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9,
+          "example": 9
+        },
+        {
+          "name": "yes",
+          "label": "찬성 재판관 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9,
+          "example": 6
+        }
+      ],
+      "checks": [
+        {
+          "id": "approval",
+          "label": "재판관 6인 이상 찬성",
+          "field": "yes",
+          "threshold": {
+            "op": "atLeast",
+            "value": 6
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "lower": "yes",
+          "upper": "present",
+          "message": "찬성 재판관 수는 심판 참여 재판관 수를 넘을 수 없다."
+        },
+        {
+          "lower": "present",
+          "upper": "seated",
+          "message": "심판 참여 재판관 수는 입력한 재판관 수를 넘을 수 없다."
+        }
+      ],
+      "sourceRefs": [
+        {
+          "articleId": "main-113",
+          "article": 113,
+          "paragraph": 1,
+          "label": "제113조 제1항",
+          "quote": "헌법재판소에서 법률의 위헌결정, 탄핵의 결정, 정당해산의 결정 또는 헌법소원에 관한 인용결정을 할 때에는 재판관 6인 이상의 찬성이 있어야 한다.",
+          "officialUrl": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=61603&efYd=19880225"
+        },
+        {
+          "articleId": "main-111",
+          "article": 111,
+          "paragraph": 2,
+          "label": "제111조 제2항",
+          "quote": "헌법재판소는 법관의 자격을 가진 9인의 재판관으로 구성하며, 재판관은 대통령이 임명한다.",
+          "officialUrl": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=61603&efYd=19880225"
+        }
+      ],
+      "leanLinks": [
+        {
+          "path": "KoreaConstitution/Chapters/Ch06ConstitutionalCourt.lean",
+          "declaration": "KoreaConstitution.Ch06ConstitutionalCourt.upholdQuorum_passes",
+          "line": 261,
+          "kind": "theorem"
+        }
+      ],
+      "assumptions": [
+        "입력값은 사용자가 제공한 정수이며, 이 도구가 실제 인원이나 표결 결과를 조회·확인한 값은 아니다.",
+        "과반수는 절반 초과, 3분의 2 이상과 3분의 1 이상은 경계를 포함한다.",
+        "제113조 제1항에 열거된 위헌결정·탄핵결정·정당해산결정·헌법소원 인용결정에만 적용한다.",
+        "참여 재판관 수가 줄어도 찬성 문턱 6인을 비례해 낮추지 않는다."
+      ],
+      "exclusions": [
+        "사실관계의 진위와 출석·재적 수 산정에 관한 법적 다툼",
+        "그 밖의 헌법·법률상 요건, 판례 및 집회·표결 절차",
+        "심리·결정에 필요한 별도 정족수, 재판관 제척·기피·회피, 현행 법률·판례",
+        "권한쟁의 등 제113조 제1항 밖의 사건, 결정의 실체적 정당성"
+      ],
+      "resultLabels": {
+        "threshold_met": "제113조 제1항의 6인 찬성 요건 충족",
+        "threshold_not_met": "제113조 제1항의 6인 찬성 요건 미충족"
+      },
+      "inputMapping": {
+        "Vote.seated": "present",
+        "Vote.present": "present",
+        "Vote.yes": "yes"
+      },
+      "examplesAreHypothetical": true,
+      "legalReviewStatus": "not_asserted",
+      "leanBridge": {
+        "path": "KoreaConstitution/Interface/Procedures.lean",
+        "declaration": "KoreaConstitution.Interface.Procedures.court_six_votes_matches",
+        "kind": "theorem"
+      }
+    },
+    {
+      "id": "amendment-assembly",
+      "title": "개헌안 국회 의결",
+      "scope": "개헌안 국회 의결의 수적 요건",
+      "fields": [
+        {
+          "name": "seated",
+          "label": "재적의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "max": 9007199254740991,
+          "example": 300
+        },
+        {
+          "name": "present",
+          "label": "출석의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 300
+        },
+        {
+          "name": "yes",
+          "label": "찬성의원 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 200
+        }
+      ],
+      "checks": [
+        {
+          "id": "approval",
+          "label": "재적의원 3분의 2 이상 찬성",
+          "field": "yes",
+          "threshold": {
+            "op": "ge",
+            "numerator": 2,
+            "denominator": 3,
+            "base": "seated"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "lower": "yes",
+          "upper": "present",
+          "message": "찬성의원 수는 출석의원 수를 넘을 수 없다."
+        },
+        {
+          "lower": "present",
+          "upper": "seated",
+          "message": "출석의원 수는 재적의원 수를 넘을 수 없다."
+        }
+      ],
+      "sourceRefs": [
+        {
+          "articleId": "main-130",
+          "article": 130,
+          "paragraph": 1,
+          "label": "제130조 제1항",
+          "quote": "국회는 헌법개정안이 공고된 날로부터 60일 이내에 의결하여야 하며, 국회의 의결은 재적의원 3분의 2 이상의 찬성을 얻어야 한다.",
+          "officialUrl": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=61603&efYd=19880225"
+        }
+      ],
+      "leanLinks": [
+        {
+          "path": "KoreaConstitution/Chapters/Ch10Amendment.lean",
+          "declaration": "KoreaConstitution.Ch10Amendment.assemblyQuorum_passes",
+          "line": 92,
+          "kind": "theorem"
+        }
+      ],
+      "assumptions": [
+        "입력값은 사용자가 제공한 정수이며, 이 도구가 실제 인원이나 표결 결과를 조회·확인한 값은 아니다.",
+        "과반수는 절반 초과, 3분의 2 이상과 3분의 1 이상은 경계를 포함한다.",
+        "헌법개정안에 대한 국회 의결을 가정한다.",
+        "찬성 분모는 출석이 아니라 재적의원 수다."
+      ],
+      "exclusions": [
+        "사실관계의 진위와 출석·재적 수 산정에 관한 법적 다툼",
+        "그 밖의 헌법·법률상 요건, 판례 및 집회·표결 절차",
+        "발의 자격, 공고·의결 기한, 국민투표, 헌법개정 확정·공포"
+      ],
+      "resultLabels": {
+        "threshold_met": "개헌안 국회 의결의 수적 요건 충족",
+        "threshold_not_met": "개헌안 국회 의결의 수적 요건 미충족"
+      },
+      "inputMapping": {
+        "Vote.seated": "seated",
+        "Vote.present": "present",
+        "Vote.yes": "yes"
+      },
+      "examplesAreHypothetical": true,
+      "legalReviewStatus": "not_asserted",
+      "leanBridge": {
+        "path": "KoreaConstitution/Interface/Procedures.lean",
+        "declaration": "KoreaConstitution.Interface.Procedures.amendment_assembly_matches",
+        "kind": "theorem"
+      }
+    },
+    {
+      "id": "amendment-referendum",
+      "title": "개헌안 국민투표",
+      "scope": "개헌안 국민투표의 투표·찬성 수 요건",
+      "fields": [
+        {
+          "name": "eligible",
+          "label": "국회의원선거권자 수",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "max": 9007199254740991,
+          "example": 100
+        },
+        {
+          "name": "turnout",
+          "label": "전체 투표자 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 51
+        },
+        {
+          "name": "yes",
+          "label": "찬성 투표자 수",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991,
+          "example": 26
+        }
+      ],
+      "checks": [
+        {
+          "id": "turnout",
+          "label": "선거권자 과반수 투표",
+          "field": "turnout",
+          "threshold": {
+            "op": "gt",
+            "numerator": 1,
+            "denominator": 2,
+            "base": "eligible"
+          }
+        },
+        {
+          "id": "approval",
+          "label": "투표자 과반수 찬성",
+          "field": "yes",
+          "threshold": {
+            "op": "gt",
+            "numerator": 1,
+            "denominator": 2,
+            "base": "turnout"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "lower": "yes",
+          "upper": "turnout",
+          "message": "찬성 투표자 수는 전체 투표자 수를 넘을 수 없다."
+        },
+        {
+          "lower": "turnout",
+          "upper": "eligible",
+          "message": "전체 투표자 수는 선거권자 수를 넘을 수 없다."
+        }
+      ],
+      "sourceRefs": [
+        {
+          "articleId": "main-130",
+          "article": 130,
+          "paragraph": 2,
+          "label": "제130조 제2항",
+          "quote": "헌법개정안은 국회가 의결한 후 30일 이내에 국민투표에 붙여 국회의원선거권자 과반수의 투표와 투표자 과반수의 찬성을 얻어야 한다.",
+          "officialUrl": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=61603&efYd=19880225"
+        }
+      ],
+      "leanLinks": [
+        {
+          "path": "KoreaConstitution/Chapters/Ch10Amendment.lean",
+          "declaration": "KoreaConstitution.Ch10Amendment.referendum_passes_iff",
+          "line": 233,
+          "kind": "theorem"
+        }
+      ],
+      "assumptions": [
+        "입력값은 사용자가 제공한 정수이며, 이 도구가 실제 인원이나 표결 결과를 조회·확인한 값은 아니다.",
+        "과반수는 절반 초과, 3분의 2 이상과 3분의 1 이상은 경계를 포함한다.",
+        "국회의원선거권자를 기준으로 한 개헌안 국민투표를 가정한다.",
+        "찬성 분모는 유효투표수가 아닌 입력한 전체 투표자 수다."
+      ],
+      "exclusions": [
+        "사실관계의 진위와 출석·재적 수 산정에 관한 법적 다툼",
+        "그 밖의 헌법·법률상 요건, 판례 및 집회·표결 절차",
+        "선거권자 확정·투표 효력에 관한 법률상 판단, 선행 국회 의결과 30일 기한",
+        "헌법개정 확정·공포 여부"
+      ],
+      "resultLabels": {
+        "threshold_met": "개헌안 국민투표의 투표·찬성 수 요건 충족",
+        "threshold_not_met": "개헌안 국민투표의 투표·찬성 수 요건 미충족"
+      },
+      "inputMapping": {
+        "Ballot.eligible": "eligible",
+        "Ballot.turnout": "turnout",
+        "Ballot.yes": "yes"
+      },
+      "examplesAreHypothetical": true,
+      "legalReviewStatus": "not_asserted",
+      "leanBridge": {
+        "path": "KoreaConstitution/Interface/Procedures.lean",
+        "declaration": "KoreaConstitution.Interface.Procedures.amendment_referendum_matches",
+        "kind": "theorem"
+      }
+    }
+  ]
+}

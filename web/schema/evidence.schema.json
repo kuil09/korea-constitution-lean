@@ -1,0 +1,1199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kuil09.github.io/korea-constitution-lean/api/v1/schema.json",
+  "title": "대한민국헌법 근거 지도 데이터 v1",
+  "description": "고정된 헌법 원문, 검토 메모, 참조 데이터 검사, 별도로 범위를 밝힌 Lean 빌드 보고서. present는 법적 오류 여부가 아닌 해당 판본의 목표 존재 여부입니다.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "product": {
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "build": {
+      "$ref": "#/$defs/build"
+    },
+    "coverage": {
+      "$ref": "#/$defs/coverage"
+    },
+    "preamble": {
+      "$ref": "#/$defs/preamble"
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/chapter"
+      }
+    },
+    "articles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/article"
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "delegations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/delegation"
+      }
+    },
+    "statuteMentions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/statuteMention"
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/review"
+      }
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/topic"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "product",
+    "source",
+    "build",
+    "coverage",
+    "preamble",
+    "chapters",
+    "articles",
+    "references",
+    "delegations",
+    "statuteMentions",
+    "reviews",
+    "topics",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "address": {
+      "type": "object",
+      "properties": {
+        "part": {
+          "enum": [
+            "main",
+            "addenda"
+          ]
+        },
+        "article": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paragraph": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "item": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "part",
+        "article",
+        "paragraph",
+        "item"
+      ],
+      "additionalProperties": false
+    },
+    "span": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unit": {
+          "const": "unicode_codepoints"
+        },
+        "container": {
+          "enum": [
+            "paragraph",
+            "item"
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "unit",
+        "container"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "const": "kr-constitution-1987-10-29"
+        },
+        "title": {
+          "type": "string"
+        },
+        "lawNumber": {
+          "type": "string"
+        },
+        "promulgatedOn": {
+          "const": "1987-10-29"
+        },
+        "effectiveFrom": {
+          "const": "1988-02-25"
+        },
+        "versionLabel": {
+          "type": "string"
+        },
+        "officialUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "retrievedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrievalNote": {
+          "type": "string"
+        },
+        "textPath": {
+          "type": "string"
+        },
+        "textSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "archivePath": {
+          "type": "string"
+        },
+        "archiveSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "hashAlgorithm": {
+          "const": "sha256"
+        },
+        "snapshotOnly": {
+          "const": true
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "lawNumber",
+        "promulgatedOn",
+        "effectiveFrom",
+        "versionLabel",
+        "officialUrl",
+        "retrievedAt",
+        "retrievalNote",
+        "textPath",
+        "textSha256",
+        "archivePath",
+        "archiveSha256",
+        "hashAlgorithm",
+        "snapshotOnly"
+      ],
+      "additionalProperties": false
+    },
+    "build": {
+      "type": "object",
+      "properties": {
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "builtAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "runUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "leanVersion": {
+          "type": "string"
+        },
+        "verification": {
+          "enum": [
+            "verified",
+            "not_verified"
+          ]
+        },
+        "scope": {
+          "type": "string"
+        },
+        "evidenceBasis": {
+          "enum": [
+            "supplied_build_report",
+            "no_build_report"
+          ]
+        },
+        "ciBuild": {
+          "type": "string"
+        },
+        "axiomAudit": {
+          "type": "string"
+        },
+        "auditConstants": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "auditOk": {
+          "type": "boolean"
+        },
+        "sourceTreeSha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "The source fingerprint supplied by the completed build report; null if absent or malformed."
+        },
+        "currentSourceTreeSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "The fingerprint recomputed from source when this evidence catalog was generated."
+        },
+        "sourceFingerprintSchema": {
+          "const": "korea-constitution-source-v1"
+        },
+        "sourceFingerprintMatches": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "commit",
+        "repository",
+        "builtAt",
+        "runUrl",
+        "leanVersion",
+        "verification",
+        "scope",
+        "evidenceBasis",
+        "ciBuild",
+        "axiomAudit",
+        "auditConstants",
+        "auditOk",
+        "sourceTreeSha256",
+        "currentSourceTreeSha256",
+        "sourceFingerprintSchema",
+        "sourceFingerprintMatches"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verification": {
+                "const": "verified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "ciBuild": {
+                "const": "success"
+              },
+              "axiomAudit": {
+                "const": "ok"
+              },
+              "auditOk": {
+                "const": true
+              },
+              "auditConstants": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "evidenceBasis": {
+                "const": "supplied_build_report"
+              },
+              "sourceTreeSha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "sourceFingerprintMatches": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "label",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "num": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "num",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "paragraph": {
+      "type": "object",
+      "properties": {
+        "num": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "text": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        }
+      },
+      "required": [
+        "num",
+        "text",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "theorem": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      },
+      "required": [
+        "name",
+        "path",
+        "line",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "formalization": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "mappingMethod": {
+          "const": "declaration_name_prefix"
+        },
+        "theorems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/theorem"
+          }
+        }
+      },
+      "required": [
+        "path",
+        "url",
+        "mappingMethod",
+        "theorems"
+      ],
+      "additionalProperties": false
+    },
+    "article": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(main|addenda)-[1-9][0-9]*$"
+        },
+        "canonicalId": {
+          "type": "string",
+          "pattern": "^urn:kr:constitution:1987-10-29:(main|addenda):[1-9][0-9]*$"
+        },
+        "part": {
+          "enum": [
+            "main",
+            "addenda"
+          ]
+        },
+        "num": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "chapter": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chapterTitle": {
+          "type": "string"
+        },
+        "section": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "subsection": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "text": {
+          "type": "string"
+        },
+        "paragraphs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/paragraph"
+          },
+          "minItems": 1
+        },
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sourceLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourceFileUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "formalization": {
+          "$ref": "#/$defs/formalization"
+        },
+        "reviewIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "referenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "delegationIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "topicIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "canonicalId",
+        "part",
+        "num",
+        "label",
+        "chapter",
+        "chapterTitle",
+        "section",
+        "subsection",
+        "text",
+        "paragraphs",
+        "classification",
+        "sourceUrl",
+        "sourceLine",
+        "sourceFileUrl",
+        "formalization",
+        "reviewIds",
+        "referenceIds",
+        "delegationIds",
+        "topicIds"
+      ],
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "explicit_article",
+            "same_article_paragraph",
+            "same_article_item",
+            "relative",
+            "range"
+          ]
+        },
+        "fromArticle": {
+          "type": "string",
+          "pattern": "^(main|addenda)-[1-9][0-9]*$"
+        },
+        "toArticle": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(main|addenda)-[1-9][0-9]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/address"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/address"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quote": {
+          "type": "string"
+        },
+        "sourceSpan": {
+          "$ref": "#/$defs/span"
+        },
+        "status": {
+          "enum": [
+            "present",
+            "missing_in_snapshot",
+            "unresolved",
+            "out_of_scope"
+          ]
+        },
+        "method": {
+          "const": "python_reference_resolution"
+        },
+        "claimKind": {
+          "const": "reference_target_presence"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "externalLaw": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "fromArticle",
+        "toArticle",
+        "from",
+        "to",
+        "quote",
+        "sourceSpan",
+        "status",
+        "method",
+        "claimKind",
+        "reason",
+        "externalLaw"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "present"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "to": {
+                "$ref": "#/$defs/address"
+              },
+              "toArticle": {
+                "type": "string",
+                "pattern": "^(main|addenda)-[1-9][0-9]*$"
+              },
+              "externalLaw": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "out_of_scope"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "to": {
+                "type": "null"
+              },
+              "toArticle": {
+                "type": "null"
+              },
+              "externalLaw": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "delegation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "articleId": {
+          "type": "string",
+          "pattern": "^(main|addenda)-[1-9][0-9]*$"
+        },
+        "from": {
+          "$ref": "#/$defs/address"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "sourceSpan": {
+          "$ref": "#/$defs/span"
+        },
+        "status": {
+          "const": "external_scope_unmapped"
+        },
+        "method": {
+          "const": "existing_text_generator_patterns"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "articleId",
+        "from",
+        "kind",
+        "quote",
+        "sourceSpan",
+        "status",
+        "method",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "statuteMention": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "articleId": {
+          "type": "string",
+          "pattern": "^(main|addenda)-[1-9][0-9]*$"
+        },
+        "from": {
+          "$ref": "#/$defs/address"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        },
+        "sourceSpan": {
+          "$ref": "#/$defs/span"
+        },
+        "status": {
+          "const": "statute_mention"
+        },
+        "method": {
+          "const": "existing_text_generator_patterns"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "articleId",
+        "from",
+        "kind",
+        "quote",
+        "sourceSpan",
+        "status",
+        "method",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "review",
+            "discussion"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "articleIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(main|addenda)-[1-9][0-9]*$"
+          }
+        },
+        "scope": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "assumptions": {
+          "type": "string"
+        },
+        "alternatives": {
+          "type": "string"
+        },
+        "impact": {
+          "type": "string"
+        },
+        "sourcePath": {
+          "type": "string"
+        },
+        "sourceUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "relatedIssueNumbers": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "relatedIssueUrls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "issueLinkBasis": {
+          "const": "declaration_review_tags"
+        },
+        "snapshotLabels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "liveState": {
+          "type": "null"
+        },
+        "provenance": {
+          "const": "repository_review_note"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "key",
+        "kind",
+        "title",
+        "articleIds",
+        "scope",
+        "question",
+        "assumptions",
+        "alternatives",
+        "impact",
+        "sourcePath",
+        "sourceUrl",
+        "url",
+        "relatedIssueNumbers",
+        "relatedIssueUrls",
+        "issueLinkBasis",
+        "snapshotLabels",
+        "liveState",
+        "provenance",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "topic": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "editorial_navigation"
+        },
+        "articleIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(main|addenda)-[1-9][0-9]*$"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "description",
+        "kind",
+        "articleIds"
+      ],
+      "additionalProperties": false
+    },
+    "chapter": {
+      "type": "object",
+      "properties": {
+        "num": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "articleIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(main|addenda)-[1-9][0-9]*$"
+          }
+        }
+      },
+      "required": [
+        "num",
+        "title",
+        "articleIds"
+      ],
+      "additionalProperties": false
+    },
+    "preamble": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "const": "preamble"
+        },
+        "text": {
+          "type": "string"
+        },
+        "dateText": {
+          "type": "string"
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "dateText",
+        "sourceUrl"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "mainArticles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "addendaArticles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paragraphs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "references": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "referenceStatuses": {
+          "type": "object",
+          "properties": {
+            "present": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "missing_in_snapshot": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unresolved": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "out_of_scope": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "present",
+            "missing_in_snapshot",
+            "unresolved",
+            "out_of_scope"
+          ],
+          "additionalProperties": false
+        },
+        "crossArticleReferences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "delegationSites": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "statuteMentions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reviewNotes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "referenceCheckMethod": {
+          "const": "python_reference_resolution"
+        },
+        "referenceExtractionComplete": {
+          "const": false
+        },
+        "externalStatutesMapped": {
+          "const": false
+        },
+        "caseLawIncluded": {
+          "const": false
+        }
+      },
+      "required": [
+        "mainArticles",
+        "addendaArticles",
+        "paragraphs",
+        "items",
+        "references",
+        "referenceStatuses",
+        "crossArticleReferences",
+        "delegationSites",
+        "statuteMentions",
+        "reviewNotes",
+        "referenceCheckMethod",
+        "referenceExtractionComplete",
+        "externalStatutesMapped",
+        "caseLawIncluded"
+      ],
+      "additionalProperties": false
+    },
+    "articleBundle": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "build": {
+          "$ref": "#/$defs/build"
+        },
+        "article": {
+          "$ref": "#/$defs/article"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "delegations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/delegation"
+          }
+        },
+        "reviews": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/review"
+          }
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/topic"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "source",
+        "build",
+        "article",
+        "references",
+        "delegations",
+        "reviews",
+        "topics",
+        "limitations"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
